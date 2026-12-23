@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="it">
+<head>
+<!-- head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e0b0a">
+<link rel="preload" href="assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Schibsted Grotesk (OFL), variabile 400–900, in locale: niente cambio di carattere all'apertura */
+@font-face { font-family: "Schibsted Grotesk"; font-style: normal; font-weight: 400 900; font-display: block; src: url(assets/fonts/schibsted-grotesk-latin.woff2) format("woff2"); }
+html { background: #0e0b0a; }
+</style>
+
+<script type="importmap">{"imports":{"three":"./js/vendor/three/build/three.module.js","three/addons/":"./js/vendor/three/examples/jsm/"}}</script>
+<link rel="stylesheet" href="css/site.css">
+<link rel="preload" as="image" href="assets/evento/apertura-inizio.webp" media="(min-aspect-ratio: 1501/1000)">
+<link rel="preload" as="image" href="assets/evento/apertura-quadro-inizio.webp" media="(min-aspect-ratio: 1001/1000) and (max-aspect-ratio: 3/2)">
+<link rel="preload" as="image" href="assets/evento/apertura-telefono-inizio.webp" media="(max-aspect-ratio: 1/1)">
+<!-- /head -->
+<!-- seo -->
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Flames">
+<meta name="application-name" content="Flames Festival">
+<meta property="og:site_name" content="Flames Festival">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<title>Dose e Dadda a Sassuolo, 28 gennaio 2027 | Teatro Carani</title>
+<meta name="description" content="Fede Salva intervista Riccardo Dose e Dadda dal vivo al Teatro Carani di Sassuolo. Giovedì 28 gennaio 2027, ore 21:00. Platea 30 € + 3 € online.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dose &amp; Dadda al Teatro Carani di Sassuolo">
+<meta property="og:description" content="Stavolta le storie sono le loro. Giovedì 28 gennaio 2027, ore 21:00. Li intervista Fede Salva.">
+<meta property="og:image" content="https://www.flamesfestival.it/assets/og/dose-dadda.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Riccardo Dose e Dadda seduti in platea, con una poltrona vuota in mezzo. Giovedì 28 gennaio 2027, ore 21:00, Teatro Carani, Sassuolo.">
+<meta name="twitter:title" content="Dose &amp; Dadda al Teatro Carani di Sassuolo">
+<meta name="twitter:description" content="Stavolta le storie sono le loro. Giovedì 28 gennaio 2027, ore 21:00. Li intervista Fede Salva.">
+<meta name="twitter:image" content="https://www.flamesfestival.it/assets/og/dose-dadda.jpg">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":["NGO","SportsOrganization"],"@id":"https://www.flamesfestival.it/#org","name":"Flames A.P.S. A.S.D.","alternateName":["Flames Festival","Associazione Flames","ASD Flames"],"description":"Associazione di promozione sociale e sportiva dilettantistica di ragazzi di Sassuolo e Formigine, nata nel 2022 da un torneo di calcio, la Flames Cup. Organizza Flames Festival, il festival gratuito di musica e sport di Sassuolo.","url":"https://www.flamesfestival.it/","logo":{"@type":"ImageObject","@id":"https://www.flamesfestival.it/#logo","url":"https://www.flamesfestival.it/assets/logo-flames.png","width":400,"height":200,"caption":"Flames Festival"},"image":{"@id":"https://www.flamesfestival.it/#logo"},"email":"flamesfestival@gmail.com","vatID":"IT04219220367","taxID":"04219220367","foundingDate":"2022","address":{"@type":"PostalAddress","addressLocality":"Sassuolo","postalCode":"41049","addressRegion":"MO","addressCountry":"IT"},"areaServed":[{"@type":"City","name":"Sassuolo","sameAs":"https://www.wikidata.org/wiki/Q8598"},{"@type":"City","name":"Formigine","sameAs":"https://www.wikidata.org/wiki/Q100055"}],"sport":"Calcio","sameAs":["https://www.instagram.com/flamesfestival/","https://www.tiktok.com/@flames.festival"],"contactPoint":[{"@type":"ContactPoint","contactType":"informazioni","email":"flamesfestival@gmail.com","availableLanguage":"it"}]},{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.flamesfestival.it/#website","url":"https://www.flamesfestival.it/","name":"Flames Festival","alternateName":["Flames Festival Sassuolo","flamesfestival.it"],"inLanguage":"it-IT","publisher":{"@id":"https://www.flamesfestival.it/#org"}},{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.flamesfestival.it/#webpage","url":"https://www.flamesfestival.it/","name":"Flames Festival Sassuolo","description":"Flames Festival è il festival gratuito di musica e sport di Sassuolo. Nel 2026 quattro serate in pista e 25.000 persone. Il 2027 è in arrivo: seguici.","inLanguage":"it-IT","isPartOf":{"@id":"https://www.flamesfestival.it/#website"},"publisher":{"@id":"https://www.flamesfestival.it/#org"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://www.flamesfestival.it/assets/img/foto/s09.webp"},"about":{"@id":"https://www.flamesfestival.it/#org"},"mainEntity":{"@id":"https://www.flamesfestival.it/festival-2026#event"}},{"@context":"https://schema.org","@type":"Festival","@id":"https://www.flamesfestival.it/festival-2026#event","name":"Flames Festival 2026","description":"Quattro serate di musica e sport alla pista di atletica di Sassuolo, dal 25 al 28 giugno 2026, a ingresso libero. 25.000 persone in quattro serate. Line-up: Fred De Palma, G.Mineiro, DJ set anni 90, Mambolosco, Latrelle, Papa V. Beach volley 4×4 misto e area food tutte le sere.","url":"https://www.flamesfestival.it/festival-2026","startDate":"2026-06-25","endDate":"2026-06-28","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","isAccessibleForFree":true,"location":{"@type":"Place","@id":"https://www.flamesfestival.it/festival-2026#luogo","name":"Pista di atletica di Sassuolo","address":{"@type":"PostalAddress","streetAddress":"Piazza Falcone e Borsellino","addressLocality":"Sassuolo","postalCode":"41049","addressRegion":"MO","addressCountry":"IT"},"hasMap":"https://maps.google.com/?q=Pista+di+atletica+Piazza+Falcone+Borsellino+Sassuolo"},"image":["https://www.flamesfestival.it/assets/img/foto/s09.webp","https://www.flamesfestival.it/assets/img/foto/s25.webp","https://www.flamesfestival.it/assets/img/foto2/beach.webp"],"organizer":{"@id":"https://www.flamesfestival.it/#org"},"funder":{"@type":"GovernmentOrganization","name":"Comune di Sassuolo","url":"https://www.comune.sassuolo.mo.it/","sameAs":["https://www.wikidata.org/wiki/Q8598"]},"performer":[{"@type":"Person","name":"Fred De Palma","sameAs":["https://www.wikidata.org/wiki/Q21587809"]},{"@type":"Person","name":"G.Mineiro"},{"@type":"Person","name":"Mambolosco","sameAs":["https://www.wikidata.org/wiki/Q101251331"]},{"@type":"Person","name":"Latrelle"},{"@type":"Person","name":"Papa V","sameAs":["https://www.wikidata.org/wiki/Q133232607"]}],"subEvent":[{"@type":"MusicEvent","name":"Fred De Palma e G.Mineiro al Flames Festival 2026","startDate":"2026-06-25","description":"Giovedì 25 giugno 2026: DJ set di Fred De Palma e G.Mineiro, 7.000 persone.","location":{"@id":"https://www.flamesfestival.it/festival-2026#luogo"},"isAccessibleForFree":true,"eventStatus":"https://schema.org/EventScheduled","organizer":{"@id":"https://www.flamesfestival.it/#org"},"performer":[{"@type":"Person","name":"Fred De Palma","sameAs":["https://www.wikidata.org/wiki/Q21587809"]},{"@type":"Person","name":"G.Mineiro"}]},{"@type":"MusicEvent","name":"DJ set anni 90 al Flames Festival 2026","startDate":"2026-06-26","description":"Venerdì 26 giugno 2026: DJ set anni 90, 3.000 persone.","location":{"@id":"https://www.flamesfestival.it/festival-2026#luogo"},"isAccessibleForFree":true,"eventStatus":"https://schema.org/EventScheduled","organizer":{"@id":"https://www.flamesfestival.it/#org"}},{"@type":"MusicEvent","name":"Mambolosco e Latrelle al Flames Festival 2026","startDate":"2026-06-27","description":"Sabato 27 giugno 2026: Mambolosco e Latrelle, 9.000 persone.","location":{"@id":"https://www.flamesfestival.it/festival-2026#luogo"},"isAccessibleForFree":true,"eventStatus":"https://schema.org/EventScheduled","organizer":{"@id":"https://www.flamesfestival.it/#org"},"performer":[{"@type":"Person","name":"Mambolosco","sameAs":["https://www.wikidata.org/wiki/Q101251331"]},{"@type":"Person","name":"Latrelle"}]},{"@type":"MusicEvent","name":"Papa V al Flames Festival 2026","startDate":"2026-06-28","description":"Domenica 28 giugno 2026: Papa V, 6.000 persone.","location":{"@id":"https://www.flamesfestival.it/festival-2026#luogo"},"isAccessibleForFree":true,"eventStatus":"https://schema.org/EventScheduled","organizer":{"@id":"https://www.flamesfestival.it/#org"},"performer":[{"@type":"Person","name":"Papa V","sameAs":["https://www.wikidata.org/wiki/Q133232607"]}]},{"@type":"SportsEvent","name":"Beach volley 4×4 misto al Flames Festival 2026","startDate":"2026-06-25","endDate":"2026-06-28","description":"Sabbia in pista e beach volley 4×4 misto per tutte e quattro le sere.","sport":"Beach volley","location":{"@id":"https://www.flamesfestival.it/festival-2026#luogo"},"isAccessibleForFree":true,"eventStatus":"https://schema.org/EventScheduled","organizer":{"@id":"https://www.flamesfestival.it/#org"}}]}]</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Event", "name": "Dose & Dadda, La storia senza filtri", "description": "Fede Salva intervista Riccardo Dose e Dadda dal vivo al Teatro Carani di Sassuolo. Giovedì 28 gennaio 2027, ore 21:00. Platea 30 € + 3 € online.", "startDate": "2027-01-28T21:00:00+01:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "inLanguage": "it", "url": "https://www.flamesfestival.it/", "image": ["https://www.flamesfestival.it/assets/og/dose-dadda.jpg"], "location": {"@type": "PerformingArtsTheater", "name": "Teatro Carani", "address": {"@type": "PostalAddress", "streetAddress": "Via Mazzini 28", "addressLocality": "Sassuolo", "addressRegion": "MO", "postalCode": "41049", "addressCountry": "IT"}}, "performer": [{"@type": "Person", "name": "Riccardo Dose"}, {"@type": "Person", "name": "Dadda"}, {"@type": "Person", "name": "Fede Salva"}], "organizer": {"@id": "https://www.flamesfestival.it/#org"}, "offers": {"@type": "Offer", "url": "https://www.vivaticket.com/it/ticket/la-storia-senza-filtri-dose-e-dadda/329562", "price": "33.00", "priceCurrency": "EUR", "availability": "https://schema.org/InStock"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Non li conosco. Chi sono?", "acceptedAnswer": {"@type": "Answer", "text": "Riccardo Dose fa video da più di dieci anni e il suo canale YouTube ha oltre 3 milioni di iscritti. Dadda è un suo amico e faceva il magazziniere. Dal 2021 girano insieme, e insieme hanno aperto un'hamburgeria a Milano e una a Torino."}}, {"@type": "Question", "name": "Che cos'è, uno spettacolo?", "acceptedAnswer": {"@type": "Answer", "text": "Un'intervista dal vivo. Dose e Dadda stanno sul palco e Fede Salva fa le domande. Non è una data del tour con Awed."}}, {"@type": "Question", "name": "Possono venire anche i minorenni?", "acceptedAnswer": {"@type": "Answer", "text": "Sì. È un'intervista, non è vietata ai minori di 18 anni."}}, {"@type": "Question", "name": "Quanto si paga in tutto?", "acceptedAnswer": {"@type": "Answer", "text": "33 € a persona se compri online: 30 € il biglietto e 3 € la commissione di Vivaticket. Per ora c'è solo il biglietto intero."}}, {"@type": "Question", "name": "Siamo in più di uno. Possiamo stare vicini?", "acceptedAnswer": {"@type": "Answer", "text": "Se ci sono poltrone libere una accanto all'altra, sì. Sceglile sulla pianta di Vivaticket. Se metti solo il numero di biglietti, i posti li assegna il sistema."}}, {"@type": "Question", "name": "Come mi arriva il biglietto?", "acceptedAnswer": {"@type": "Answer", "text": "È un e-ticket. All'ingresso basta mostrarlo dal telefono. Per comprare devi accedere a Vivaticket o registrarti."}}, {"@type": "Question", "name": "E se arrivo tardi?", "acceptedAnswer": {"@type": "Answer", "text": "Il regolamento del teatro dice che dopo l'inizio l'ingresso non è garantito. Si comincia alle 21:00."}}, {"@type": "Question", "name": "Vengo in sedia a rotelle.", "acceptedAnswer": {"@type": "Answer", "text": "I posti sono in platea, nelle file A e O. Prima di comprare senti la biglietteria del teatro: 0536 1878833."}}]}</script>
+<!-- /seo -->
+<style>
+/* solo per la home */
+.ev { --rosso: #9c1c18; --t: clamp(42px, 5.4vw, 92px); --fondo: #9c1c18; position: relative; background: var(--fondo); overflow: clip; }
+.ev h2, .ev h3, .ev p, .ev dl, .ev dd, .ev ol, .ev ul, .ev figure { margin: 0; padding: 0; } .ev ol, .ev ul { list-style: none; }
+.t { font-weight: 900; font-size: var(--t); line-height: .93; letter-spacing: -.045em; text-wrap: balance; }
+.p { font-weight: 500; font-size: clamp(18px, 1.4vw, 23px); line-height: 1.4; text-wrap: pretty; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 26px; background: var(--carta); color: var(--carbone); font: 800 clamp(18px, 1.3vw, 21px)/1 var(--f); letter-spacing: -.015em; border: 0; border-radius: 0; cursor: pointer; transition: background .25s, color .25s; }
+.btn:focus-visible, .play:focus-visible, .lk:focus-visible, .top-ev a:focus-visible, summary:focus-visible { outline: 3px solid var(--carta); outline-offset: 4px; }
+@media (hover: hover) { .btn:hover { background: var(--carbone); color: var(--carta); } .arrivo .btn:hover, .entra .btn:hover, .barra .btn:hover, .apre .btn:hover, .top-ev .btn:hover { background: var(--fuoco-vivo); color: #0e0b0a; } }
+.btn-2 { background: none; color: var(--carta); box-shadow: inset 0 0 0 2px var(--carta); }
+.scheda { font-size: clamp(17px, 1.2vw, 19px); line-height: 1.35; } .scheda > div { display: grid; grid-template-columns: minmax(6.6em, 30%) 1fr; gap: 14px; padding: 10px 0; border-top: 1px solid rgb(239 232 226 / .34); } .scheda > div:last-child { border-bottom: 1px solid rgb(239 232 226 / .34); } .scheda dt { font-weight: 500; } .scheda dd { font-weight: 800; }
+.sr { white-space: normal; }
+/* il palco 3D sta fra il fondo e le parole */
+.c3d { position: fixed; z-index: 1; inset: 0; width: 100vw; height: 100lvh; pointer-events: none; }
+.ev > section, .scena > section { position: relative; } .serata-in, .domande > * { position: relative; z-index: 2; }
+/* ingressi: le righe salgono una volta sola */
+.js [data-sali] { opacity: 0; translate: 0 34px; } .js [data-sali].su { opacity: 1; translate: 0 0; transition: opacity .7s var(--ease), translate .9s var(--ease); transition-delay: var(--dl, 0s); }
+
+/* testata: informazioni e biglietto */
+.top { align-items: center; } .top .brand { margin-right: auto; }
+.top-ev { display: flex; align-items: center; gap: 26px; margin-right: 14px; font-weight: 700; font-size: 17px; } .top-ev .btn { min-height: 46px; padding: 0 20px; font-size: 17px; }
+.top-ev .btn { transition: opacity .3s, visibility 0s, background .25s, color .25s; } html.in-apre .top-ev .btn { opacity: 0; visibility: hidden; }
+.top::before { content: ""; position: absolute; inset: 0 0 -16px; z-index: -1; background: var(--testa, #0e0b0a); opacity: 0; transition: opacity .3s; } html:not(.in-apre) .top::before { opacity: 1; } html:not(.in-apre) .top { padding-bottom: 0; }
+.top, .top a:not(.btn), .menu-b { color: var(--carta); transition: color .3s; } .chiaro .top, .chiaro .top a:not(.btn), .chiaro .menu-b { color: var(--carbone); } .top .brand img { transition: filter .3s; } .chiaro .top .brand img { filter: brightness(0); } .chiaro .top-ev .btn { background: var(--carbone); color: var(--carta); }
+
+/* 1 · il video parte da solo; scorrendo diventa il biglietto (Avelon Drive) */
+.scena { position: relative; }
+.tieni { position: sticky; top: 0; z-index: 3; height: 100lvh; margin-bottom: -100lvh; overflow: hidden; pointer-events: none; }
+.clip { position: absolute; left: 50%; top: 50%; transform-origin: 50% 50%; will-change: transform; background: #0e0b0a; }
+.clip video, .clip-ph, .clip-ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .clip-in { position: absolute; inset: 0; } .clip-in.alta { -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); } .clip-ult { opacity: 0; } .clip video { opacity: 0; } #vivo { transition: opacity .5s linear; } .apre-nomi svg { transition: opacity .45s ease; } .apre-nomi.via svg { opacity: 0; } .clip.va #film { opacity: 1; }
+.apre { height: 100svh; z-index: 4; color: #fff; }
+.apre-nomi { position: absolute; left: var(--gut); bottom: max(30px, env(safe-area-inset-bottom, 0px)); } .apre-nomi svg { display: block; width: min(42vw, 690px, 88svh); height: auto; overflow: visible; }
+.apre-info { position: absolute; right: var(--gut); bottom: max(30px, env(safe-area-inset-bottom, 0px)); width: min(430px, 36vw); text-shadow: 0 0 3px rgb(10 5 4 / .75), 0 0 12px rgb(10 5 4 / .7), 0 0 34px rgb(10 5 4 / .75); }
+.apre-riga { font-weight: 900; font-size: clamp(22px, 1.9vw, 30px); line-height: 1.08; letter-spacing: -.025em; } .apre-riga span { display: block; white-space: nowrap; } .apre .apre-quando { margin-top: 12px; font-weight: 700; font-size: clamp(17px, 1.25vw, 20px); line-height: 1.35; }
+.apre-acts { display: flex; align-items: center; gap: 22px; margin-top: 20px; } .apre-acts .btn { text-shadow: none; } .apre .apre-nota { margin-top: 14px; font-weight: 600; font-size: 16px; line-height: 1.35; text-wrap: balance; }
+.play { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 4px; border: 0; background: none; color: #fff; font: 700 17px/1 var(--f); text-shadow: inherit; cursor: pointer; }
+.play i { width: 13px; height: 15px; background: linear-gradient(90deg, #fff 4px, transparent 4px 9px, #fff 9px); } .play[data-s="play"] i { background: #fff; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.play[data-s="da-capo"] i { width: 16px; height: 16px; background: none; border: 2.5px solid #fff; border-right-color: transparent; border-radius: 50%; rotate: -40deg; }
+[data-ui] { --in: 1; --out: 0; opacity: calc(var(--in) * (1 - var(--out))); translate: 0 calc((1 - var(--in)) * 1.25rem - var(--out) * 4svh); } [data-ui].is-anim { filter: blur(calc((1 - var(--in)) * 10px + var(--out) * 12px)); } .js [data-ui] { --in: 0; }
+
+/* 2 · la serata */
+.serata { height: 160svh; } .mosso:not(.no3d) .posto-b { translate: 0 -13svh; } .serata-in { position: sticky; top: 0; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 40fr); grid-template-columns: 38fr 52fr; gap: 6vw; align-items: center; padding: 92px var(--gut) 40px; }
+.serata-t { grid-column: 1; grid-row: 1; } .posto-b { grid-column: 2; grid-row: 1; aspect-ratio: 1705 / 959; } .fermo { display: block; width: 100%; height: auto; visibility: hidden; border-radius: 1.4%; } .no3d .fermo { visibility: visible; } .posto-b { position: relative; width: 96.5%; } .posto-b video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 1.4%; }
+.serata .t { font-size: clamp(42px, 4.7vw, 82px); } .serata .p { margin-top: 20px; } .serata .scheda { margin-top: 22px; } .serata .btn { margin-top: 24px; }
+
+/* 3 · la storia: un oggetto solo che cambia forma a ogni passo (Kilo, Profitize Build). Senza movimento è un elenco con le figure */
+.racconto { padding: 14svh var(--gut); } .passi { display: grid; gap: 14svh; } .passo { display: grid; justify-items: start; gap: 22px; } .ogg { display: block; width: min(460px, 76vw); height: auto; } .coppia .ogg { width: min(720px, 90vw); }
+.riga { font-weight: 900; font-size: clamp(46px, 7vw, 132px); line-height: .88; letter-spacing: -.05em; } .riga i { display: inline-block; font-style: normal; } .riga svg { display: block; width: 17vw; min-width: 150px; height: auto; overflow: visible; } .coppia .dx svg { width: 20.6vw; }
+.parole p { max-width: 31em; font-weight: 600; font-size: clamp(19px, 1.62vw, 28px); line-height: 1.36; text-wrap: pretty; } .parole p + p { margin-top: 18px; } .parole b { display: block; font-weight: 900; font-size: 1.5em; letter-spacing: -.03em; line-height: 1.1; } .solo-tel { display: none !important; } .linee { display: none; } .coppia .riga { display: flex; gap: 3vw; } html:not(.mosso) :is(.domande, .entra-in) { background: var(--carta); } html:not(.mosso) .entra-in > .e-t { padding: 12svh var(--gut) 0; } html:not(.mosso) .e-info .btn { margin-top: 20px; }
+.nota, .parole .nota { font-weight: 500; font-size: 17px; line-height: 1.35; }
+.mosso .racconto { height: 300svh; padding: 0; } .mosso .racconto-in { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: clip; } .mosso .passi { position: absolute; inset: 0; display: block; }
+.mosso .passo { position: absolute; inset: 0; display: block; pointer-events: none; } .mosso .passo.ora { pointer-events: auto; z-index: 1; } .mosso .ogg { display: none; }
+.mosso .riga { position: absolute; left: var(--gut); right: var(--gut); top: 42.5svh; translate: 0 -50%; display: flex; justify-content: space-between; align-items: center; } .mosso .riga > span { display: block; } .mosso .squadra .riga i { display: block; } .mosso .squadra .dx { text-align: right; }
+.mosso .riga i { opacity: 0; transform: translateY(46%); transition: transform .45s cubic-bezier(.5, 0, .75, 0), opacity .32s linear; } .mosso .fatto .riga i { transform: translateY(-46%); } .mosso .ora .riga i { opacity: 1; transform: none; transition: transform 1s var(--ease) .22s, opacity .45s linear .22s; } .mosso .ora .riga i + i, .mosso .ora .dx i { transition-delay: .32s; }
+.mosso .anno .riga { font-size: min(24.5vw, 56svh); letter-spacing: -.035em; } .mosso .anno .dx { margin-right: .05em; } .mosso .torcia .riga i { color: transparent; background: radial-gradient(circle 23vw at var(--lx, 50%) var(--ly, 50%), var(--carta) 30%, rgb(239 232 226 / .3) 100%); background-clip: text; -webkit-background-clip: text; padding: 0 .07em; margin: 0 -.07em; }
+.mosso .parole { position: absolute; left: var(--gut); right: var(--gut); top: 76svh; opacity: 0; translate: 0 26px; transition: opacity .28s linear, translate .4s ease-in; } .mosso .ora .parole { opacity: 1; translate: 0 0; transition: opacity .6s linear .42s, translate .95s var(--ease) .42s; } .mosso .parole p { margin-inline: auto; text-align: center; text-wrap: balance; }
+.mosso .coppia .parole { display: flex; justify-content: space-between; gap: 6vw; } .mosso .coppia .parole p { width: 38%; margin: 0; text-align: left; } .mosso .coppia .parole p + p { text-align: right; }
+.mosso .linee { display: block; position: absolute; left: 0; top: 0; width: 100%; height: 100%; transition: opacity .5s; } .mosso .arrivata .linee { opacity: 0; transition-duration: .22s; } .linee path { fill: none; stroke-width: 7; stroke-linecap: butt; stroke-linejoin: round; transition: stroke .7s; } .l-dose { stroke: var(--carta); } .l-dadda { stroke: var(--carbone); } .linee .f { opacity: .22; } .buia .l-dadda { stroke: var(--fuoco-vivo); }
+.mosso .arrivo { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 0 var(--gut) 5.5svh; text-align: center; } .mosso .arrivo .riga { position: static; translate: none; display: block; font-size: min(11.6vw, 23svh); white-space: nowrap; } .mosso .arrivo .parole { position: static; margin-top: 2.6svh; } .arrivo .btn { margin-top: 20px; } .mosso .arrivo .parole .nota { margin-top: 12px; }
+.no3d.mosso .ogg { display: block; position: absolute; left: 50%; top: 42.5svh; width: min(27vw, 46svh); translate: -50% -50%; opacity: 0; transition: opacity .5s; } .no3d.mosso .coppia .ogg { width: min(50vw, 84svh); } .no3d.mosso .ora .ogg { opacity: 1; } .no3d.mosso .arrivo .ogg { top: 26svh; width: min(34vw, 66svh); }
+
+/* 6 · domande (design-by-robin) */
+.domande { color: var(--carbone); display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; padding: 12svh var(--gut) 3svh; } .domande-t { position: sticky; top: 110px; align-self: start; } .domande .t { font-size: clamp(42px, 6.1vw, 124px); } .domande-t .p { max-width: 22em; margin-top: 26px; } .domande-t a { text-decoration: underline; text-underline-offset: .15em; }
+.faq { border-top: 1px solid rgb(14 11 10 / .3); } .faq details { border-bottom: 1px solid rgb(14 11 10 / .3); } .faq summary { display: flex; justify-content: space-between; align-items: center; gap: 2rem; min-height: 52px; padding: 22px 0; font-weight: 800; font-size: clamp(19px, 1.55vw, 25px); line-height: 1.2; letter-spacing: -.02em; list-style: none; cursor: pointer; } .faq summary::-webkit-details-marker { display: none; } .domande :is(a, summary):focus-visible { outline-color: var(--carbone); }
+.faq i { position: relative; flex: none; width: 1.25rem; height: 1.25rem; transition: transform .6s cubic-bezier(.625, .05, 0, 1); } .faq i::before, .faq i::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2.5px; margin-top: -1.25px; background: currentColor; } .faq i::after { transform: rotate(90deg); } .faq details[open] i { transform: rotate(45deg); }
+.faq p { max-width: 38rem; padding: 0 3rem 26px 0 !important; font-size: clamp(17px, 1.25vw, 20px); line-height: 1.5; } .faq a { text-decoration: underline; text-underline-offset: .15em; }
+@supports (interpolate-size: allow-keywords) { .faq details { interpolate-size: allow-keywords; } .faq details::details-content { height: 0; overflow: clip; transition: height .6s cubic-bezier(.625, .05, 0, 1), content-visibility .6s allow-discrete; } .faq details[open]::details-content { height: auto; } }
+
+/* 7 · l'entrata: la facciata si apre fra le parole (Dolomites, Grigoletto), si scende al portone, le ante si aprono e si è in sala */
+.entra :is(.e-sala, .e-muro) :is(picture, img, video) { position: absolute; inset: 0; width: 100%; height: 100%; } .entra :is(.e-sala, .e-muro) :is(img, video) { object-fit: cover; } .entra .e-sala video, #scende, .e-porte { opacity: 0; } .entra .e-sala video.on, #scende.on, .e-porte.on { opacity: 1; }
+.entra-in { position: relative; display: flex; flex-direction: column; color: var(--carbone); } .e-t { order: 1; padding: 10svh var(--gut) 0; } .e-info { order: 2; padding: 22px var(--gut) 8svh; } .e-fac { order: 3; position: relative; aspect-ratio: 16 / 9; } .e-quadro, .e-muro, .e-anta, .e-anta img { position: absolute; inset: 0; width: 100%; height: 100%; } .e-anta { display: none; } .e-sala { order: 4; position: relative; aspect-ratio: 16 / 9; } .posto { order: 5; background: #0e0b0a; color: var(--carta); } .fine-t { order: 6; padding: 8svh var(--gut); background: #0e0b0a; color: var(--carta); }
+.e-t, .fine-t .t { font-size: clamp(42px, 6.1vw, 124px); } .e-info .p { max-width: 34em; font-weight: 600; } .e-info .btn-2 { color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+.mosso .entra { height: 342svh; } .mosso .entra-in { position: sticky; top: 0; display: block; height: 100svh; min-height: 560px; overflow: clip; z-index: 2; } .mosso :is(.e-sala, .e-fac) { position: absolute; inset: 0 0 auto; height: 100lvh; aspect-ratio: auto; overflow: hidden; } .mosso .e-sala { background: #0e0b0a; visibility: hidden; transform-origin: 0 0; } .mosso .e-fac { will-change: clip-path; z-index: 1; } .mosso :is(.e-info, .fine-t) { z-index: 2; }
+.mosso .e-quadro { inset: auto; left: 0; top: 0; transform-origin: 0 0; will-change: transform; perspective: 1500px; } .mosso .e-anta { display: block; } .mosso .e-muro { background: #57463a; } .e-muro::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgb(14 11 10 / .72)); opacity: var(--piede, 0); }
+.mosso .e-sala { z-index: 0; } .mosso .e-t { z-index: 0; position: absolute; left: 0; top: 0; padding: 0; color: var(--carbone); } .mosso .e-t.chiara { color: var(--carta); } .mosso .e-t span { position: absolute; left: 0; top: 0; white-space: nowrap; transform-origin: 0 0; will-change: transform; }
+.mosso .e-info { position: absolute; left: var(--gut); right: var(--gut); bottom: 6.5svh; padding: 0; display: flex; align-items: center; justify-content: space-between; gap: 4vw; color: var(--carta); opacity: 0; pointer-events: none; }
+.mosso .fine-t { position: absolute; left: var(--gut); right: var(--gut); bottom: 6.5svh; padding: 0; background: none; opacity: 0; pointer-events: none; }
+/* 7b · la scelta del posto: le poltrone volano (Kemet, UberDesigner), si rimontano in sala e ci si siede */
+.posto canvas { display: none; } .posto-ph { display: block; width: 100%; height: auto; } .posto-ui { display: flex; align-items: flex-end; justify-content: space-between; gap: 4vw; padding: 6svh var(--gut); } .posto .t { font-size: clamp(42px, 5.4vw, 108px); } .posto-t .p { max-width: 34em; margin-top: 16px; font-weight: 600; } .posto-acts { display: flex; flex-wrap: wrap; gap: 12px; flex: none; } .posto [hidden] { display: none; }
+.posto-n select { appearance: none; -webkit-appearance: none; width: calc(var(--n, 1) * .62em + .06em); margin: 0; padding: 0 0 .04em; border: 0; border-bottom: .055em solid var(--fuoco-vivo); border-radius: 0; background: none; color: inherit; font: inherit; line-height: 1; letter-spacing: inherit; cursor: pointer; } .posto-n option { color: #0e0b0a; background: #fff; font-size: 18px; letter-spacing: 0; } .posto-n select:focus-visible { outline: 3px solid var(--carta); outline-offset: 4px; }
+.mosso .posto { position: absolute; z-index: 1; inset: 0 0 auto; height: 100lvh; opacity: 0; pointer-events: none; } .mosso .posto canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; } .mosso .posto canvas.sceglie { cursor: pointer; } .mosso .posto-ph { display: none; } .mosso .posto-ui { position: absolute; left: var(--gut); right: var(--gut); top: 0; height: 93.5svh; padding: 0; pointer-events: none; } .mosso .posto-ui:not(.spenta) :is(button, a, select) { pointer-events: auto; }
+.mosso.no-posti .posto canvas { display: none; } .mosso.no-posti .posto-ph { display: block; height: 100%; object-fit: cover; }
+.fine-t .p { margin-top: 20px; font-weight: 700; } .fine-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; margin-top: 30px; }
+.lk { min-height: 48px; padding: 0; border: 0; background: none; color: var(--carta); font: 700 18px/48px var(--f); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; cursor: pointer; } @media (hover: hover) { .lk:hover { text-decoration-color: var(--fuoco-vivo); } }
+.cal:not([hidden]) { display: flex; gap: 26px; margin-top: 6px; } .esito { margin-top: 8px !important; font-weight: 600; font-size: 17px; } .esito:empty { display: none; }
+.loghi { display: flex; align-items: center; gap: 30px; margin: 0; padding: 0; list-style: none; } .loghi img { display: block; width: auto; height: 96px; } .loghi li:nth-child(2) img { height: 21px; }
+.foot { min-height: 0; } .foot-in { padding-top: 46px; gap: 26px; background: none; } .foot-ev { margin: 0; font-weight: 700; font-size: 18px; line-height: 1.5; }
+
+/* barra bassa del telefono */
+.barra { display: none; }
+
+@media (max-width: 900px) {
+  .ev { --t: clamp(40px, 11.6vw, 64px); }
+  .top-ev { display: none; }
+  .apre-nomi, .apre-info { position: static; width: auto; } .apre { display: flex; flex-direction: column; justify-content: flex-end; gap: 16px; padding: 0 var(--gut) max(22px, env(safe-area-inset-bottom, 0px)); } .apre-nomi svg { width: min(70vw, 340px); }
+  .apre-riga { font-size: 21px; } .apre .apre-quando { margin-top: 8px; font-size: 17px; } .apre-acts { margin-top: 14px; gap: 18px; } .apre-acts .btn { flex: 1; } .apre .apre-nota { margin-top: 10px; }   .serata { height: auto; } .serata-in { position: relative; display: block; min-height: 0; padding: 96px var(--gut) 12svh; } .serata-t { margin-top: 30px; } .mosso:not(.no3d) .posto-b { translate: none; } .mosso:not(.no3d) .serata-t { margin-top: 176px; } .serata .t { font-size: var(--t); } .serata .btn { width: 100%; }
+  .scheda > div { grid-template-columns: 6.4em 1fr; }
+  .solo-tel { display: block !important; } .riga { font-size: 16vw; } .mosso .riga { top: 82px; translate: none; display: block; } .mosso .squadra .riga { font-size: 16.6vw; } .mosso .squadra .dx { text-align: left; } .mosso .squadra .dx i { display: inline-block; } .mosso .anno .riga { font-size: min(37.5vw, 25svh); display: flex; justify-content: center; } .mosso .anno .dx { margin: 0; } .mosso .torcia .riga i { background-image: radial-gradient(circle 52vw at var(--lx, 50%) var(--ly, 50%), var(--carta) 34%, rgb(239 232 226 / .4) 100%); }
+  .mosso .parole { top: 68svh; } .mosso .parole p { text-align: left; margin: 0; } .parole p { font-size: 19px; } .mosso .coppia .riga { display: none; } .mosso .coppia .parole { top: 92px; display: block; left: 41vw; } .mosso .coppia .parole p, .mosso .coppia .parole p + p { width: auto; text-align: left; font-size: 18px; } .mosso .coppia .parole p + p { position: absolute; top: 37svh; left: 0; margin: 0; } .mosso .coppia.ora .parole { transition-delay: .8s; }
+  .mosso .linee { display: none; } .mosso .arrivo { align-items: stretch; text-align: left; padding-bottom: 96px; } .mosso .arrivo .riga { font-size: min(15.6vw, 11svh); white-space: normal; } .arrivo .riga { line-height: 1.02; } .arrivo .riga i { display: block; } .arrivo .btn { width: 100%; }
+  .no3d.mosso .ogg { top: 47svh; width: 50vw; } .no3d.mosso .coppia .ogg { display: none; } .no3d.mosso .arrivo .ogg { top: 25svh; width: 78vw; }
+  .fine-t .t { font-size: var(--t); } .e-t { font-size: min(var(--t), 10.3vw); } .mosso .e-info { display: block; bottom: auto; top: calc(92px + 2.2 * var(--t)); } .e-info .btn { width: 100%; margin-top: 18px; } .mosso .fine-t { bottom: 22px; } .mosso .entra { height: 320svh; } .e-fac { aspect-ratio: 2 / 3; } .mosso .e-sala::after { content: ""; position: absolute; inset: 42% 0 0; background: linear-gradient(transparent, rgb(14 11 10 / .66) 55%); }
+  .domande { display: block; padding: 9svh var(--gut) 6svh; } .domande-t { position: static; margin-bottom: 34px; } .domande .t { font-size: var(--t); } .domande-t .p { margin-top: 14px; } .faq p { padding-right: 0 !important; }
+  .posto-ui { flex-direction: column; align-items: stretch; justify-content: flex-end; gap: 18px; } .posto .t { font-size: min(var(--t), 11.6vw); } .posto-n { white-space: nowrap; } .posto-t .p { margin-top: 10px; font-size: 17px; } .mosso .posto-ui { height: calc(100svh - 26px); } .posto-acts .btn { flex: 1 1 auto; padding: 0 12px; white-space: nowrap; }
+  .fine-acts { gap: 6px 24px; } .fine-acts .btn { width: 100%; }
+  .foot { padding-bottom: 78px; }
+  .barra { position: fixed; z-index: 9; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px var(--gut) max(10px, env(safe-area-inset-bottom, 0px)); background: #0e0b0a; translate: 0 101%; visibility: hidden; transition: translate .45s var(--ease), visibility 0s .45s; } .barra.on { translate: 0 0; visibility: visible; transition: translate .45s var(--ease), visibility 0s; } .barra p { font-weight: 800; font-size: 16px; line-height: 1.25; } .barra .btn { min-height: 50px; padding: 0 20px; }
+}
+@media (min-width: 901px) and (max-height: 760px) { .serata .t { font-size: clamp(38px, 4vw, 60px); } .serata .scheda > div { padding: 7px 0; } }
+@media (prefers-reduced-motion: reduce) { .js [data-sali] { opacity: 1 !important; translate: none !important; transition: none !important; } .serata { height: auto; } .faq i, .faq details::details-content { transition: none !important; } }
+/* cookie: riquadro stretto in alto, sulla poltrona vuota: nomi, data, bottone e volti restano scoperti. Accetta e Rifiuta uguali */
+html body #iubenda-cs-banner#iubenda-cs-banner .iubenda-cs-container { box-sizing: border-box !important; position: absolute !important; top: 72px !important; bottom: auto !important; left: calc(50% - min(210px, 50vw - 10px)) !important; right: auto !important; width: min(420px, 100vw - 20px) !important; min-width: 0 !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+html body #iubenda-cs-banner#iubenda-cs-banner :is(.iubenda-cs-content, .iubenda-cs-rationale, .iubenda-banner-content, #iubenda-cs-paragraph) { box-sizing: border-box !important; width: auto !important; min-width: 0 !important; margin: 0 !important; padding: 0 !important; } html body #iubenda-cs-banner#iubenda-cs-banner .iubenda-banner-content { padding: 14px 16px 0 !important; } html body #iubenda-cs-banner#iubenda-cs-banner .iub-p { font-size: 14px !important; line-height: 1.32 !important; margin: 0 0 5px !important; } html body #iubenda-cs-banner#iubenda-cs-banner .iub-p:empty { display: none !important; }
+html body #iubenda-cs-banner#iubenda-cs-banner .iubenda-cs-opt-group { display: flex !important; flex-direction: column-reverse !important; gap: 2px !important; margin: 0 !important; padding: 6px 16px 6px !important; } html body #iubenda-cs-banner#iubenda-cs-banner .iubenda-cs-opt-group > div { display: flex !important; gap: 8px !important; width: 100% !important; margin: 0 !important; } html body #iubenda-cs-banner#iubenda-cs-banner .iubenda-cs-opt-group button { flex: 1 1 0 !important; width: auto !important; min-height: 44px !important; margin: 0 !important; padding: 8px 10px !important; } html body #iubenda-cs-banner#iubenda-cs-banner .iubenda-cs-opt-group button.iubenda-cs-customize-btn { background: none !important; min-height: 40px !important; text-decoration: underline !important; text-underline-offset: 4px !important; }
+html body #iubenda-cs-banner#iubenda-cs-banner #iubenda-cs-paragraph#iubenda-cs-paragraph { padding: 13px 16px 0 !important; }
+html body #iubenda-cs-banner#iubenda-cs-banner .iubenda-cs-brand-badge-outer { align-items: flex-start !important; position: absolute !important; top: 100% !important; bottom: auto !important; left: auto !important; right: 0 !important; margin: 0 !important; padding: 0 !important; } html body #iubenda-cs-banner#iubenda-cs-banner .iubenda-cs-brand-badge { align-self: flex-start !important; position: relative !important; top: 0 !important; margin: 0 !important; transform: none !important; border-radius: 0 !important; }
+@media (max-width: 360px) { .apre-acts { gap: 14px; } .apre-acts .btn { padding-inline: 16px; white-space: nowrap; } }
+</style>
+</head>
+<body>
+
+<!-- top -->
+<div class="top">
+  <a aria-label="Flames Festival, home" class="brand" href="https://www.flamesfestival.it/">
+    <img src="assets/logo-flames.png" alt="Flames Festival" width="400" height="200">
+  </a>
+  <nav class="top-ev" aria-label="Serata"><a class="btn" href="https://www.vivaticket.com/it/ticket/la-storia-senza-filtri-dose-e-dadda/329562" target="_blank" rel="noopener" aria-label="Prendi il biglietto. Si apre Vivaticket in una nuova scheda">Prendi il biglietto</a><a href="#serata">Informazioni</a></nav>
+  <button class="menu-b" id="menuB" aria-expanded="false" aria-controls="menu">Menu <i aria-hidden="true"></i></button>
+</div>
+<!-- /top -->
+
+<main class="ev" id="ev">
+<script>document.documentElement.classList.add("js","in-apre"); if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("mosso"); window._ripiego = setTimeout(function () { document.documentElement.classList.remove("js","mosso"); }, 6000);</script>
+<h1 class="sr">Riccardo Dose e Dadda al Teatro Carani di Sassuolo</h1>
+<canvas class="c3d" id="c3d" aria-hidden="true"></canvas>
+
+<div class="scena" id="scena">
+  <div class="tieni">
+    <div class="clip" id="clip"><div class="clip-in" id="clipIn">
+      <picture class="clip-ph"><source media="(max-aspect-ratio: 1/1)" srcset="assets/evento/apertura-telefono-inizio.webp"><source media="(max-aspect-ratio: 3/2)" srcset="assets/evento/apertura-quadro-inizio.webp"><img src="assets/evento/apertura-inizio.webp" alt="" width="1600" height="900" fetchpriority="high"></picture>
+      <video id="film" muted playsinline preload="auto" aria-label="Di sera, un biglietto vola giù dall'insegna del Teatro Carani, entra dal portone, attraversa il foyer e la platea e arriva sul palco. Fede Salva lo prende al volo, sorride e si sposta: dietro di lui ci sono Dose e Dadda, seduti sulle poltrone rosse, che parlano e ridono.">
+        <source media="(max-aspect-ratio: 1/1)" src="assets/evento/apertura-telefono.mp4" type="video/mp4"><source media="(max-aspect-ratio: 3/2)" src="assets/evento/apertura-quadro.mp4" type="video/mp4"><source src="assets/evento/apertura.mp4" type="video/mp4">
+      </video>
+      <video id="vivo" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+        <source media="(max-aspect-ratio: 1/1)" src="assets/evento/vivo-telefono.mp4" type="video/mp4"><source media="(max-aspect-ratio: 3/2)" src="assets/evento/vivo-quadro.mp4" type="video/mp4"><source src="assets/evento/vivo-largo.mp4" type="video/mp4">
+      </video>
+    </div></div>
+  </div>
+
+  <section class="apre" id="apre" aria-label="Dose & Dadda, giovedì 28 gennaio 2027">
+    <div class="apre-nomi" data-ui aria-hidden="true"><svg viewBox="-28 -700 4417 1700" aria-hidden="true" fill="currentColor"><g class="in" style="--d:0.00s"><path d="M20 0L400 0C640 0 800 -140 800 -350C800 -560 640 -700 400 -700L20 -700Z M160 -140L160 -560L377 -560C547 -560 660 -476 660 -350C660 -224 547 -140 378 -140ZM1032 -350C1032 -476 1146 -560 1317 -560C1488 -560 1602 -476 1602 -350C1602 -224 1488 -140 1317 -140C1146 -140 1032 -224 1032 -350Z M892 -350C892 -140 1062 0 1317 0C1572 0 1742 -140 1742 -350C1742 -560 1572 -700 1317 -700C1062 -700 892 -560 892 -350ZM1996 -489C1996 -531 2074 -560 2185 -560C2310 -560 2418 -523 2458 -467L2586 -534C2526 -634 2372 -700 2197 -700C1994 -700 1856 -611 1856 -479C1856 -205 2446 -329 2446 -216C2446 -172 2358 -142 2227 -142C2111 -142 2006 -179 1964 -235L1836 -168C1898 -68 2057 -2 2236 -2C2444 -2 2586 -92 2586 -225C2586 -495 1996 -372 1996 -489ZM2676 0L3376 0L3376 -140L2816 -140L2816 -280L3326 -280L3326 -420L2816 -420L2816 -560L3376 -560L3376 -700L2676 -700ZM4068 -160C4052 -141 4023 -129 3992 -129C3948 -129 3920 -153 3920 -205C3920 -225 3924 -258 3960 -274Z M4201 3L4385 3L4257 -146C4315 -193 4360 -261 4369 -316L4231 -340C4227 -305 4207 -267 4180 -245L4072 -364C4016 -426 3979 -466 3979 -504C3979 -542 4015 -560 4070 -560C4151 -560 4203 -520 4203 -459L4342 -476C4342 -610 4234 -700 4077 -700C3933 -700 3839 -624 3839 -509C3839 -460 3856 -409 3881 -384C3808 -360 3780 -284 3780 -204C3780 -70 3860 11 3984 11C4051 11 4119 -13 4153 -48Z"/></g><g class="in" style="--d:0.12s"><path d="M-28 1000L352 1000C592 1000 752 860 752 650C752 440 592 300 352 300L-28 300Z M112 860L112 440L329 440C499 440 612 524 612 650C612 776 499 860 330 860ZM844 1000L1001 1000L1091 820L1454 820L1544 1000L1701 1000L1351 300L1194 300Z M1161 680L1273 457L1384 680ZM1788 1000L2168 1000C2408 1000 2568 860 2568 650C2568 440 2408 300 2168 300L1788 300Z M1928 860L1928 440L2145 440C2315 440 2428 524 2428 650C2428 776 2315 860 2146 860ZM2660 1000L3040 1000C3280 1000 3440 860 3440 650C3440 440 3280 300 3040 300L2660 300Z M2800 860L2800 440L3017 440C3187 440 3300 524 3300 650C3300 776 3187 860 3018 860ZM3532 1000L3689 1000L3779 820L4142 820L4232 1000L4389 1000L4039 300L3882 300Z M3849 680L3961 457L4072 680Z"/></g></svg></div>
+    <div class="apre-info">
+      <p class="apre-riga" data-ui><span>La storia senza filtri.</span> <span>Li intervista Fede Salva.</span></p>
+      <p class="apre-quando" data-ui>Giovedì 28 gennaio 2027, ore 21:00<br>Teatro Carani, Sassuolo</p>
+      <div class="apre-acts" data-ui><a class="btn" id="btn1" href="https://www.vivaticket.com/it/ticket/la-storia-senza-filtri-dose-e-dadda/329562" target="_blank" rel="noopener" aria-label="Prendi il biglietto. Si apre Vivaticket in una nuova scheda">Prendi il biglietto</a><button class="play" id="play" type="button"><i aria-hidden="true"></i><span>Ferma</span></button></div>
+      <p class="apre-nota" data-ui>Platea 30&nbsp;€&nbsp;+&nbsp;3&nbsp;€ di&nbsp;commissione online. Si apre Vivaticket.</p>
+    </div>
+  </section>
+
+  <section class="serata" id="serata" aria-labelledby="t-serata">
+    <div class="serata-in">
+      <div class="posto-b" id="slotB"><img class="fermo" src="assets/evento/vivi.webp" alt="Riccardo Dose e Dadda sul palco, seduti su due poltrone rosse, che parlano e ridono." width="1705" height="959" loading="lazy"></div>
+      <div class="serata-t">
+        <h2 class="t" id="t-serata" data-sali>Stavolta le storie sono le loro.</h2>
+        <p class="p" data-sali>Fanno video insieme dal 2021, ma sono amici da prima. Il&nbsp;28&nbsp;gennaio salgono sul palco, Fede Salva fa le domande e loro raccontano la loro vita e il loro lavoro.</p>
+        <dl class="scheda" data-sali>
+          <div><dt>Data</dt><dd>Giovedì 28 gennaio 2027</dd></div>
+          <div><dt>Ora</dt><dd>21:00</dd></div>
+          <div><dt>Luogo</dt><dd>Teatro Carani, via&nbsp;Mazzini&nbsp;28, Sassuolo</dd></div>
+          <div><dt>Prezzo</dt><dd>30&nbsp;€&nbsp;+&nbsp;3&nbsp;€ di&nbsp;commissione online</dd></div>
+          <div><dt>Posti</dt><dd>Platea, numerati</dd></div>
+          <div><dt>Li intervista</dt><dd>Fede Salva</dd></div>
+        </dl>
+        <a class="btn" data-sali href="https://www.vivaticket.com/it/ticket/la-storia-senza-filtri-dose-e-dadda/329562" target="_blank" rel="noopener" aria-label="Prendi il biglietto. Si apre Vivaticket in una nuova scheda">Prendi il biglietto</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="racconto" id="storia" aria-labelledby="t-storia">
+  <div class="racconto-in">
+    <svg class="linee" id="linee" aria-hidden="true"><path class="l-dose f"/><path class="l-dadda f"/><path class="l-dose"/><path class="l-dadda"/></svg>
+    <ol class="passi" id="passi">
+      <li class="passo squadra"><h2 class="riga" id="t-storia"><span class="sx"><i>Erano</i> <i>compagni</i></span> <span class="dx"><i>di</i> <i>squadra.</i></span></h2><img class="ogg" src="assets/evento/oggetti/palla.webp" alt="" width="900" height="900" loading="lazy"><div class="parole"><p>Si conoscono a Prata di Pordenone, nella squadra di calcio.</p></div></li>
+      <li class="passo coppia"><h3 class="riga"><span class="sx"><i><span class="sr">Dose</span><svg viewBox="10 -710 3376 722" aria-hidden="true" fill="currentColor"><g style="--i:0"><path d="M20 0L400 0C640 0 800 -140 800 -350C800 -560 640 -700 400 -700L20 -700Z M160 -140L160 -560L377 -560C547 -560 660 -476 660 -350C660 -224 547 -140 378 -140Z"/></g><g style="--i:1"><path d="M1032 -350C1032 -476 1146 -560 1317 -560C1488 -560 1602 -476 1602 -350C1602 -224 1488 -140 1317 -140C1146 -140 1032 -224 1032 -350Z M892 -350C892 -140 1062 0 1317 0C1572 0 1742 -140 1742 -350C1742 -560 1572 -700 1317 -700C1062 -700 892 -560 892 -350Z"/></g><g style="--i:2"><path d="M1996 -489C1996 -531 2074 -560 2185 -560C2310 -560 2418 -523 2458 -467L2586 -534C2526 -634 2372 -700 2197 -700C1994 -700 1856 -611 1856 -479C1856 -205 2446 -329 2446 -216C2446 -172 2358 -142 2227 -142C2111 -142 2006 -179 1964 -235L1836 -168C1898 -68 2057 -2 2236 -2C2444 -2 2586 -92 2586 -225C2586 -495 1996 -372 1996 -489Z"/></g><g style="--i:3"><path d="M2676 0L3376 0L3376 -140L2816 -140L2816 -280L3326 -280L3326 -420L2816 -420L2816 -560L3376 -560L3376 -700L2676 -700Z"/></g></svg></i></span> <span class="dx"><i><span class="sr"> e Dadda</span><svg viewBox="-28 290 4417 722" aria-hidden="true" fill="currentColor"><g style="--i:0"><path d="M-28 1000L352 1000C592 1000 752 860 752 650C752 440 592 300 352 300L-28 300Z M112 860L112 440L329 440C499 440 612 524 612 650C612 776 499 860 330 860Z"/></g><g style="--i:1"><path d="M844 1000L1001 1000L1091 820L1454 820L1544 1000L1701 1000L1351 300L1194 300Z M1161 680L1273 457L1384 680Z"/></g><g style="--i:2"><path d="M1788 1000L2168 1000C2408 1000 2568 860 2568 650C2568 440 2408 300 2168 300L1788 300Z M1928 860L1928 440L2145 440C2315 440 2428 524 2428 650C2428 776 2315 860 2146 860Z"/></g><g style="--i:3"><path d="M2660 1000L3040 1000C3280 1000 3440 860 3440 650C3440 440 3280 300 3040 300L2660 300Z M2800 860L2800 440L3017 440C3187 440 3300 524 3300 650C3300 776 3187 860 3018 860Z"/></g><g style="--i:4"><path d="M3532 1000L3689 1000L3779 820L4142 820L4232 1000L4389 1000L4039 300L3882 300Z M3849 680L3961 457L4072 680Z"/></g></svg></i></span></h3><img class="ogg" src="assets/evento/oggetti/coppia.webp" alt="" width="1500" height="760" loading="lazy"><div class="parole"><p><b class="solo-tel">Dose</b>Fa video per hobby, su Facebook, mentre studia fisioterapia. Nel 2017 si laurea e il giorno dopo si trasferisce a Milano.</p><p><b class="solo-tel">Dadda</b>Lavora in magazzino per 15 anni. Ogni tanto fa la comparsa nei video di Dose.</p></div></li>
+      <li class="passo anno torcia"><h3 class="riga" aria-label="2021"><span class="sx" aria-hidden="true"><i>20</i></span><span class="dx" aria-hidden="true"><i>21</i></span></h3><img class="ogg" src="assets/evento/oggetti/torcia.webp" alt="" width="900" height="900" loading="lazy"><div class="parole"><p>Dose vuole girare nei posti abbandonati, ma da solo non ci va. Chiama Dadda, che qualche mese dopo lascia il magazzino.</p></div></li>
+      <li class="passo anno ufo"><h3 class="riga" aria-label="2026"><span class="sx" aria-hidden="true"><i>20</i></span><span class="dx" aria-hidden="true"><i>26</i></span></h3><img class="ogg" src="assets/evento/oggetti/ufo.webp" alt="" width="900" height="900" loading="lazy"><div class="parole"><p>Aprono insieme Space Patty, panini a forma di ufo. Prima a&nbsp;Milano, poi a&nbsp;Torino.</p></div></li>
+      <li class="passo arrivo" id="arrivo"><img class="ogg" src="assets/evento/vivi.webp" alt="" width="1705" height="959" loading="lazy"><h3 class="riga"><i>28 gennaio</i> <i>2027</i></h3><div class="parole"><p>Teatro Carani, Sassuolo. Platea, 30&nbsp;€&nbsp;+&nbsp;3&nbsp;€ di&nbsp;commissione online.</p><a class="btn" id="btnA" href="https://www.vivaticket.com/it/ticket/la-storia-senza-filtri-dose-e-dadda/329562" target="_blank" rel="noopener" aria-label="Prendi il biglietto. Si apre Vivaticket in una nuova scheda">Prendi il biglietto</a><p class="nota">Su Vivaticket vedi i posti liberi e scegli il tuo.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="domande" id="domande" aria-labelledby="t-domande">
+  <div class="domande-t">
+    <h2 class="t" id="t-domande" data-sali>Prima di&nbsp;venire</h2>
+    <p class="p" data-sali>La serata la organizza Flames, l'associazione del Flames Festival. Per qualsiasi altra cosa scrivi a <a href="mailto:flamesfestival@gmail.com">flamesfestival@gmail.com</a>.</p>
+  </div>
+  <div class="faq" id="faq">
+    <details name="faq"><summary><span>Non li conosco. Chi sono?</span><i aria-hidden="true"></i></summary><p>Riccardo Dose fa video da più di dieci anni e il suo canale YouTube ha oltre 3 milioni di iscritti. Dadda è un suo amico e faceva il magazziniere. Dal 2021 girano insieme, e insieme hanno aperto un'hamburgeria a Milano e una a Torino.</p></details>
+    <details name="faq"><summary><span>Che cos'è, uno spettacolo?</span><i aria-hidden="true"></i></summary><p>Un'intervista dal vivo. Dose e Dadda stanno sul palco e Fede Salva fa le domande. Non è una data del tour con Awed.</p></details>
+    <details name="faq"><summary><span>Possono venire anche i minorenni?</span><i aria-hidden="true"></i></summary><p>Sì. È un'intervista, non è vietata ai minori di 18 anni.</p></details>
+    <details name="faq"><summary><span>Quanto si paga in tutto?</span><i aria-hidden="true"></i></summary><p>33 € a persona se compri online: 30 € il biglietto e 3 € la commissione di Vivaticket. Per ora c'è solo il biglietto intero.</p></details>
+    <details name="faq"><summary><span>Siamo in più di uno. Possiamo stare vicini?</span><i aria-hidden="true"></i></summary><p>Se ci sono poltrone libere una accanto all'altra, sì. Sceglile sulla pianta di Vivaticket. Se metti solo il numero di biglietti, i posti li assegna il sistema.</p></details>
+    <details name="faq"><summary><span>Come mi arriva il biglietto?</span><i aria-hidden="true"></i></summary><p>È un e-ticket. All'ingresso basta mostrarlo dal telefono. Per comprare devi accedere a Vivaticket o registrarti.</p></details>
+    <details name="faq"><summary><span>E se arrivo tardi?</span><i aria-hidden="true"></i></summary><p>Il regolamento del teatro dice che dopo l'inizio l'ingresso non è garantito. Si comincia alle 21:00.</p></details>
+    <details name="faq"><summary><span>Vengo in sedia a rotelle.</span><i aria-hidden="true"></i></summary><p>I posti sono in platea, nelle file A e O. Prima di comprare senti la biglietteria del teatro: <a href="tel:+3905361878833">0536 1878833</a>.</p></details>
+  </div>
+</section>
+
+<section class="entra" id="dove" aria-labelledby="t-dove">
+  <div class="entra-in" id="entraIn">
+    <div class="e-sala" id="eSala"><picture><source media="(max-aspect-ratio: 3/4)" srcset="assets/evento/sala-telefono.webp"><img src="assets/evento/sala-largo.webp" alt="La sala del Teatro Carani con il sipario rosso chiuso." width="1920" height="1080" loading="lazy"></picture><video data-scena="sala" data-stretto="(max-aspect-ratio: 3/4)" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+    <div class="e-fac" id="eFac"><div class="e-quadro" id="eQuadro">
+      <div class="e-anta" id="antaS" aria-hidden="true"><img alt="" loading="lazy"></div><div class="e-anta" id="antaD" aria-hidden="true"><img alt="" loading="lazy"></div>
+      <div class="e-muro" id="eMuro"><picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/evento/facciata-telefono.webp"><img src="assets/evento/facciata-largo.webp" alt="La facciata del Teatro Carani di sera, con l'insegna illuminata." width="1920" height="1080" loading="lazy"></picture><video id="scende" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><img class="e-porte" id="ePorte" alt="" loading="lazy" aria-hidden="true"></div>
+    </div></div>
+    <h2 class="t e-t" id="t-dove"><span id="eA">Ci vediamo</span> <span id="eB">in via Mazzini 28.</span></h2>
+    <div class="e-info" id="eInfo">
+      <p class="p">Teatro Carani, Sassuolo. Si comincia alle 21:00, il teatro chiede di arrivare almeno un quarto d'ora prima.</p>
+      <a class="btn btn-2" href="https://www.google.com/maps/search/?api=1&amp;query=Teatro+Carani+via+Mazzini+28+Sassuolo" target="_blank" rel="noopener">Apri la mappa</a>
+    </div>
+    <div class="posto" id="posto">
+      <canvas id="cPosti" aria-hidden="true"></canvas>
+      <img class="posto-ph" src="assets/evento/poltrone/vista.webp" alt="Il palco del Carani visto dalla platea: tre poltrone rosse e il maxischermo del Flames Festival." width="1920" height="1080" loading="lazy">
+      <div class="posto-ui" id="postoUi">
+        <div class="posto-t">
+          <h2 class="t" id="t-posto">Scegli il tuo posto.</h2>
+          <p class="t posto-n" id="pNome" hidden>Fila <select id="pFila" aria-label="Fila"></select>, posto <select id="pNum" aria-label="Posto"></select></p>
+          <p class="p" id="pNota">Su Vivaticket apri la pianta della platea e prendi la poltrona che vuoi.</p>
+        </div>
+        <div class="posto-acts">
+          <button class="btn btn-2" id="pCambia" type="button" hidden>Scegli adesso</button>
+          <a class="btn" id="btnP" href="https://www.vivaticket.com/it/ticket/la-storia-senza-filtri-dose-e-dadda/329562" target="_blank" rel="noopener" aria-label="Prendi il biglietto. Si apre Vivaticket in una nuova scheda">Prendi il biglietto</a>
+        </div>
+      </div>
+      <p class="sr" id="pDice" role="status"></p>
+    </div>
+    <div class="fine-t" id="fine">
+      <h2 class="t" id="t-fine">Con chi vieni a sentirli?</h2>
+      <p class="p">Giovedì 28 gennaio 2027, ore 21:00<br>Teatro Carani, Sassuolo</p>
+      <div class="fine-acts">
+        <a class="btn" id="btnF" href="https://www.vivaticket.com/it/ticket/la-storia-senza-filtri-dose-e-dadda/329562" target="_blank" rel="noopener" aria-label="Prendi il biglietto. Si apre Vivaticket in una nuova scheda">Prendi il biglietto</a>
+        <button class="lk" id="manda" type="button">Mandalo a un amico</button>
+        <button class="lk" id="salva" type="button" aria-expanded="false" aria-controls="cal">Salva la data</button>
+      </div>
+      <div class="cal" id="cal" hidden><a class="lk" href="assets/evento/dose-dadda-28-gennaio.ics" download>iPhone e Outlook</a><a class="lk" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Dose%20%26%20Dadda%20al%20Teatro%20Carani&amp;dates=20270128T210000%2F20270128T210000&amp;ctz=Europe%2FRome&amp;details=Li%20intervista%20Fede%20Salva.%20Si%20comincia%20alle%2021%3A00%2C%20vieni%20almeno%20un%20quarto%20d%27ora%20prima.%0AIl%20biglietto%20%C3%A8%20su%20Vivaticket%3A%20https%3A%2F%2Fwww.vivaticket.com%2Fit%2Fticket%2Fla-storia-senza-filtri-dose-e-dadda%2F329562&amp;location=Teatro%20Carani%2C%20via%20Mazzini%2028%2C%2041049%20Sassuolo%20MO" target="_blank" rel="noopener">Google Calendar</a></div>
+      <p class="esito" id="esito" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<div class="barra" id="barra" inert><p>28 gennaio<br>30&nbsp;€&nbsp;+&nbsp;3&nbsp;€</p><a class="btn" href="https://www.vivaticket.com/it/ticket/la-storia-senza-filtri-dose-e-dadda/329562" target="_blank" rel="noopener" aria-label="Prendi il biglietto. Si apre Vivaticket in una nuova scheda">Prendi il biglietto</a></div>
+</main>
+
+<!-- foot -->
+<footer class="foot" id="avvisami">
+  <div class="foot-in">
+    <p class="foot-ev">Organizza FLAMES A.P.S. A.S.D. · <a href="mailto:flamesfestival@gmail.com">flamesfestival@gmail.com</a><br>Flames Festival 2027, in arrivo.</p>
+    <ul class="loghi" aria-label="Con"><li><img src="assets/evento/logo-sassuolo.webp" alt="Comune di Sassuolo" loading="lazy" width="129" height="237"></li><li><img src="assets/evento/logo-vivaticket.webp" alt="Vivaticket" loading="lazy" width="662" height="74"></li></ul>
+    <div class="foot-base">
+      <img src="assets/logo-flames.png" alt="Flames Festival" width="400" height="200">
+      <nav aria-label="Pagine"><a href="https://www.flamesfestival.it/" aria-current="page">Home</a><a href="https://www.flamesfestival.it/festival-2026">Festival 2026</a><a href="https://www.flamesfestival.it/edizioni">Edizioni</a><a href="https://www.flamesfestival.it/festival-2025">Festival 2025</a><a href="https://www.flamesfestival.it/ale-della-giusta">Ale Della Giusta</a><a href="https://www.flamesfestival.it/flames-cup">Flames Cup</a><a href="https://www.flamesfestival.it/partner">Partner</a><a href="https://www.flamesfestival.it/chi-siamo">Chi siamo</a><a href="https://www.flamesfestival.it/contatti">Contatti</a><a href="https://www.flamesfestival.it/safeguarding">Safeguarding</a><a href="https://www.instagram.com/flamesfestival/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@flames.festival" target="_blank" rel="noopener">TikTok</a></nav>
+      <p>Flames A.P.S. A.S.D. · P.IVA e C.F. 04219220367 · pista di atletica, Piazza Falcone Borsellino, Sassuolo (MO) · © 2026</p>
+      <div class="foot-legal">
+        <nav aria-label="Note legali"><a href="https://www.iubenda.com/privacy-policy/60124187" target="_blank" rel="noopener">Privacy Policy</a><a href="https://www.iubenda.com/privacy-policy/60124187/cookie-policy" target="_blank" rel="noopener">Cookie Policy</a><a href="#" class="iubenda-cs-preferences-link">Preferenze cookie</a></nav>
+        <a class="firma" href="mailto:andreazannoni922@gmail.com?subject=Ciao%20Andrea%2C%20vorrei%20un%20sito%20web&body=Ciao%20Andrea%2C%0A%0Aho%20visto%20il%20sito%20di%20Flames%20Festival%20e%20vorrei%20parlarti%20di%20un%20sito%20web%20per%20la%20mia%20attivit%C3%A0.%0A%0ANome%20e%20attivit%C3%A0%3A%0ATelefono%3A%0A%0AGrazie%21">Sito realizzato da <b>Andrea Zannoni</b> <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- /foot -->
+
+<!-- menu -->
+<nav class="menu" id="menu" aria-label="Menu" aria-hidden="true">
+  <div class="menu-head"><img src="assets/logo-flames.png" alt="Flames Festival" width="400" height="200"><button class="menu-b" id="menuX">Chiudi</button></div>
+  <ul>
+    <li><a data-k="0" href="https://www.flamesfestival.it/" style="--i:0">Home</a></li>
+    <li><a data-k="1" href="https://www.flamesfestival.it/festival-2026" style="--i:1">Festival 2026</a></li>
+    <li><a data-k="2" href="https://www.flamesfestival.it/edizioni" style="--i:2">Edizioni</a></li>
+    <li><a data-k="3" href="https://www.flamesfestival.it/flames-cup" style="--i:3">Flames Cup</a></li>
+    <li><a data-k="4" href="https://www.flamesfestival.it/partner" style="--i:4">Partner</a></li>
+    <li><a data-k="5" href="https://www.flamesfestival.it/chi-siamo" style="--i:5">Chi siamo</a></li>
+    <li><a data-k="6" href="https://www.flamesfestival.it/contatti" style="--i:6">Contatti</a></li>
+  </ul>
+  <div class="win" id="win"><img id="winImg" src="" alt=""></div>
+  <p class="menu-foot"><a href="https://www.instagram.com/flamesfestival/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@flames.festival" target="_blank" rel="noopener">TikTok</a><a href="mailto:flamesfestival@gmail.com">flamesfestival@gmail.com</a><span>Sassuolo (MO)</span></p>
+</nav>
+<!-- /menu -->
+
+<script type="module">
+import { reduce, lenis } from './js/site.js';
+const $ = (id) => document.getElementById(id), root = document.documentElement, qq = (s, d = document) => [...d.querySelectorAll(s)];
+const lerp = (a, b, t) => a + (b - a) * t, clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), liscia = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+clearTimeout(window._ripiego); root.classList.add('ready');
+const LETTERE = [["M20 0L400 0C640 0 800 -140 800 -350C800 -560 640 -700 400 -700L20 -700Z M160 -140L160 -560L377 -560C547 -560 660 -476 660 -350C660 -224 547 -140 378 -140Z", "M1032 -350C1032 -476 1146 -560 1317 -560C1488 -560 1602 -476 1602 -350C1602 -224 1488 -140 1317 -140C1146 -140 1032 -224 1032 -350Z M892 -350C892 -140 1062 0 1317 0C1572 0 1742 -140 1742 -350C1742 -560 1572 -700 1317 -700C1062 -700 892 -560 892 -350Z", "M1996 -489C1996 -531 2074 -560 2185 -560C2310 -560 2418 -523 2458 -467L2586 -534C2526 -634 2372 -700 2197 -700C1994 -700 1856 -611 1856 -479C1856 -205 2446 -329 2446 -216C2446 -172 2358 -142 2227 -142C2111 -142 2006 -179 1964 -235L1836 -168C1898 -68 2057 -2 2236 -2C2444 -2 2586 -92 2586 -225C2586 -495 1996 -372 1996 -489Z", "M2676 0L3376 0L3376 -140L2816 -140L2816 -280L3326 -280L3326 -420L2816 -420L2816 -560L3376 -560L3376 -700L2676 -700Z"], ["M-28 1000L352 1000C592 1000 752 860 752 650C752 440 592 300 352 300L-28 300Z M112 860L112 440L329 440C499 440 612 524 612 650C612 776 499 860 330 860Z", "M844 1000L1001 1000L1091 820L1454 820L1544 1000L1701 1000L1351 300L1194 300Z M1161 680L1273 457L1384 680Z", "M1788 1000L2168 1000C2408 1000 2568 860 2568 650C2568 440 2408 300 2168 300L1788 300Z M1928 860L1928 440L2145 440C2315 440 2428 524 2428 650C2428 776 2315 860 2146 860Z", "M2660 1000L3040 1000C3280 1000 3440 860 3440 650C3440 440 3280 300 3040 300L2660 300Z M2800 860L2800 440L3017 440C3187 440 3300 524 3300 650C3300 776 3187 860 3018 860Z", "M3532 1000L3689 1000L3779 820L4142 820L4232 1000L4389 1000L4039 300L3882 300Z M3849 680L3961 457L4072 680Z"]];
+const ev = $('ev'), clip = $('clip'), film = $('film'), play = $('play'), slotB = $('slotB'), serata = $('serata'), storia = $('storia'), linee = $('linee'), btnA = $('btnA'), dove = $('dove'), domande = $('domande'), c3d = $('c3d'), barra = $('barra');
+const stretto = () => innerWidth <= 900, ritratto = () => innerWidth / innerHeight < .75, TAGLIO = matchMedia('(max-aspect-ratio: 1/1)').matches ? 9 / 16 : matchMedia('(max-aspect-ratio: 3/2)').matches ? 5 / 4 : 16 / 9, FOTO = { [9 / 16]: [.918, .0657], [5 / 4]: [1, .1187], [16 / 9]: [1, 0] }[TAGLIO];   // quanto spazio occupa il biglietto nell'ultimo fotogramma del video, e dove
+const coppia = $('vivo'), clipIn = $('clipIn'); const testoB = document.querySelector('.serata-t'); let H = innerHeight, W = innerWidth, tre = null, tempo = 0, prima = performance.now();
+
+// ── 1 · il video va da solo ──
+const quadroFine = clip.querySelector('.clip-ph').cloneNode(true); quadroFine.classList.add('clip-ult'); quadroFine.querySelectorAll('source').forEach((x) => (x.srcset = x.srcset.replace('inizio', 'fine'))); quadroFine.querySelector('img').src = 'assets/evento/apertura-fine.webp'; quadroFine.querySelector('img').removeAttribute('fetchpriority'); film.after(quadroFine);
+// Dose e Dadda che si muovono: un giro continuo che riparte dall'ultimo fotogramma del film e poi vive sul biglietto
+let girato = false, vede = false; const carica = () => { if (reduce || coppia.preload === 'auto') return; coppia.preload = 'auto'; coppia.load(); };
+coppia.addEventListener('playing', () => { girato = true; }); if (!reduce) { film.addEventListener('playing', () => setTimeout(carica, 2500), { once: true }); addEventListener('scroll', carica, { once: true, passive: true }); }
+const muovi = (si) => { if (reduce) return; if (si && coppia.paused) { carica(); coppia.play().catch(() => {}); } else if (!si && !coppia.paused) coppia.pause(); };
+let fermato = reduce, finito = false;
+const nome = () => { const s = finito ? 'da-capo' : film.paused ? 'play' : 'pausa'; play.dataset.s = s; play.lastElementChild.textContent = s === 'da-capo' ? 'Rivedi' : s === 'play' ? 'Riprendi' : 'Ferma'; };
+const parti = () => film.play().catch(() => nome());
+film.addEventListener('playing', () => { finito = false; clip.classList.add('va'); nome(); }); film.addEventListener('pause', nome); film.addEventListener('ended', () => { finito = true; if (coppia.currentTime) { girato = false; coppia.pause(); coppia.currentTime = 0; } muovi(true); nome(); });
+// telefono: mentre Fede prende il biglietto i nomi si tolgono dalla sua mano, e tornano quando scopre Dose e Dadda
+const nomiEv = document.querySelector('.apre-nomi'), libera = () => nomiEv.classList.toggle('via', ritratto() && !film.paused && film.currentTime > 11.3 && film.currentTime < 17.3); ['timeupdate', 'pause', 'ended', 'seeked'].forEach((e) => film.addEventListener(e, libera));
+play.addEventListener('click', () => { if (finito) film.currentTime = 0; fermato = !film.paused && !finito; if (fermato) { film.pause(); nome(); } else { finito = false; parti(); } });
+if (reduce) { const f = clip.querySelector('.clip-ph'); f.querySelectorAll('source').forEach((s) => (s.srcset = s.srcset.replace('inizio', 'fine'))); f.querySelector('img').src = 'assets/evento/apertura-fine.webp'; finito = true; nome(); } else parti();
+// ingresso dei testi (tempi di Avelon Drive)
+const ui = qq('[data-ui]');
+document.fonts.ready.then(() => { qq('.apre-nomi .in').forEach((g) => g.classList.add('on')); if (reduce) return ui.forEach((e) => e.style.setProperty('--in', 1)); const t0 = performance.now(); ui.forEach((e) => e.classList.add('is-anim'));
+  const passo = (t) => { let vivi = false; ui.forEach((e, i) => { const k = clamp((t - t0 - (i ? 450 + i * 90 : 150)) / (i ? 900 : 1400)); e.style.setProperty('--in', k >= 1 ? 1 : 1 - 2 ** (-10 * k)); if (k < 1) vivi = true; else e.classList.remove('is-anim'); }); if (vivi) requestAnimationFrame(passo); }; requestAnimationFrame(passo); });
+function apertura() {
+  const y = Math.max(0, scrollY), top = serata.offsetTop + $('scena').offsetTop, x = clamp(y / top), g = x < .5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2, h = clip.parentNode.clientHeight, k = TAGLIO;
+  const pw = Math.max(W, h * k), ph = pw / k, s0 = serata.getBoundingClientRect(), r = slotB.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top - s0.top + r.height / 2;
+  const s = lerp(1, r.width / pw, g), a = liscia(0, .8, g), z = lerp(1, 1 / FOTO[0], g), hw = Math.min(pw * s / 2, lerp(W / 2, FOTO[0] * z * pw * s / 2, a)), hh = lerp(h / 2, FOTO[0] * z * pw * s * 959 / 1705 / 2, a), dy = FOTO[1] * pw, tx = lerp(0, cx - W / 2, g), ty = lerp(0, cy - h / 2, g);
+  clip.style.width = pw + 'px'; clip.style.height = ph + 'px'; clip.style.transform = `translate(-50%, -50%) translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${s.toFixed(4)})`;
+  clip.style.clipPath = `inset(${Math.max(0, ph / 2 - hh / s).toFixed(1)}px ${Math.max(0, pw / 2 - hw / s).toFixed(1)}px round ${(g * r.width * .014 / s).toFixed(1)}px)`;
+  const r0 = Math.min(1, W / .82 / pw), rs = lerp(r0, 1, liscia(0, .5, g)); clipIn.style.transform = `translateY(${(-(1 - rs) * ph / 2).toFixed(1)}px) scale(${(z * rs).toFixed(4)}) translateY(${(-dy * g).toFixed(1)}px)`; clipIn.classList.toggle('alta', rs < 1);   // finestre altissime: il quadro si stringe finché Dose e Dadda ci stanno tutti e due, sotto resta il buio del palco
+  const visto = reduce || finito, c = visto ? 1 : liscia(.02, .3, g); quadroFine.style.opacity = visto ? 0 : c; coppia.style.opacity = girato ? c : 0;   // a film finito il giro vivo è già lì; se si scorre prima, ci si arriva sfumando
+  if (!stretto()) testoB.style.opacity = tre ? liscia(.76, 1, g) : 1;
+  const via = tre ? liscia(.84, 1, g) : 0; clip.style.opacity = 1 - via; clip.style.visibility = via >= 1 ? 'hidden' : 'visible';
+  if (root.classList.contains('no3d')) { clip.style.transform = `translate(-50%, -50%) translateY(${-y}px)`; clip.style.clipPath = 'none'; coppia.style.opacity = finito && girato ? 1 : 0; quadroFine.style.opacity = 0; testoB.style.opacity = 1; clip.style.visibility = y > h ? 'hidden' : 'visible'; }
+  if (g > .34 && !film.paused) { film.pause(); film._zitto = true; } else if (g < .3 && film._zitto) { film._zitto = false; if (!fermato && !finito) parti(); }
+  ui.forEach((e, i) => { const o = clamp(y / H / (i ? .22 : .3)); e.style.setProperty('--out', o); if (!reduce) e.classList.toggle('is-anim', o > 0 && o < 1 || +e.style.getPropertyValue('--in') < 1); e.style.visibility = o >= 1 ? 'hidden' : ''; });
+  root.classList.toggle('in-apre', y < H * .72);
+  return { g, x: lerp(W / 2, cx, g), y: g < 1 ? h / 2 + ty + dy * (1 - g) * z * s : r.top + r.height / 2, w: FOTO[0] * z * pw * s, wSlot: r.width };
+}
+
+// ── 3 · la storia: pallone, telefono e scatolone, torcia, panino a ufo, biglietto (Kilo, Profitize Build) ──
+const passi = qq('#passi > .passo'), N = passi.length, righe = qq('.torcia .riga i'), TAU = Math.PI * 2, morb = (v) => { const x = clamp(v); return x * x * x * (x * (x * 6 - 15) + 10); }, luce = { a: -.2, f: 0 }; let q = -1, meta = -1, punta = null;
+if (matchMedia('(hover: hover)').matches) addEventListener('pointermove', (e) => { punta = [e.clientX, e.clientY]; }, { passive: true });
+/** dove sta l'oggetto a ogni passo: x, y, raggio in pixel e distanza fra i due corpi in raggi */
+function posa(i) {
+  const L = Math.max(0, i); if (L >= N - 1) { const su = 84, w = Math.max(200, Math.min(W * (stretto() ? .82 : .46), (cima - su) * .82 * 1.778)); return { x: W / 2, y: su + (cima - su) * .5, r: w / 1.9, sx: 0, sy: 0 }; }
+  if (stretto()) return L === 1 ? { x: W * .21, y: 92 + H * .285, r: W * .172, sx: 0, sy: -H * .185 / (W * .172) } : { x: W / 2, y: L ? H * .45 : 82 + W * .44 + H * .178, r: Math.min(W * .345, H * .158), sx: 0, sy: 0 };
+  const r = Math.min(W * .165, H * .285); return L === 1 ? { x: W / 2, y: H * .425, r: r * .76, sx: 1.16, sy: 0 } : { x: W / 2, y: H * .425, r: L ? r : r * .8, sx: 0, sy: 0 };
+}
+const GIRI = [[.26, .5, .1], [.1, .2, 0], [.1, 0, 0], [.2, .3, -.1]];
+function racconto(dt) {
+  const b = storia.getBoundingClientRect(), su = b.top, corsa = b.height - H; if (su > H * 1.1 || b.bottom < -H * .1) { q = su > 0 ? -1 : N - 1; meta = q; return null; }
+  const m = su > H * (tre ? .36 : .72) ? -1 : clamp(Math.round(-su / (corsa / (N - 1))), 0, N - 1); if (m !== meta) { meta = m; passi.forEach((e, i) => { e.classList.toggle('ora', i === m); e.classList.toggle('fatto', i < m); }); storia.classList.toggle('buia', m === 2 || m === 3); storia.classList.toggle('arrivata', m === N - 1); }
+  const d = m - q, v = dt / 1.25 * Math.max(1, Math.abs(d) * 1.5); q = Math.abs(d) <= v ? m : q + Math.sign(d) * v; luce.f = q;
+  const seg = clamp(Math.floor(q), -1, N - 2), f = q - seg, e = morb(f), A = posa(seg), B = posa(seg + 1), dy = Math.max(0, su) + Math.min(0, b.bottom - H), l = (k) => lerp(A[k], B[k], e);
+  if (!stretto()) { const x = lerp(-.02, 1.04, clamp((q + .75) / (N - 1 + .4))); for (const [p, L] of tracce) p.style.strokeDashoffset = L * (1 - Math.max(0, x)); }
+  const esce = liscia(H * .98, H * .74, b.bottom); passi[N - 1].style.opacity = 1 - esce; return { esce, seg, f, e, su, fine: b.bottom, x: l('x'), y: l('y') + dy, r: l('r') * (1 - .16 * Math.sin(Math.PI * f) * (f > 0 ? 1 : 0)), sep: [l('sx'), l('sy')], dy };
+}
+let tracce = [], cima = innerHeight * .5; const misuraCima = () => { cima = passi[N - 1].querySelector('.riga').offsetTop; };
+function linea() {                                              // due nastri: insieme, separati quando lui fa video e l'altro lavora, poi di nuovo insieme
+  const p = qq('path', linee), y = H * .715, o = H * .026, c = [W * .27, W * .37, W * .63, W * .73], d = (s) => `M0 ${y + s * 3.5} H${c[0]} C${(c[0] + c[1]) / 2} ${y + s * 3.5} ${(c[0] + c[1]) / 2} ${y + s * o} ${c[1]} ${y + s * o} H${c[2]} C${(c[2] + c[3]) / 2} ${y + s * o} ${(c[2] + c[3]) / 2} ${y + s * 3.5} ${c[3]} ${y + s * 3.5} H${W}`;
+  p.forEach((e, i) => e.setAttribute('d', d(i % 2 ? 1 : -1))); tracce = p.slice(2).map((e) => { const L = e.getTotalLength(); e.style.strokeDasharray = L + ' ' + L; return [e, L]; });
+}
+
+// ── il biglietto grande, la platea, gli oggetti e la luce: tutto nello stesso WebGL ──
+let vivo = 0;
+function scena3(o, s, dt) {
+  const tel = stretto(), box = slotB.getBoundingClientRect(), rosso = [156, 28, 24]; let vista = false;
+  if (o.g > .06 && box.top < H && box.bottom > -H * .6) {        // la platea si riempie
+    const y = Math.max(0, scrollY), posa = clamp((y - H * (tel ? .42 : .5)) / (H * (tel ? .62 : .92))), bordo = tel ? 0 : testoB.getBoundingClientRect().right, cx = box.left + box.width / 2, su = box.bottom + (tel ? 20 : Math.max(26, H * .035)), giu = tel ? box.bottom + 158 : Math.max(su + 120, box.bottom + Math.min(H * .42, box.width * .54));
+    tre.platea({ nasce: liscia(.06, .72, o.g), posa, c: { x: o.x, y: o.y, w: Math.min(o.w, W * (tel ? .9 : .52)) }, sala: { x: cx, su, giu, mezza: tel ? W / 2 - 14 : Math.min(cx - bordo - 26, box.width * .66) }, testo: bordo, riparo: tel ? 0 : liscia(.55, .9, o.g), tempo, dt, fondo: rosso, opaco: tel ? liscia(.12, .3, o.g) * liscia(H * .2, H * .55, giu) : liscia(.06, .2, o.g) });
+  }
+  let a = null; const op = s ? 1 - s.esce : 1; const uno = s ? posa(0) : null, ult = s ? posa(N - 1) : null, TA = .36, TB = .36;
+  if (!s || (q < -1 + TA && s.seg < 0)) {                         // prima della storia: sta davanti alla platea, poi viene al centro e si mette di taglio
+    const k = !s ? 0 : tel ? +(o.y + o.w * .36 < 0) : liscia(H * 1.02, H * .34, s.su), e = s ? morb((q + 1) / TA) : 0; a = { x: o.x, y: o.y, w: o.w, ry: e * Math.PI / 2 };
+    if (k) { a.x = lerp(a.x, uno.x, k); a.y = lerp(a.y, uno.y + s.dy, k); a.w = lerp(a.w, lerp(uno.r * 2.3, uno.r * 1.9, e), k); } if (o.g < .8) a = null;
+  } else if (s && q > N - 1 - TB) { const e = 1 - morb((q - (N - 1 - TB)) / TB); a = { x: ult.x, y: ult.y + s.dy, w: ult.r * 1.9, ry: -e * Math.PI / 2 }; }
+  if (a && a.y + a.w * .4 > 0 && a.y - a.w * .4 < H) {
+    vivo += ((o.g >= .995 && Math.abs(a.ry) < .02 ? 1 : 0) - vivo) * Math.min(1, dt * 3.2); const w = a.w * (1 - .05 * vivo), z = { y: a.y, largo: w, rz: 0, ry: a.ry, solo: 0 }; tre.biglietto({ a: { ...z, x: a.x - w / 4 }, b: { ...z, x: a.x + w / 4 }, t: 0, vivo: vivo * (1 - Math.min(1, Math.abs(a.ry) * 2)), opaco: op, tempo, dt }); vista = true;
+  } else vivo = 0;
+  if (s && !a && s.y + s.r * 2.4 > 0 && s.y - s.r * 2.4 < H) {     // l'oggetto
+    const { seg, f, e } = s; let A = seg + 1, B = seg + 2, k = e, ry0, ry1, gA, gB;
+    if (seg < 0) { A = 0; B = 1; k = morb((f - TA * .8) / (1 - TA * .8)); } else if (seg >= N - 2) { A = N - 1; B = 0; k = morb(f / (1 - TB)); }
+    const lato = [0, Math.PI / 2, 0], culla = Math.sin(tempo * .8) * .07, sotto = s.y + Math.sin(tempo * 1.1) * s.r * .022, dir = Math.cos(luce.a);
+    const mira = punta && s.su < H * .3 ? Math.atan2(punta[1] - s.y, punta[0] - s.x) : (tel ? -Math.PI / 2 + Math.sin(tempo * .8) * .42 : -.16 + Math.sin(tempo * .55) * .3); let da = mira - luce.a; da = Math.atan2(Math.sin(da), Math.cos(da)); luce.a += da * Math.min(1, dt * 4.5);
+    const G = (i) => i < 0 ? lato : i >= N - 1 ? [0, -Math.PI / 2, 0] : i === 2 ? [.08, -.55 * dir, -luce.a] : i === 0 ? [GIRI[0][0], GIRI[0][1] + tempo * .32, GIRI[0][2]] : i === 3 ? [GIRI[3][0] + culla, GIRI[3][1] + tempo * .5, GIRI[3][2] + culla * .8] : GIRI[i];
+    gA = G(seg); gB = G(seg + 1); const gi = [lerp(gA[0], gB[0], e), lerp(gA[1], gB[1] + (seg < 0 || seg >= N - 2 ? TAU : TAU), e), lerp(gA[2], gB[2], e)], coppia = seg === 1 ? 1 - e : seg === 0 ? e : 0, sp = (1 - coppia) * 2.4, bx = punta ? (punta[0] / W - .5) * .3 : 0;
+    const F = [fondoOra[0], fondoOra[1], fondoOra[2]], buio = clamp(q - 1) - clamp(q - 3);
+    tre.oggetto({ a: A, b: B, k: k < .0005 ? 0 : k > .9995 ? 1 : k, x: s.x, y: sotto, r: s.r, sep: s.sep, giro: gi, giro1: [.06 + culla, .42 + bx + culla - sp, .08], giro2: [.36, -.52 + bx - culla + sp, .02], luce: 1, ombra: .34 * (1 - buio), fondo: F, tempo, dt, opaco: op }); vista = true;
+    const t = 1 - Math.min(1, Math.abs(q - 2) * 2.2), u = 1 - Math.min(1, Math.abs(q - 3) * 2.2), yaw = Math.cos(.55 * dir);
+    if (t > 0) { const c = Math.cos(luce.a), n = Math.sin(luce.a), lx = s.x + c * s.r * .8 * yaw, ly = sotto + n * s.r * .8, lungo = Math.hypot(W, H) * .62; tre.fascio({ x: lx, y: ly, ang: luce.a, lungo, largo0: s.r * .52, largo1: lungo * .74, forza: .62 * t, colore: [1, .86, .64] });
+      const px = punta ? Math.min(Math.hypot(punta[0] - s.x, punta[1] - s.y), W * .46) : tel ? Math.max(W * .26, s.y - 82 - H * .11) : W * .33; for (const i of righe) { const z = i.getBoundingClientRect(); i.style.setProperty('--lx', (s.x + c * px - z.left).toFixed(0) + 'px'); i.style.setProperty('--ly', (s.y + n * px - z.top).toFixed(0) + 'px'); } }
+    if (u > 0) tre.fascio({ x: s.x + s.r * .05, y: sotto + s.r * .1, ang: Math.PI / 2 + .1, lungo: H * .62, largo0: s.r * .8, largo1: s.r * 2.6, forza: .30 * u, colore: [1, .74, .42] });
+  }
+  return vista;
+}
+
+// ── 5 · l'entrata: la facciata si apre fra le parole, si scende al portone, si aprono le ante, si è in sala ──
+const eIn = $('entraIn'), eFac = $('eFac'), eQ = $('eQuadro'), eMuro = $('eMuro'), eSala = $('eSala'), eInfo = $('eInfo'), eT = $('t-dove'), eA = $('eA'), eB = $('eB'), scende = $('scende'), porte = $('ePorte'), ante = [$('antaS'), $('antaD')], finale = $('fine');
+// il vano da aprire, in frazioni della figura: il portone nel film largo, la finestra accesa in mezzo sul telefono; insegna = cosa si vede nella fessura
+const VANO = { largo: { k: 16 / 9, p: [[610, 522.5], [612, 514], [620, 509.5], [630, 508.5], [945, 508.5], [955, 511], [962, 516], [964, 521], [938.5, 842.5], [631, 848.5]].map(([x, y]) => [x / 1600, y / 900]), mezzo: .4925, insegna: [.5165, .262, .205] }, alto: { k: 1530 / 2720, p: [[483, 1492], [1021, 1491], [993, 2064], [495, 2067]].map(([x, y]) => [x / 1530, y / 2720]), mezzo: .4915, insegna: [.548, .507, .47] } };
+// sul telefono la parete è fotografata da due punti: l'insegna e il portone. Questi quattro punti sono gli stessi nelle due foto, e la camera passa dall'una all'altra
+const PARETE = { v: [[200, 420], [1330, 420], [1330, 1210], [200, 1210]], f: [[398, 1351.5], [769, 1324.8], [800.7, 1589.3], [373.9, 1627.5]], sim: [.36966, .029329, 274.005, -.029329, .36966, 1182.368], k: .37082 };
+const omografia = (a, b) => { const M = []; a.forEach(([x, y], i) => { const [u, v] = b[i]; M.push([x, y, 1, 0, 0, 0, -u * x, -u * y, u], [0, 0, 0, x, y, 1, -v * x, -v * y, v]); });
+  for (let i = 0; i < 8; i++) { let p = i; for (let r = i + 1; r < 8; r++) if (Math.abs(M[r][i]) > Math.abs(M[p][i])) p = r; [M[i], M[p]] = [M[p], M[i]]; for (let r = 0; r < 8; r++) if (r !== i) { const k = M[r][i] / M[i][i]; for (let j = i; j < 9; j++) M[r][j] -= k * M[i][j]; } }
+  const h = M.map((r, i) => r[8] / r[i]); return `matrix3d(${[h[0], h[3], 0, h[6], h[1], h[4], 0, h[7], 0, 0, 1, 0, h[2], h[5], 0, 1].map((n) => +n.toFixed(9)).join(',')})`; };
+let E = null; const eT2 = eT.cloneNode(true); eT2.removeAttribute('id'); qq('[id]', eT2).forEach((e) => e.removeAttribute('id')); eT2.setAttribute('aria-hidden', 'true'); eT2.classList.add('chiara'); if (!reduce) eFac.append(eT2); const parole2 = [[eA, eT2.children[0], 'a'], [eB, eT2.children[1], 'b']];
+function misuraEntrata() {
+  if (reduce) return; const alto = W / H <= 1, v = alto ? VANO.alto : VANO.largo, hh = eFac.clientHeight, w = Math.max(W * (alto ? 1.21 : 1), hh * v.k), h = w / v.k, ox = (W - w) / 2, oy = alto ? clamp(hh * .6 - h * .654, hh - h, 0) : (hh - h) / 2, xs = v.p.map((p) => p[0]), ys = v.p.map((p) => p[1]), b = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+  eQ.style.width = w + 'px'; eQ.style.height = h + 'px'; const pt = v.p.map(([x, y]) => `${(x * w).toFixed(1)}px ${(y * h).toFixed(1)}px`), buco = `polygon(evenodd, 0 0, ${w}px 0, ${w}px ${h}px, 0 ${h}px, 0 0, ${pt.join(', ')}, ${pt[0]}, 0 0)`, mx = v.mezzo * w;
+  const src = alto ? 'assets/evento/portone-telefono.webp' : 'assets/evento/porte.webp'; ante.forEach((a, i) => { const im = a.firstElementChild; if (im.getAttribute('src') !== src) im.src = src; a.style.clipPath = `polygon(${v.p.map(([x, y]) => `${(i ? Math.max(x * w, mx) : Math.min(x * w, mx)).toFixed(1)}px ${(y * h).toFixed(1)}px`).join(', ')})`; a.style.transformOrigin = `${(i ? b[2] : b[0]) * w}px 50%`; });
+  if (porte.getAttribute('src') !== src) porte.src = src; const quadro = eMuro.firstElementChild, w0 = alto ? Math.max(W, hh * 2 / 3) : w, h0 = alto ? w0 * 1.5 : h; quadro.style.cssText = alto ? `width:${w0}px;height:${h0}px;transform-origin:0 0` : ''; porte.style.cssText = alto ? 'transform-origin:0 0' : ''; eQ.style.perspectiveOrigin = `${mx}px ${(b[1] + b[3]) / 2 * h}px`;
+  // le parole: in partenza su una riga (sul telefono su due) con la fessura in mezzo
+  const fs = parseFloat(getComputedStyle(eT).fontSize), G =  parseFloat(getComputedStyle(serata.firstElementChild).paddingLeft), wa = eA.offsetWidth, wb = eB.offsetWidth, sp = fs * .24; let P;
+  if (stretto()) { const y0 = Math.max(92, H * .16), hf = Math.min(H * .30, W * .62); P = { a: [[G, y0], [G, 92]], b: [[G, y0 + fs * 1.22 + hf], [G, 92 + fs * .95]], f: [G, y0 + fs * 1.12, W - 2 * G, hf - fs * .06] }; }
+  else { const f = fs * 1.75, tot = wa + wb + f + sp * 2, x = (W - tot) / 2, y = H * .44 - fs / 2, yb = H - eInfo.offsetHeight - H * .065 - fs * 1.35; P = { a: [[x, y], [G, yb]], b: [[x + wa + f + sp * 2, y], [G + wa + fs * .17, yb]], f: [x + wa + sp, y + fs * .02, f, fs * .92] }; }
+  E = { alto, quadro, w0, h0, v, w, h, ox, oy, b, buco, P, hh, cx: (b[0] + b[2]) / 2 * w, cy: (b[1] + b[3]) / 2 * h, bw: (b[2] - b[0]) * w, bh: (b[3] - b[1]) * h, bucato: null };
+}
+const vedi = (e, o, su = 0) => { e.style.opacity = o.toFixed(3); e.style.pointerEvents = o < .5 ? 'none' : 'auto'; e.style.translate = su ? `0 ${su.toFixed(1)}px` : ''; };
+let apertaF = 0;
+// telefono: prima ci si avvicina alle finestre accese, poi si scende al portone; la prospettiva passa da una foto all'altra lungo la strada
+function discesa(g, s, x, y) {
+  const { quadro, w0, w, ox, oy, hh } = E, u = w0 / 1080; if (g <= 0) { quadro.style.transform = `translate(${(x - ox).toFixed(2)}px, ${(y - oy).toFixed(2)}px) scale(${s.toFixed(4)})`; porte.style.opacity = 0; return; }
+  const kv = w / 1530, [a, b, c, d, e, f] = PARETE.sim, vx = (W / 2 - ox) / kv, vy = (hh / 2 - oy) / kv, S1 = kv / PARETE.k, c1 = [a * vx + b * vy + c, d * vx + e * vy + f], z = liscia(0, .56, g), S = u * Math.pow(S1 / u, z), cx = lerp((W / 2 - x) / u, c1[0], z), cy = lerp(1620 - hh / 2 / S, c1[1], liscia(.26, 1, g)), m = liscia(.3, 1, g), D = a * e - b * d, X = cx - c, Y = cy - f, wx = (e * X - b * Y) / D, wy = (a * Y - d * X) / D, sv = S * PARETE.k;
+  const Q = PARETE.f.map(([px, py], i) => { const [qx, qy] = PARETE.v[i]; return [lerp((px - cx) * S, (qx - wx) * sv, m) + W / 2 - ox, lerp((py - cy) * S, (qy - wy) * sv, m) + hh / 2 - oy]; });
+  quadro.style.transform = omografia(PARETE.f.map(([px, py]) => [px * u, py * u]), Q); porte.style.transform = g >= 1 ? 'none' : omografia(PARETE.v.map(([px, py]) => [px * kv, py * kv]), Q);
+  porte.style.opacity = liscia(.03, .2, g); const t = lerp(37.9, -5, liscia(.5, .92, g)); porte.style.maskImage = porte.style.webkitMaskImage = t <= -4.9 ? 'none' : `linear-gradient(transparent ${t.toFixed(2)}%, #000 ${(t + 4.8).toFixed(2)}%)`;
+}
+function entrata() {
+  if (!E) return; const r = dove.getBoundingClientRect(); if (!pChiesto && r.top < H * 1.6) postiCarica(); if (r.top > H || r.bottom < 0) { apertaF = r.top > H ? 0 : 1; if (r.top > H) posto.style.opacity = pLuce = 0; if (P3) P3.ferma(); return; }
+  if (!E.alto && !scende.src && r.top < H * 2.5) { scende.src = 'assets/evento/scende.mp4'; scende.preload = 'auto'; scende.load(); }
+  const z = -r.top / H, tel = E.alto, T = tel ? { a: [-.32, .28], g: [.46, .9], p: [.88, 1.1], e: [.94, 1.32], s: [1.28, 1.4], f: [1.94, 2.08] } : { a: [-.31, .34], g: [.5, 1.0], p: [1.0, 1.23], e: [1.08, 1.5], s: [1.46, 1.6], f: [2.16, 2.3] }, a = liscia(...T.a, z), giu = clamp((z - T.g[0]) / (T.g[1] - T.g[0])), ap = liscia(...T.p, z), en = morb((z - T.e[0]) / (T.e[1] - T.e[0])); apertaF = a;
+  // la fessura: da piccola a tutto schermo
+  const [fx, fy, fw, fh] = E.P.f, L = lerp(fx, 0, a), Tt = lerp(fy, 0, E.alto ? liscia(.55, .95, a) : a), Rr = lerp(W - fx - fw, 0, a), Bb = lerp(E.hh - fy - fh, 0, a); eFac.style.clipPath = a >= 1 ? 'none' : `inset(${Tt.toFixed(1)}px ${Rr.toFixed(1)}px ${Bb.toFixed(1)}px ${L.toFixed(1)}px)`;
+  // la figura: nella fessura si legge l'insegna, poi si apre, infine ci si entra
+  const [ix, iy, iw] = E.v.insegna, s0 = Math.max(fw * 1.0 / (iw * E.w0), fw / E.w0, fh / E.h0), cx = fx + fw / 2, cy = fy + fh / 2; let s = lerp(s0, 1, a), x = lerp(cx - ix * E.w0 * s0, (W - E.w0) / 2, a), y = lerp(cy - iy * E.h0 * s0, tel ? E.hh - E.h0 : E.oy, a);
+  if (tel) { discesa(giu, s, x, y); s = 1; x = E.ox; y = E.oy; }
+  if (en > 0) { const S = Math.max(W / E.bw, H / E.bh) * 1.25, g = s * Math.pow(S / s, en), k = clamp((g - s) / (S - s)), X = lerp(x + E.cx * s, W / 2, liscia(0, .6, en)), Y = lerp(y + E.cy * s, H / 2, liscia(0, .6, en)); s = g; x = Math.min(0, Math.max(W - E.w * g, X - E.cx * g)); y = Math.min(0, Math.max(E.hh - E.h * g, Y - E.cy * g)); }
+  eQ.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) scale(${s.toFixed(4)})`; eFac.style.visibility = en >= 1 ? 'hidden' : 'visible'; eMuro.style.setProperty('--piede', (a * (1 - liscia(.02, .3, giu)) * (tel ? 0 : 1)).toFixed(3));
+  if (!tel) { const t = clamp(giu) * 4.12; if (scende.readyState >= 2) { scende.classList.toggle('on', giu > 0); if (!scende.seeking && Math.abs(scende.currentTime - t) > .02) scende.currentTime = t; } porte.classList.toggle('on', giu >= 1); }
+  const buco = ap > 0; if (E.bucato !== buco) { E.bucato = buco; eMuro.style.clipPath = buco ? E.buco : 'none'; ante.forEach((e) => (e.style.visibility = buco ? 'visible' : 'hidden')); eSala.style.visibility = buco ? 'visible' : 'hidden'; }
+  if (buco) { ante[0].style.transform = `rotateY(${(ap * 104).toFixed(2)}deg)`; ante[1].style.transform = `rotateY(${(-ap * 104).toFixed(2)}deg)`; const X = x + E.cx * s, Y = y + E.cy * s, mw = E.bw * s / 2, mh = E.bh * s / 2, ks = Math.min(1, Math.max(tel ? .42 : .47, 2.3 * mw / W, 2.3 * mh / E.hh)), dentro = (c, m, L) => Math.max(Math.min(c - L / 2 * ks, Math.max(0, c - m)), Math.min(L, c + m) - L * ks); eSala.style.transform = `translate(${dentro(X, mw, W).toFixed(1)}px, ${dentro(Y, mh, E.hh).toFixed(1)}px) scale(${ks.toFixed(4)})`; }
+  // parole
+  const m = liscia(.02, .92, a), via = tel ? liscia(.04, .2, giu) : liscia(.02, .26, giu * 1.1); for (const [e, e2, k] of parole2) { const [p0, p1] = E.P[k]; e.style.transform = e2.style.transform = `translate(${lerp(p0[0], p1[0], m).toFixed(1)}px, ${(lerp(p0[1], p1[1], m) - via * H * .05).toFixed(1)}px)`; } eT.style.opacity = a >= 1 ? 0 : 1; eT2.style.opacity = 1 - via; eT2.style.visibility = via >= 1 ? 'hidden' : 'visible'; vedi(eInfo, liscia(.94, 1, a) * (1 - via), (1 - liscia(.94, 1, a)) * 24 - via * H * .05);
+  const ff = liscia(lerp(...T.f, .4), T.f[1], z); vedi(finale, ff, (1 - ff) * 30); posti(z, T);
+  const v = SALA.v; if (v.src && SALA.pronta) { if (en > .55 && v.paused && !v.ended) v.play().catch(() => v.classList.remove('on')); else if (en <= .1 && v.currentTime > 0) { v.pause(); v.currentTime = 0; } } else if (r.top < H * 2 && !v.src) { v.src = `assets/evento/sala-${matchMedia(v.dataset.stretto).matches ? 'telefono' : 'largo'}.mp4`; v.preload = 'auto'; v.addEventListener('loadeddata', () => { SALA.pronta = true; v.classList.add('on'); }, { once: true }); v.load(); }
+}
+
+// ── il posto: le poltrone volano, si rimontano in sala, ci si siede e si sceglie da dove guardare ──
+const posto = $('posto'), pTela = $('cPosti'), pUi = $('postoUi'), pTit = $('t-posto'), pNome = $('pNome'), pFila = $('pFila'), pNum = $('pNum'), pNota = $('pNota'), pCambia = $('pCambia'); let P3 = null, pChiesto = false, pStato = 'attesa', pOra = 'G9', pPoi = false, pLuce = 0, FILE = {};
+const pScrivi = (n) => { const f = n[0], k = n.slice(1); pFila.value = f; if (pNum.dataset.f !== f) { pNum.dataset.f = f; pNum.replaceChildren(...FILE[f].map((x) => new Option(x, x))); } pNum.value = k; pFila.style.setProperty('--n', f === 'I' ? .5 : f === 'M' ? 1.3 : 1.05); pNum.style.setProperty('--n', k.length); };
+const pMostra = (n) => { pTit.classList.toggle('sr', !!n); pNome.hidden = !n; if (n) pScrivi(n); };
+const pSeduto = (n) => { pStato = 'seduto'; pNota.hidden = false; pOra = n; pMostra(n); pCambia.textContent = 'Cambia posto'; pTela.classList.remove('sceglie'); pNota.textContent = `La vista è ricostruita al computer. Su Vivaticket cerca fila ${n[0]}, posto ${n.slice(1)}: se è ancora libero, è tuo.`; $('pDice').textContent = `Fila ${n[0]}, posto ${n.slice(1)}`; };
+const pAlto = () => { pStato = 'alto'; pNota.hidden = false; pMostra(null); pCambia.textContent = 'Torna seduto'; pNota.textContent = 'Scegli una poltrona e guardi il palco da lì.'; P3.dallAlto(); };
+async function postiCarica() { pChiesto = true; try { if (new URLSearchParams(location.search).has('no3d')) throw new Error('senza 3D'); const { avvia } = await import('./js/poltrone.js'); const v = await avvia(pTela, { base: 'assets/evento/poltrone/', posto: 'G9', piccolo: stretto() || matchMedia('(pointer: coarse)').matches, durata: 11.5, suFine: () => { if (pPoi) { pPoi = false; pAlto(); } else pSeduto(pOra); }, suSopra: (n) => { if (pStato === 'alto') { pMostra(n); pTela.classList.toggle('sceglie', !!n); } }, suScelto: pSeduto });
+  v.posti.forEach((p) => { if (!p.g) (FILE[p.n[0]] ||= []).push(p.n.slice(1)); }); pFila.replaceChildren(...Object.keys(FILE).map((f) => new Option(f, f))); await v.scalda(); P3 = v; } catch (e) { console.warn(e); root.classList.add('no-posti'); } }
+pCambia.addEventListener('click', () => { if (P3.inVolo()) { pPoi = true; P3.affretta(7); } else if (pStato === 'alto') P3.siediti(pOra); else pAlto(); });
+pFila.addEventListener('change', () => { const f = pFila.value, L = FILE[f], k = L.includes(pNum.value) ? pNum.value : L.at(-1); P3.siediti(f + k); }); pNum.addEventListener('change', () => P3.siediti(pFila.value + pNum.value));
+pUi.addEventListener('focusin', () => { if (!reduce && +posto.style.opacity < .9) scrollTo({ top: dove.offsetTop + H * (E.alto ? 1.64 : 1.85), behavior: 'instant' }); });
+function posti(z, T) {
+  const senza = root.classList.contains('no-posti'); pLuce = P3 || senza ? liscia(...T.s, z) : 0; const via = liscia(T.f[0], lerp(...T.f, .6), z);
+  posto.style.opacity = pLuce.toFixed(3); posto.style.pointerEvents = pLuce > .5 ? 'auto' : 'none'; const u = liscia(lerp(...T.s, .4), T.s[1], z) * (1 - via) * +(pLuce > 0); pUi.style.opacity = u.toFixed(3); pUi.style.translate = `0 ${((1 - u) * (via ? -24 : 24)).toFixed(1)}px`; pUi.classList.toggle('spenta', via > .5 || u < .3); pTela.style.pointerEvents = via > .5 ? 'none' : 'auto';
+  if (!P3) return; if (pLuce <= 0) return P3.ferma(); if (pStato === 'attesa') { if (pLuce < .6) return; pStato = 'volo'; pCambia.hidden = false; pNota.hidden = true; P3.parti(); } else P3.vivi();
+  if (via > 0) { if (P3.inVolo()) P3.affretta(4); else if (pStato === 'alto' && via > .5) P3.siediti(pOra); }
+}
+const SALA = { v: document.querySelector('video[data-scena="sala"]'), pronta: false };
+// chi arriva col tabulatore vede quello che sta usando
+finale.addEventListener('focusin', () => { if (!reduce && +finale.style.opacity < .9) scrollTo({ top: dove.offsetTop + dove.offsetHeight - H, behavior: 'instant' }); }); eInfo.addEventListener('focusin', () => { if (!reduce && +eInfo.style.opacity < .9) scrollTo({ top: dove.offsetTop + H * .48, behavior: 'instant' }); }); btnA.addEventListener('focus', () => { if (!reduce && meta !== N - 1) scrollTo({ top: storia.offsetTop + storia.offsetHeight - H, behavior: 'instant' }); });
+
+// ── fondo unico che cambia colore, testata, barra ──
+let ultimo = '', fondoOra = [156, 28, 24]; const ROSSO = [156, 28, 24], NERO = [14, 11, 10], CARTA = [239, 232, 226], mesc = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
+function contorno() {
+  let c = mesc(ROSSO, NERO, morb(q - 1) * (1 - morb(q - (N - 2)))); const dt = domande.getBoundingClientRect(), d = reduce ? +(dt.top < 60) : liscia(H * .98, H * .5, dt.top); if (!reduce) c = mesc(c, CARTA, d); else if (d) c = CARTA; fondoOra = c;
+  const f = `rgb(${c.map(Math.round).join(' ')})`; if (f !== ultimo && !(reduce && d)) { ultimo = f; ev.style.setProperty('--fondo', f); }
+  const v = dove.getBoundingClientRect(), dentro = !reduce && v.top < H * .12 && apertaF > .93; root.classList.toggle('chiaro', d > .5 && !dentro && v.bottom > 60); const k = liscia(H, H * .86, v.bottom); root.style.setProperty('--testa', dentro || v.bottom <= 60 ? `linear-gradient(rgb(14 11 10 / ${(.8 + .2 * k).toFixed(2)}) ${Math.round(30 + 55 * k)}%, rgb(14 11 10 / 0))` : `linear-gradient(${f} 68%, ${f.replace(')', ' / 0)')})`);
+  const vis = (e) => { const b = e.getBoundingClientRect(); return b.top < H && b.bottom > 0 && getComputedStyle(e).visibility !== 'hidden'; }, finaleOra = reduce || +finale.style.opacity > .5, b1 = $('btn1').getBoundingClientRect(), on = scrollY > 10 && (b1.bottom < 0 || scrollY > H * .3) && !(vis(btnA) && meta === N - 1) && !(finaleOra && vis($('btnF'))) && !(pLuce > .5 && v.bottom > H * .4) && v.bottom > H * .5; if (barra.classList.contains('on') !== on) { barra.classList.toggle('on', on); barra.inert = !on; }
+}
+function giro(ora) {
+  requestAnimationFrame(giro); const dt = Math.min(.034, (ora - prima) / 1000); prima = ora; tempo += dt; if (document.hidden) return;
+  const o = apertura(), s = reduce ? null : racconto(dt); contorno(); if (!reduce) entrata(); if (!tre) { muovi(o.g < 1 && (finito || o.g > .01)); return; }
+  tre.inizia(); vede = scena3(o, s, dt); tre.finisci(); muovi(vede || o.g < 1 && (finito || o.g > .01));
+}
+const misura = () => { H = innerHeight; W = innerWidth; if (!reduce) { linea(); misuraCima(); misuraEntrata(); } }; let larga = innerWidth;
+addEventListener('resize', () => { if (innerWidth === larga && stretto()) { H = innerHeight; misuraEntrata(); return; } larga = innerWidth; misura(); }); document.fonts.ready.then(misura); addEventListener('load', misura); misura(); requestAnimationFrame(giro);
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('su'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -5% 0px' }); qq('[data-sali]').forEach((e) => io.observe(e));
+
+// il 3D arriva dopo la prima schermata
+(async () => { const senza = () => { root.classList.add('no3d'); if (reduce) return; const v = document.createElement('video'); Object.assign(v, { src: 'assets/evento/vivo-largo.mp4', muted: true, loop: true, playsInline: true, preload: 'none' }); v.setAttribute('aria-hidden', 'true'); slotB.append(v); new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }).observe(slotB); };
+  if (reduce || new URLSearchParams(location.search).has('no3d')) return senza();
+  try { const { avvia3d } = await import('./js/scena3d.js'); tre = await avvia3d({ canvas: c3d, base: 'assets/evento/', nomi: LETTERE, piccolo: stretto(), viva: { video: coppia, foto: FOTO, k: TAGLIO } }); misura(); } catch (e) { console.warn(e); senza(); } })();
+
+// bottoni
+qq('a[href^="#"]', document.querySelector('.top')).forEach((a) => a.addEventListener('click', (e) => { const t = document.querySelector(a.hash); if (!t) return; e.preventDefault(); lenis ? lenis.scrollTo(t, { duration: 1.4 }) : t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }));
+const esito = $('esito'), LINK = 'https://www.flamesfestival.it/', MSG = 'Il 28 gennaio Dose e Dadda sono al Carani di Sassuolo. Vieni con me?';
+$('manda').addEventListener('click', async () => { if (navigator.share) { try { await navigator.share({ text: MSG, url: LINK }); } catch (e) { if (e.name !== 'AbortError') copia(); } } else copia(); });
+async function copia() { try { await navigator.clipboard.writeText(MSG + ' ' + LINK); esito.textContent = 'Link copiato.'; } catch { esito.textContent = 'Copia questo link: ' + LINK; } }
+$('salva').addEventListener('click', () => { const c = $('cal'); c.hidden = !c.hidden; $('salva').setAttribute('aria-expanded', String(!c.hidden)); });
+qq('#cal a').forEach((a) => a.addEventListener('click', () => { esito.textContent = 'Manca un passaggio: conferma nel calendario.'; }));
+</script>
+</body>
+</html>
