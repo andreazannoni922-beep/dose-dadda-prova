@@ -160,7 +160,7 @@ html body #iubenda-cs-banner#iubenda-cs-banner :is(.iubenda-cs-content, .iubenda
 html body #iubenda-cs-banner#iubenda-cs-banner .iubenda-cs-opt-group { display: flex !important; flex-direction: column-reverse !important; gap: 2px !important; margin: 0 !important; padding: 6px 16px 6px !important; } html body #iubenda-cs-banner#iubenda-cs-banner .iubenda-cs-opt-group > div { display: flex !important; gap: 8px !important; width: 100% !important; margin: 0 !important; } html body #iubenda-cs-banner#iubenda-cs-banner .iubenda-cs-opt-group button { flex: 1 1 0 !important; width: auto !important; min-height: 44px !important; margin: 0 !important; padding: 8px 10px !important; } html body #iubenda-cs-banner#iubenda-cs-banner .iubenda-cs-opt-group button.iubenda-cs-customize-btn { background: none !important; min-height: 40px !important; text-decoration: underline !important; text-underline-offset: 4px !important; }
 html body #iubenda-cs-banner#iubenda-cs-banner #iubenda-cs-paragraph#iubenda-cs-paragraph { padding: 13px 16px 0 !important; }
 html body #iubenda-cs-banner#iubenda-cs-banner .iubenda-cs-brand-badge-outer { align-items: flex-start !important; position: absolute !important; top: 100% !important; bottom: auto !important; left: auto !important; right: 0 !important; margin: 0 !important; padding: 0 !important; } html body #iubenda-cs-banner#iubenda-cs-banner .iubenda-cs-brand-badge { align-self: flex-start !important; position: relative !important; top: 0 !important; margin: 0 !important; transform: none !important; border-radius: 0 !important; }
-@media (max-width: 360px) { .apre-acts { gap: 14px; } .apre-acts .btn { padding-inline: 16px; white-space: nowrap; } }
+@media (max-width: 360px) { .fine-t .p { font-size: 16px; margin-top: 12px; letter-spacing: -.01em; } .fine-acts { margin-top: 18px; gap: 2px 14px; justify-content: space-between; } .fine-acts .lk { font-size: 16px; letter-spacing: -.01em; } .apre-acts { gap: 14px; } .apre-acts .btn { padding-inline: 16px; white-space: nowrap; } }
 </style>
 </head>
 <body>
@@ -275,7 +275,7 @@ html body #iubenda-cs-banner#iubenda-cs-banner .iubenda-cs-brand-badge-outer { a
           <p class="p" id="pNota">Su Vivaticket apri la pianta della platea e prendi la poltrona che vuoi.</p>
         </div>
         <div class="posto-acts">
-          <button class="btn btn-2" id="pCambia" type="button" hidden>Scegli adesso</button>
+          <button class="btn btn-2" id="pCambia" type="button" hidden>Siediti al centro</button>
           <a class="btn" id="btnP" href="https://www.vivaticket.com/it/ticket/la-storia-senza-filtri-dose-e-dadda/329562" target="_blank" rel="noopener" aria-label="Prendi il biglietto. Si apre Vivaticket in una nuova scheda">Prendi il biglietto</a>
         </div>
       </div>
@@ -487,24 +487,25 @@ function entrata() {
   const v = SALA.v; if (v.src && SALA.pronta) { if (en > .55 && v.paused && !v.ended) v.play().catch(() => v.classList.remove('on')); else if (en <= .1 && v.currentTime > 0) { v.pause(); v.currentTime = 0; } } else if (r.top < H * 2 && !v.src) { v.src = `assets/evento/sala-${matchMedia(v.dataset.stretto).matches ? 'telefono' : 'largo' + NITIDO}.mp4`; v.preload = 'auto'; v.addEventListener('loadeddata', () => { SALA.pronta = true; v.classList.add('on'); }, { once: true }); v.load(); }
 }
 
-// ── il posto: le poltrone volano, si rimontano in sala, ci si siede e si sceglie da dove guardare ──
-const posto = $('posto'), pTela = $('cPosti'), pUi = $('postoUi'), pTit = $('t-posto'), pNome = $('pNome'), pFila = $('pFila'), pNum = $('pNum'), pNota = $('pNota'), pCambia = $('pCambia'); let P3 = null, pChiesto = false, pStato = 'attesa', pOra = 'G9', pPoi = false, pLuce = 0, FILE = {};
+// ── il posto: dalla sala la camera sale sopra la platea e si sceglie subito; un tocco e si guarda il palco da lì ──
+const posto = $('posto'), pTela = $('cPosti'), pUi = $('postoUi'), pTit = $('t-posto'), pNome = $('pNome'), pFila = $('pFila'), pNum = $('pNum'), pNota = $('pNota'), pCambia = $('pCambia'); let P3 = null, pChiesto = false, pStato = 'attesa', pOra = 'G9', pScelto = false, pLuce = 0, FILE = {};
 const pPenna = document.createElement('canvas').getContext('2d'), pLarga = (t) => { const s = getComputedStyle(pNome), m = parseFloat(s.fontSize); pPenna.font = `${s.fontWeight} 100px ${s.fontFamily}`; return (pPenna.measureText(t).width / 100 + (parseFloat(s.letterSpacing) || 0) / m * t.length + .07).toFixed(3) + 'em'; };   // la tendina è larga quanto la lettera
 const pScrivi = (n) => { const f = n[0], k = n.slice(1); pFila.value = f; if (pNum.dataset.f !== f) { pNum.dataset.f = f; pNum.replaceChildren(...FILE[f].map((x) => new Option(x, x))); } pNum.value = k; pFila.style.width = pLarga(f); pNum.style.width = pLarga(k); };
 const pMostra = (n) => { pTit.classList.toggle('sr', !!n); pNome.hidden = !n; if (n) pScrivi(n); };
-const pSeduto = (n) => { pStato = 'seduto'; pUi.classList.remove('scegli'); pNota.hidden = false; pOra = n; pMostra(n); pCambia.textContent = 'Cambia posto'; pTela.classList.remove('sceglie'); pNota.textContent = `La vista è ricostruita al computer. Su Vivaticket cerca fila ${n[0]}, posto ${n.slice(1)}: se è ancora libero, è tuo.`; $('pDice').textContent = `Fila ${n[0]}, posto ${n.slice(1)}`; };
+const pSeduto = (n) => { if (pStato === 'fondo') return; pStato = 'seduto'; pScelto = true; pUi.classList.remove('scegli'); pNota.hidden = false; pOra = n; pMostra(n); pCambia.textContent = 'Cambia posto'; pTela.classList.remove('sceglie'); pNota.textContent = `La vista è ricostruita al computer. Su Vivaticket cerca fila ${n[0]}, posto ${n.slice(1)}: se è ancora libero, è tuo.`; $('pDice').textContent = `Fila ${n[0]}, posto ${n.slice(1)}`; };
 let pVicino = false; const pInvito = () => pTela.clientWidth < pTela.clientHeight ? 'Tocca la zona che ti piace, poi la poltrona.' : 'Scegli una poltrona e guardi il palco da lì.';
-const pAlto = () => { pStato = 'alto'; pNota.hidden = false; pMostra(null); pUi.classList.add('scegli'); pCambia.textContent = 'Torna seduto'; pNota.textContent = pInvito(); P3.dallAlto(); };
-async function postiCarica() { pChiesto = true; try { if (new URLSearchParams(location.search).has('no3d')) throw new Error('senza 3D'); const { avvia } = await import('./js/poltrone.js'); const v = await avvia(pTela, { base: 'assets/evento/poltrone/', posto: 'G9', piccolo: stretto() || matchMedia('(pointer: coarse)').matches, durata: 11.5, suFine: () => { if (pPoi) { pPoi = false; pAlto(); } else pSeduto(pOra); }, suSopra: (n) => { if (pStato === 'alto') { pMostra(n); pTela.classList.toggle('sceglie', !!n); } }, suScelto: pSeduto, suZona: (vicino) => { if (pStato !== 'alto') return; pMostra(null); pCambia.textContent = vicino ? 'Tutta la platea' : 'Torna seduto'; pNota.textContent = vicino ? 'Tocca la poltrona che vuoi.' : pInvito(); pVicino = vicino; } });
+const pAlto = () => { pStato = 'alto'; pNota.hidden = false; pMostra(null); pUi.classList.add('scegli'); pTorna(); pNota.textContent = pInvito(); };
+const pTorna = () => { pCambia.textContent = pScelto ? 'Torna seduto' : 'Siediti al centro'; pCambia.hidden = false; };   // chi non vuole cercare la poltrona, o usa la tastiera, parte dalla G9 e trova le tendine
+async function postiCarica() { pChiesto = true; try { if (new URLSearchParams(location.search).has('no3d')) throw new Error('senza 3D'); const { avvia } = await import('./js/poltrone.js'); const v = await avvia(pTela, { base: 'assets/evento/poltrone/', posto: 'G9', piccolo: stretto() || matchMedia('(pointer: coarse)').matches, suSopra: (n) => { if (pStato === 'alto') { pMostra(n); pTela.classList.toggle('sceglie', !!n); } }, suScelto: pSeduto, suZona: (vicino) => { if (pStato !== 'alto') return; pMostra(null); pTorna(); if (vicino) pCambia.textContent = 'Tutta la platea'; pNota.textContent = vicino ? 'Tocca la poltrona che vuoi.' : pInvito(); pVicino = vicino; } });
   v.posti.forEach((p) => { if (!p.g) (FILE[p.n[0]] ||= []).push(p.n.slice(1)); }); pFila.replaceChildren(...Object.keys(FILE).map((f) => new Option(f, f))); await v.scalda(); P3 = v; } catch (e) { console.warn(e); root.classList.add('no-posti'); } }
-pCambia.addEventListener('click', () => { if (P3.inVolo()) { pPoi = true; P3.affretta(7); } else if (pStato === 'alto' && pVicino) P3.tutta(); else if (pStato === 'alto') P3.siediti(pOra); else pAlto(); });
+pCambia.addEventListener('click', () => { if (pStato === 'alto' && pVicino) P3.tutta(); else if (pStato === 'alto') P3.siediti(pOra); else { pAlto(); P3.dallAlto(); } });
 pFila.addEventListener('change', () => { const f = pFila.value, L = FILE[f], k = L.includes(pNum.value) ? pNum.value : L.at(-1); P3.siediti(f + k); }); pNum.addEventListener('change', () => P3.siediti(pFila.value + pNum.value));
 pUi.addEventListener('focusin', () => { if (!reduce && +posto.style.opacity < .9) scrollTo({ top: dove.offsetTop + H * (E.alto ? 1.64 : 1.85), behavior: 'instant' }); });
 function posti(z, T) {
   const senza = root.classList.contains('no-posti'); pLuce = P3 || senza ? liscia(...T.s, z) : 0; const via = liscia(T.f[0], lerp(...T.f, .6), z);
   posto.style.opacity = pLuce.toFixed(3); posto.style.pointerEvents = pLuce > .5 ? 'auto' : 'none'; const u = liscia(lerp(...T.s, .4), T.s[1], z) * (1 - via) * +(pLuce > 0); pUi.style.opacity = u.toFixed(3); pUi.style.translate = `0 ${((1 - u) * (via ? -24 : 24)).toFixed(1)}px`; pUi.classList.toggle('spenta', via > .5 || u < .3); pTela.style.pointerEvents = via > .5 ? 'none' : 'auto';
-  if (!P3) return; if (pLuce <= 0) return P3.ferma(); if (pStato === 'attesa') { if (pLuce < .6) return; pStato = 'volo'; pCambia.hidden = false; pNota.hidden = true; P3.parti(); } else P3.vivi();
-  if (via > 0) { if (P3.inVolo()) P3.affretta(4); else if (pStato === 'alto' && via > .5) P3.siediti(pOra); }
+  if (!P3) return; if (pLuce <= 0) return P3.ferma(); if (pStato === 'attesa') { if (pLuce < .3) return; P3.subito(); pAlto(); } else P3.vivi();
+  if (pStato === 'alto' && via > .5) { pStato = 'fondo'; P3.siediti(pOra); } else if (pStato === 'fondo' && via < .4) { pAlto(); P3.dallAlto(); }   // dietro la domanda finale si guarda il palco dalla poltrona; tornando su si sceglie ancora
 }
 const SALA = { v: document.querySelector('video[data-scena="sala"]'), pronta: false };
 // chi arriva col tabulatore vede quello che sta usando
