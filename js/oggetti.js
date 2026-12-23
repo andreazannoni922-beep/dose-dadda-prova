@@ -55,7 +55,7 @@ Pelle pelle(int i, vec3 p) {
       vec2 q = abs(a.xy) - vec2(.405, .845) + .1; float d2 = length(max(q, 0.)) + min(max(q.x, q.y), 0.) - .1; if (a.z < .04 || d2 > 0.) return Pelle(a.z < -.09 ? NE : AV, .16, 0., vec3(0.));
       vec2 u = a.xy - vec2(.0, .06); float tr = max(-u.x - .1, dot(vec2(abs(u.y), u.x), vec2(.8, .6)) - .12) - .035, li = max(abs(a.y + .62) - .012, abs(a.x) - .3), fa = max(li, a.x - .04), pt = length(a.xy - vec2(.04, -.62)) - .032;
       vec3 e = vec3(.92, .86, .78) * smoothstep(.006, -.006, tr) + vec3(.3) * smoothstep(.004, -.004, li); e = mix(e, vec3(.85, .06, .03), smoothstep(.004, -.004, min(fa, pt))); return Pelle(NE, .05, 0., e * uLuce); }
-    float na = step(abs(b.z), .115) * step(-.12, b.y); return Pelle(na > .5 ? vec3(.62, .47, .30) : vec3(.36, .205, .098) * (.9 + .1 * rumore(b * vec3(3., 40., 3.))), na > .5 ? .3 : .6, 0., vec3(0.)); }
+    float na = step(abs(b.z), .115) * step(-.12, b.y); return Pelle(na > .5 ? vec3(.62, .47, .30) : vec3(.36, .205, .098) * (.9 + .1 * rumore(b * vec3(3., 40., 3.))), na > .5 ? .5 : .95, 0., vec3(.030, .014, .005) * uLuce); }
   vec3 q = uR * p;
   if (i == 0) return Pelle(AV, .35, 0., vec3(0.));
   if (i == 1) { vec2 f = facce(normalize(q)); float n = smoothstep(-.0015, .0015, f.x); vec3 c = mix(AV * (.93 + .07 * rumore(q * 9.)), NE, n); return Pelle(mix(vec3(.05, .04, .035), c, smoothstep(.002, .008, f.y)), mix(.2, .14, n), 0., vec3(0.)); }

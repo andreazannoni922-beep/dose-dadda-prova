@@ -58,7 +58,7 @@ class Meta {
     for (let j = 0; j <= NY; j++) for (let i = 0; i <= NX; i++) { const k = j * (NX + 1) + i; uv.set([i / NX, 1 - j / NY], k * 2); }
     for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const a = j * (NX + 1) + i, b = a + 1, c = a + NX + 1, d = c + 1; idx.push(a, c, b, b, c, d); }
     g.setIndex(idx); g.setAttribute('position', new THREE.BufferAttribute(this.pos, 3).setUsage(THREE.DynamicDrawUsage)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.computeVertexNormals(); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e5);
-    const mat = (map, side) => { const m = new THREE.MeshPhysicalMaterial({ color: 0x000000, emissive: 0xffffff, emissiveMap: map, map, roughness: .42, metalness: 0, clearcoat: .55, clearcoatRoughness: .22, envMap: env, envMapIntensity: .5, transparent: true, alphaTest: .02, side });
+    const mat = (map, side) => { const m = new THREE.MeshPhysicalMaterial({ color: 0x000000, emissive: 0xffffff, emissiveMap: map, map, roughness: .42, metalness: 0, clearcoat: .55, clearcoatRoughness: .22, envMap: env, envMapIntensity: .5, transparent: true, alphaTest: .02, side, polygonOffset: lato < 0, polygonOffsetFactor: -2, polygonOffsetUnits: -400 });
       m.onBeforeCompile = (s) => { Object.assign(s.uniforms, this.u, { uVivo: side === THREE.FrontSide ? this.uVivo : { value: 0 } }); s.fragmentShader = 'uniform sampler2D uOrlo, uViva, uVelo; uniform float uFronte, uVivo; uniform vec4 uTaglio;\n' + s.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
         if (uVivo > .5) { vec4 velo = texture2D(uVelo, vEmissiveMapUv); vec3 q = texture2D(uViva, vEmissiveMapUv * uTaglio.xy + uTaglio.zw).rgb * (1. - velo.a) + velo.rgb; totalEmissiveRadiance = mix(q / 12.92, pow((q + .055) / 1.055, vec3(2.4)), step(.04045, q)); }   // Dose e Dadda che si muovono, sotto i nomi
         totalEmissiveRadiance = mix(totalEmissiveRadiance, vec3(.90, .83, .76), texture2D(uOrlo, vEmissiveMapUv).a * smoothstep(0., .03, uFronte - (1. - vEmissiveMapUv.y)));
@@ -116,7 +116,8 @@ export async function avvia3d({ canvas, base, nomi, piccolo, viva }) {
         m.piega(q.largo, t, .35 + .65 * vivo, tempo + i * (q.solo || 0));
         // finché sono unite girano attorno al centro del biglietto, poi ognuna attorno a sé
         const cx = lerp(X - s * q.largo / 4, X, q.solo || 0), dx = X - cx, cz = bz + (q.rz || 0), ryy = by + (q.ry || 0);
-        m.root.position.set(cx + dx * Math.cos(ryy) * Math.cos(cz), Y + dx * Math.sin(cz) * Math.cos(ryy), -dx * Math.sin(ryy) + (q.z || 0)); m.r.renderOrder = Math.round(q.z || 0); m.f.renderOrder = m.r.renderOrder + 1; m.root.rotation.set(bx, ryy, cz, 'ZYX'); m.opaco(opaco); });
+        m.root.position.set(cx + dx * Math.cos(ryy) * Math.cos(cz), Y + dx * Math.sin(cz) * Math.cos(ryy), -dx * Math.sin(ryy) + (q.z || 0)); m.r.renderOrder = Math.round(q.z || 0) + (i ? 0 : .25);   // la metà destra prima: il bordo dell'altra le sfuma sopra e la giunta non si vede
+        m.f.renderOrder = m.r.renderOrder + 1; m.root.rotation.set(bx, ryy, cz, 'ZYX'); m.opaco(opaco); });
     }
   };
 }
