@@ -1,0 +1,59 @@
+/* LA STORIA in quattro manifesti: stampa Flames, titoli enormi, persone vive.
+   .mf e' il manifesto (tutto lo schermo, anche sotto l'orologio e la barra del telefono), .st la parte che si vede sempre: 100svh. --fuori-su e --fuori-giu dicono quanto il manifesto sborda. */
+.st{--giu:clamp(20px,4.4svh,44px);/* sopra c'e' il logo Flames */--su:clamp(76px,9.4svh,100px);--fuori-su:0px;--fuori-giu:0px;height:100svh}
+.mu-vivo .st{--fuori-su:var(--mu-su,0px);--fuori-giu:calc(100lvh - 100svh + var(--mu-giu,0px))}
+.st-carta{background:#efe8e2 url(../muro/carta.webp) 50% 0/560px;color:#0e0b0a}.st-rosso{background:#b0261e;color:#efe8e2}.st-nero{background:#0e0b0a;color:#efe8e2}.st-vite{background:#b0261e;color:#efe8e2}
+.st-chi{position:absolute;max-width:none;width:auto;height:auto;user-select:none;-webkit-user-drag:none}
+.st-t{margin:0;font-family:"Schibsted Grotesk",sans-serif;font-weight:900;font-size:min(9.4vw,16.4svh);line-height:.86;letter-spacing:-.035em;text-transform:uppercase;word-spacing:.06em}
+.st-n{margin:0;font-family:"Schibsted Grotesk",sans-serif;font-weight:700;font-size:clamp(18px,1.55vw,25px);line-height:1.2;letter-spacing:-.012em;max-width:16.5em;text-wrap:balance}
+.st>.st-t,.st>.st-n,.st-p,.st-righe{position:absolute;z-index:3}
+.st-tela{position:absolute;inset:calc(-1*var(--fuori-su)) 0 calc(-1*var(--fuori-giu));z-index:2;width:100%;height:calc(100% + var(--fuori-su) + var(--fuori-giu));pointer-events:none}.viva>.st-chi{visibility:hidden}
+.mf.st-rosso{background-image:url(../domande/linee.webp);background-size:100% 100%}.st-a{background-image:url(../domande/linee.webp)!important;background-size:200% 100%!important;background-position:100% 0!important}
+/* davanti al titolo passano loro */
+#st-squadra .st>.st-t,#st-patty .st>.st-t{z-index:1}.st-giu{display:inline-block;transform-origin:0 92%;will-change:transform}
+/* 1 · compagni di squadra: il titolo sta sulla carta, loro gli passano davanti */
+#st-squadra .st{--f:min(8.7vw,15svh)}#st-squadra .st-t{left:var(--gut);top:var(--su);font-size:var(--f)}
+/* grandi, tagliati al ginocchio dal fondo del foglio (.7 della figura), con la testa di Dadda dentro l'ultima riga del titolo; ci si ferma sulla stretta di mano */
+#st-squadra .st-chi{--h:min(140svh,88vw);height:var(--h);left:calc(97.5vw - var(--h)*.955);bottom:calc(var(--h)*-.3)}
+#st-squadra .st-n{left:var(--gut);top:calc(var(--su) + var(--f)*2.62 + 26px);font-size:clamp(19px,1.8vw,30px);max-width:13.5em}
+/* 2 · due vite: due manifesti affiancati, sotto a ognuno un'etichetta di carta strappata */
+.st-meta{position:absolute;top:calc(-1*var(--fuori-su));bottom:calc(-1*var(--fuori-giu));overflow:hidden}.st-a{left:0;width:50%;background:#b0261e}.st-b{left:50%;right:0;background:#0e0b0a url(../muro/nero.webp) 50% 0/560px}.st-meta .st-tela{inset:0;height:100%}
+.st-a .st-chi{--h:min(92svh,68vw);height:var(--h);right:min(0px,50vw - var(--h)*.897);bottom:calc(4svh + var(--fuori-giu))}.st-b .st-chi{height:min(138svh,86vw);left:50%;translate:-45% 0;top:3svh}
+.st-p{left:0;right:0;bottom:0;filter:drop-shadow(0 -3px 5px rgb(0 0 0/.42))}.st-strappo{position:relative;isolation:isolate;background:#efe8e2 url(../muro/carta.webp) 50% 0/560px;color:#0e0b0a}.st-fib{background:linear-gradient(#efe8e2 0 0) 0 39px/100% 100% no-repeat}.st-fib::before{content:"";position:absolute;z-index:-1;inset:39px 0 0;background:url(../muro/carta.webp) 50% 0/560px}.st-orlo{position:absolute;z-index:-1;left:0;top:0;width:100%;height:40px}
+.st-strappo{padding:clamp(24px,4svh,38px) var(--gut) calc(var(--giu) + var(--fuori-giu))}
+.st-meta .st-t{font-size:min(5.25vw,10.6svh);line-height:.88;white-space:nowrap}.st-meta .st-n{margin-top:.7em;max-width:none;white-space:nowrap}
+/* 3 · il tubo: da solo non ci va */
+#st-tubo .st{--ft:min(6.6vw,12.2svh)}#st-tubo .st-chi{width:max(100vw,177.8svh);left:50%;translate:-50% -44%;top:44%}   /* la scena intera, da bordo a bordo */
+/* le parole stanno tutte in fondo, dove la stampa va in ombra: prima la riga del 2021, subito sotto «Da solo non ci va.», poi «Chiama Dadda.» con la sua */
+#st-tubo .st-righe{inset:0}#st-tubo .st-righe::before{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--giu) + 34px + var(--ft)*1.74 + 150px);background:linear-gradient(#0e0b0a00,#0e0b0ae6 104px,#0e0b0af2 60%)}#st-tubo .st-n{position:absolute;max-width:none;white-space:nowrap}#st-tubo .st-n1{left:var(--gut);bottom:calc(var(--giu) + 34px + var(--ft)*1.74 + 14px)}#st-tubo .st-n2{right:var(--gut);bottom:calc(var(--giu) - 8px)}
+#st-tubo .st-t{position:absolute;left:var(--gut);right:var(--gut);bottom:calc(var(--giu) + 34px);display:flex;justify-content:space-between;align-items:flex-end;font-size:var(--ft)}#st-tubo .st-t span+span{text-align:right}
+/* 4 · space patty: stanno dietro a un bancone di carta strappata, e sul bancone c'e' scritto il nome */
+#st-patty .st{--f:min(7.6vw,13.2svh);--orlo:clamp(24px,3.6svh,34px);--banco:calc(var(--orlo) + var(--f)*.86 + var(--giu))}
+#st-patty .st-t{font-size:var(--f)}#st-patty .st>.st-t{left:var(--gut);top:var(--su)}
+#st-patty .st-chi{--h:min(88svh,55vw);height:var(--h);left:50%;translate:-49% 0;bottom:calc(var(--banco) - var(--h)*.243)}
+#st-patty .st-p{bottom:calc(-1*var(--fuori-giu))}#st-patty .st-strappo{display:flex;align-items:flex-end;justify-content:space-between;gap:3vw;padding-top:var(--orlo)}#st-patty .st-banco .st-n{max-width:15.5em;padding-bottom:.28em}
+.tel{display:none}
+@media (max-width:760px),(max-aspect-ratio:4/5){
+ .st{--giu:78px;--su:66px;--mezza:29px}   /* sopra il logo, in basso la barra col biglietto (alta 58) */
+ .st-t{font-size:min(13.6vw,8.6svh)}.st-n{font-size:18px;max-width:none}
+ #st-squadra .st{--f:min(13.4vw,8.6svh);--cima:calc(var(--su) + var(--f)*2.68 + 62px)}#st-squadra .st-n{font-size:18px;max-width:none;right:var(--gut);top:calc(var(--su) + var(--f)*2.68 + 12px)}
+ /* le parole tutte in alto, poi loro due grandi quanto il foglio: sui telefoni bassi li taglia al ginocchio la barra del biglietto, su quelli alti si vedono i piedi */
+ #st-squadra .st-chi{--h:clamp(128vw,(100svh - var(--cima) - 70px)/.76,150vw);height:var(--h);left:calc(50vw - var(--h)*.548);right:auto;bottom:auto;top:calc(var(--cima) - var(--h)*.12)}
+ .st-meta{left:0;right:0;width:auto}.st-a{bottom:calc(50% + var(--mezza))}.st-b{top:calc(50% - var(--mezza));left:0}.st-a .st-strappo{padding-bottom:9px}
+ /* i due oggetti si devono riconoscere: il telefono in mano a Dose e lo scatolone di Dadda stanno interi sopra la carta */.st-a .st-chi{height:48.5svh;left:auto;right:min(0px,50vw - 21.74svh);translate:none;bottom:auto;top:calc(-2.2svh + var(--fuori-su))}.st-b .st-chi{height:55svh;left:50%;right:auto;translate:-50% 0;top:1.3svh}
+ .st-meta .st-t{font-size:min(8.9vw,5.6svh)}.st-meta .st-n{font-size:17px;margin-top:.35em}.st-strappo{padding:17px var(--gut) 9px}.st-b .st-strappo{padding-bottom:calc(var(--giu) - 11px + var(--fuori-giu))}
+ /* tubo sul telefono: le parole in alto, sotto il tubo con le mani di Dose che lo reggono, l'ultima riga in fondo */
+ #st-tubo .st{--fs:min(10.7vw,7.2svh);--cima:calc(var(--su) + 34px + var(--fs)*2.78)}#st-tubo .st-chi{width:auto;translate:-50% 0;top:var(--cima);height:calc(100svh - var(--cima) - 24px)}
+ #st-tubo .st-righe::before{display:none}#st-tubo .st-righe{display:block;inset:var(--su) var(--gut) var(--giu)}#st-tubo .st-n{position:static;white-space:normal}#st-tubo .st-t{position:static;display:block;font-size:var(--fs);margin:.2em 0 0}#st-tubo .st-t span{display:block}#st-tubo .st-t span+span{text-align:left}#st-tubo .st-n2{position:absolute;left:0;right:auto;bottom:0}#st-tubo .pc{display:none}
+ #st-patty .st{--f:min(12.7vw,8.6svh);--orlo:20px;--h:min(66svh,112vw);--banco:calc(var(--orlo) + var(--f)*.86 + 54px + var(--giu))}.tel{display:inline}
+ /* «Aprono insieme» cresce finche' c'e' posto sopra le teste */#st-patty .st>.st-t{font-size:clamp(var(--f),(100svh - var(--su) - var(--banco) - var(--h)*.714)/1.95,18.6vw)}
+ #st-patty .st-chi{--h:min(66svh,112vw);height:var(--h);translate:-49.2% 0;bottom:calc(var(--banco) - var(--h)*.243)}#st-patty .st-strappo{display:block;padding-bottom:calc(var(--giu) + var(--fuori-giu))}#st-patty .st-banco .st-n{max-width:none;padding:0;margin-top:8px}
+}
+@media (max-width:760px) and (max-height:600px){#st-patty .st{--h:min(58svh,112vw)}#st-patty .st-chi{--h:min(58svh,112vw)}}
+@media (max-width:359px){#st-squadra .st-n{font-size:16px}.st-meta .st-n{font-size:16px;letter-spacing:-.03em}}
+/* tablet in piedi: niente barra in basso, in alto c'e' il bottone e i capelli di Dose gli stanno sotto */
+@media (min-width:761px) and (max-aspect-ratio:4/5){.st{--su:88px;--giu:36px;--mezza:0px}.st-a .st-chi{height:47svh;top:calc(5.6svh + var(--fuori-su))}}
+/* telefono girato di lato */
+@media (max-height:480px) and (min-aspect-ratio:4/3){.st{--su:62px;--giu:18px}.tel{display:inline}#st-tubo .st{--ft:min(6vw,10.6svh)}#st-tubo .st-n1{bottom:calc(var(--giu) + 26px + var(--ft)*1.74 + 8px)}#st-tubo .st-t{bottom:calc(var(--giu) + 26px)}#st-tubo .st-righe::before{content:"";position:absolute;inset:44% 0 0;height:auto;background:linear-gradient(#0e0b0a00,#0e0b0aeb 26%,#0e0b0a 60%)}.st-b .st-chi{height:min(112svh,60vw);top:calc(3svh + var(--fuori-su))}.st-a .st-chi{--h:min(86svh,68vw)}}
+/* sul computer ognuno sta sotto la sua metà del manifesto prima: la stretta di mano si strappa, a sinistra resta Dadda, a destra Dose */
+@media (min-width:761px) and (min-aspect-ratio:4/5){.st-a{left:50%}.st-b{left:0;right:auto;width:50%}}

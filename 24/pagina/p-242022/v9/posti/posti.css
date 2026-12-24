@@ -1,0 +1,45 @@
+/* posti · prefisso ps- · il secondo manifesto: la platea del Carani. Si sceglie la poltrona e si guarda il palco da lì */
+.ps{--ps-su:84px;--ps-g:var(--gut,clamp(16px,2.5vw,40px));-webkit-font-smoothing:antialiased;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.ps .mf-testo{z-index:2;pointer-events:none}
+/* la scena arriva anche sotto l'orologio e sotto la barra di Safari, come la carta degli altri manifesti */
+.ps-scena{position:absolute;z-index:0;inset:calc(-1*var(--mu-su,0px)) 0 calc(-1*var(--mu-giu,0px));overflow:hidden;overflow:clip;background:#080505;-webkit-user-select:none;user-select:none}
+.ps-sala,.ps-tela,.ps-attesa,.ps-foto{position:absolute;inset:0;width:100%;height:100%;display:block}.ps-foto{object-fit:cover;object-position:50% 40%}
+/* il dito in verticale scorre sempre la pagina, anche se parte dalle poltrone */
+.ps-tela{touch-action:pan-y pinch-zoom}
+/* la sala non è ancora arrivata: il rosso dello schermo e, sopra, loro due a colori veri */
+.ps-attesa{background:#3d0508 linear-gradient(90deg,#3d0508,#420609 12.5%,#4e080b 25%,#59090c 37.5%,#5e0a0d 50%,#59090c 62.5%,#4e080b 75%,#420609 87.5%,#3d0508);pointer-events:none}.ps-attesa .ap-tela{opacity:1;transition:none}.ps-aspetta .ps-attesa{z-index:1}
+.ps-testi{position:absolute;left:var(--ps-g);right:var(--ps-g);bottom:clamp(18px,3.3svh,36px);display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0 clamp(26px,4.4vw,92px);align-items:end}
+.ps-testi p{margin:0;word-spacing:.05em}.ps-tit{min-width:0}
+.ps .ps-h,.ps .ps-nome{margin:0;font-weight:900;font-size:clamp(38px,3.9vw,78px);line-height:.92;letter-spacing:-.04em;word-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+/* la zona da toccare è larga e alta almeno 44 punti, ma la scritta e la sua riga rossa restano dove sono: i margini si riprendono lo spazio */
+.ps-nome select{--tx:max(8px,(46px - .3em)/2);--ty:max(4px,(46px - 1em)/2);-webkit-appearance:none;appearance:none;box-sizing:content-box;margin:calc(-1*var(--ty)) calc(-1*var(--tx));padding:var(--ty) var(--tx) calc(var(--ty) + .075em);border:0;border-radius:0;background:linear-gradient(#e0442c,#e0442c) no-repeat 50% calc(100% - var(--ty))/calc(100% - 2*var(--tx)) .075em;color:inherit;font:inherit;letter-spacing:inherit;line-height:.92;text-transform:uppercase;cursor:pointer}.ps-nome option{background:#0e0b0a;color:#efe8e2;font:700 18px/1.4 sans-serif}.ps-nome select:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+/* le due tendine compaiono con la poltrona scelta, o se ci si arriva con la tastiera */
+.ps-seduto .ps-h,.ps-senza .ps-h,.ps-tit:has(.ps-nome:focus-within) .ps-h,.ps:not(.ps-seduto):not(.ps-senza) .ps-nome:not(:focus-within),.ps-dice{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ps .ps-nota{font-weight:700;font-size:clamp(17px,1.28vw,25px);line-height:1.22;letter-spacing:-.012em;margin-top:.62em;max-width:33em;text-wrap:balance}
+.ps .ps-info p{font-weight:800;font-size:clamp(17px,1.28vw,25px);line-height:1.26;letter-spacing:-.014em;white-space:nowrap}.ps .ps-info p+p{font-weight:700;margin-top:.42em}
+.ps-piu{--tp:max(.55em,(46px - 1.2em)/2);display:block;margin:calc(.75em - var(--tp)) 0 calc(-1*var(--tp));padding:var(--tp) 0;border:0;background:none;color:inherit;font:800 clamp(17px,1.28vw,25px)/1.2 var(--f,"Schibsted Grotesk",sans-serif);letter-spacing:-.012em;text-decoration:underline;text-decoration-color:#e0442c;text-decoration-thickness:.13em;text-underline-offset:.24em;cursor:pointer;touch-action:manipulation}.ps-piu:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ps-atti{display:flex;justify-content:flex-end;gap:10px}
+.ps-b{display:inline-flex;align-items:center;justify-content:center;min-height:clamp(58px,4.3vw,88px);padding:0 1.35em;border:0;border-radius:0;background:#efe8e2;color:#0e0b0a;font:800 clamp(18px,1.36vw,28px)/1 var(--f,"Schibsted Grotesk",sans-serif);letter-spacing:-.022em;white-space:nowrap;text-decoration:none;cursor:pointer;touch-action:manipulation}
+.ps-b2{background:#0e0b0a;color:#efe8e2;box-shadow:inset 0 0 0 2px #efe8e2}.ps-piu[hidden],.ps-b[hidden]{display:none}
+@media (hover:hover){.ps-b{transition:background .18s,color .18s}.ps-b:hover{background:#fff}.ps-b2:hover{background:#efe8e2;color:#0e0b0a}}.ps-b:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.ps-testi :is(a,button,select){pointer-events:auto}.mu-vivo .ps:not([data-mu=sopra]) :is(a,button,select){pointer-events:none}
+.ps-qui{position:absolute;z-index:2;left:0;top:0;margin:0;padding:.55em .7em .6em;background:#efe8e2;color:#0e0b0a;font-weight:800;font-size:clamp(17px,1.25vw,22px);line-height:1;letter-spacing:-.018em;word-spacing:.06em;white-space:nowrap;pointer-events:none;visibility:hidden}.ps-qui.on{visibility:visible}
+@media (max-aspect-ratio:4/5){
+  .ps{--ps-su:66px;--ps-g:16px}.ps-testi{grid-template-columns:minmax(0,1fr);bottom:max(14px,env(safe-area-inset-bottom,0px))}
+  .ps .ps-h,.ps .ps-nome{font-size:min(9.1vw,74px)}.ps-due .ps-nome{font-size:min(8.25vw,74px)}.ps .ps-nota{font-size:clamp(16px,4.3vw,32px);margin-top:.5em}.ps-piu{font-size:clamp(17px,4.5vw,32px);margin:calc(.55em - var(--tp)) 0 calc(.15em - var(--tp))}
+  .ps .ps-info{margin-top:clamp(12px,3.6vw,26px)}.ps .ps-info p{font-size:clamp(16px,4.2vw,32px);line-height:1.24}.ps .ps-info p+p{margin-top:.55em}
+  .ps-atti{gap:8px;margin-top:14px!important}.ps-b{flex:1 1 0;padding:0 8px;min-height:clamp(54px,8vw,84px);font-size:clamp(17px,4.6vw,30px)}
+}
+/* telefono in orizzontale: come nell'apertura, le immagini a sinistra e le parole a destra; la sala prende tutta l'altezza */
+@media (max-height:520px) and (min-aspect-ratio:4/5){
+  .ps{--ps-su:16px}.ps-testi{left:auto;width:clamp(272px,37.4vw,318px);grid-template-columns:minmax(0,1fr);bottom:max(12px,env(safe-area-inset-bottom,0px))}
+  .ps .ps-h{font-size:clamp(25px,3.7vw,32px)}.ps .ps-nome{font-size:clamp(23px,3.1vw,27px)}.ps .ps-nota{font-size:16px;margin-top:.4em}.ps .ps-info{margin-top:10px}.ps .ps-info p{font-size:16px;line-height:1.22;white-space:normal;text-wrap:balance}.ps .ps-info p+p{margin-top:.3em}
+  .ps-piu{font-size:16px;margin:calc(.5em - var(--tp)) 0 calc(.1em - var(--tp))}.ps-atti{gap:8px;margin-top:13px!important}.ps-b{flex:1 1 auto;min-height:46px;padding:0 6px;font-size:16px}
+  /* la fotografia ferma: tutta la sala nella parte che si vede, a sinistra delle parole */
+  .ps-sala:has(.ps-foto){background:#0a0807}.ps-foto{--fh:114svh;top:var(--mu-su,0px);height:var(--fh);width:calc(1.6*var(--fh));max-width:none;left:calc((100% - clamp(272px,37.4vw,318px) - var(--gut,16px))/2 - .8*var(--fh));object-fit:fill;-webkit-mask-image:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000);mask-image:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000)}
+}
+/* con la barra di Safari restano meno di 300 punti: seduti, la data lascia il posto ai comandi */
+@media (max-height:340px) and (min-aspect-ratio:4/5){.ps-seduto .ps-info{display:none}}
+@media (prefers-reduced-motion:reduce){.ps *{transition:none!important}}
+/* telefoni stretti: la riga del prezzo resta una e dentro il margine */
+@media (max-width:350px){.ps .ps-info p+p{letter-spacing:-.034em}}
