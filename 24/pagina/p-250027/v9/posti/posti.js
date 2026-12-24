@@ -5,7 +5,7 @@
  * Si accende (acceso: true) solo quando un collegamento ufficiale con Vivaticket scrive il file {"aggiornato":"2027-01-10T18:03:00Z","occupati":["H9","F17"]}: solo poltrone della platea.
  * File assente, rotto o più vecchio di 20 minuti = come se non ci fosse. ?prova-posti nell'indirizzo mostra un esempio inventato, con scritto «Dati di prova»
  */
-export const POSTI_VERI = { acceso: false, file: new URL('../../assets/evento/posti.json', import.meta.url).href, ogni: 3 * 60e3, scade: 20 * 60e3 };
+export const POSTI_VERI = { acceso: false, file: new URL('../../assets/evento/posti.json', import.meta.url).href, ogni: 5 * 60e3, scade: 20 * 60e3 };
 const lim = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 // le file vere della platea (J e K non ci sono) e quante poltrone hanno; nella O il corridoio cade dopo la decima
 const FILE = { A: 18, B: 26, C: 28, D: 26, E: 28, F: 28, G: 26, H: 28, I: 26, L: 28, M: 26, N: 26, O: 14 }, META = { O: 10 };
@@ -14,7 +14,7 @@ const vicini = (a, b) => a[0] === b[0] && Math.abs(num(a) - num(b)) === 1 && lat
 const ordina = (v) => [...v].sort((a, b) => num(a) - num(b)), dice = (v) => { const p = ordina(v); return p.length > 1 ? `Fila ${p[0][0]}, posti ${num(p[0])} e ${num(p[1])}` : `Fila ${p[0][0]}, posto ${num(p[0])}`; };
 const TUTTI = Object.entries(FILE).flatMap(([f, n]) => Array.from({ length: n }, (_, i) => f + (i + 1))), ORDINE = Object.keys(FILE).join('');
 /** il file dei posti occupati: restituisce { quando, occupati } oppure null se non è buono. Una sola poltrona che non esiste e non ci si fida di niente: il conto dei liberi sarebbe sbagliato */
-export const leggiOccupati = (o, ora = Date.now()) => { const q = Date.parse(o?.aggiornato), v = o?.occupati; if (!Number.isFinite(q) || ora - q > POSTI_VERI.scade || q - ora > 5 * 60e3 || !Array.isArray(v) || !v.every((p) => typeof p === 'string' && vale(p))) return null; return { quando: q, occupati: new Set(v) }; };
+export const leggiOccupati = (o, ora = Date.now()) => { const q = Date.parse(o?.aggiornato), v = o?.occupati, scade = o?.vale > 0 ? Math.min(o.vale, 1440) * 60e3 : POSTI_VERI.scade; if (!Number.isFinite(q) || ora - q > scade || q - ora > 5 * 60e3 || !Array.isArray(v) || !v.every((p) => typeof p === 'string' && vale(p))) return null; return { quando: q, scade, occupati: new Set(v) }; };
 /** la poltrona libera più vicina: meglio nella stessa fila */
 const piuVicina = (p, occupati) => { const x = (a) => num(a) - (FILE[a[0]] + 1) / 2, d = (a) => Math.abs(x(a) - x(p)) + 1.7 * Math.abs(ORDINE.indexOf(a[0]) - ORDINE.indexOf(p[0])); return TUTTI.filter((a) => a !== p && !occupati.has(a)).sort((a, b) => d(a) - d(b))[0] || null; };
 /** «H17» oppure «I18,I19»: fino a due poltrone vicine; tutto il resto si ignora */
@@ -42,7 +42,7 @@ export function creaPosti(sezione, { dati, tre, calma = matchMedia('(prefers-red
     const v = ordina(S.scelti), p = v[0], seduto = !!p; sezione.classList.toggle('ps-seduto', seduto); sezione.classList.toggle('ps-due', v.length > 1); sezione.classList.toggle('ps-zona', S.zona); sezione.classList.toggle('ps-senza', rotta); h2.textContent = seduto ? dice(v) + '.' : 'Scegli il posto.';
     numeri(p ? p[0] : 'I'); sF.value = p ? p[0] : 'I'; sN.value = p ? num(p) : 18; $('.ps-po').textContent = v.length > 1 ? 'posti' : 'posto'; $('.ps-e').textContent = v.length > 1 ? ` e ${num(v[1])}` : ''; largo(sF); largo(sN);
     const occ = S.vero?.occupati, preso = v.find((a) => occ?.has(a)), altro = preso && piuVicina(preso, occ), piuDi = v.length > 1; S.altro = altro || null; for (const o of sN.options) o.disabled = !!occ?.has((p ? p[0] : 'I') + o.value);
-    nota.textContent = preso ? (piuDi ? 'Uno dei due è appena stato preso.' : 'Questo posto è appena stato preso.') : seduto ? (occ ? `Su Vivaticket scegli proprio ${piuDi ? 'questi' : 'questo'}.` : piuDi ? 'Cercali su Vivaticket: se sono liberi, sono tuoi.' : 'Cercalo su Vivaticket: se è libero, è tuo.') : rotta ? 'Scegli la fila e il numero.' : attesa ? 'La sala si apre tra un attimo.' : S.zona ? 'Ora tocca la poltrona.' : stretto() || girato() ? 'Tocca una zona, poi la poltrona.' : 'Clicca una poltrona.';
+    nota.textContent = preso ? (piuDi ? 'Uno dei due è appena stato preso.' : 'Questo posto è appena stato preso.') : seduto ? (occ && !(S.vero.scade > 36e5) ? `Su Vivaticket scegli proprio ${piuDi ? 'questi' : 'questo'}.` : piuDi ? 'Cercali su Vivaticket: se sono liberi, sono tuoi.' : 'Cercalo su Vivaticket: se è libero, è tuo.') : rotta ? 'Scegli la fila e il numero.' : attesa ? 'La sala si apre tra un attimo.' : S.zona ? 'Ora tocca la poltrona.' : stretto() || girato() ? 'Tocca una zona, poi la poltrona.' : 'Clicca una poltrona.';
     if (liberi) { liberi.hidden = !occ || seduto; liberi.textContent = occ ? `Posti liberi: ${TUTTI.length - occ.size}` : ''; } if (prova0) prova0.hidden = !S.vero?.prova;
     cambia.hidden = !altro && (rotta || !(seduto || S.zona)); cambia.textContent = altro ? `Prova ${dice([altro]).toLowerCase().replace(/^fila (.)/, (_, f) => 'fila ' + f.toUpperCase())}` : seduto ? 'Cambia posto' : 'Tutta la platea'; sezione.classList.toggle('ps-preso', !!altro); misura();
   }
@@ -98,14 +98,14 @@ export function creaPosti(sezione, { dati, tre, calma = matchMedia('(prefers-red
   /** prima l'apertura (il suo filmato e l'ingresso), poi la sala. Con il risparmio dati solo quando qualcuno ci arriva */
   let caldo = false; async function scalda() { if (caldo || calma) return; caldo = true; await apertura()?.pronta; if (signal.aborted || carico || navigator.connection?.saveData) return; setTimeout(() => { if (!signal.aborted) prepara(); }, 900); }
 
-  /* ── i posti occupati: si chiedono ogni tre minuti, solo con la sezione in vista e la scheda aperta ── */
+  /* ── i posti occupati: si chiedono ogni cinque minuti, solo con la sezione in vista e la scheda aperta ── */
   let giro = 0, chiesto = -1e9;
   function aggiorna(v) { const a = S.vero; if (!v && !a) return; S.vero = v; P?.occupa(v?.occupati || new Set()); const era = S.altro; scrivi(); if (S.altro && S.altro !== era) voce.textContent = `${nota.textContent} ${cambia.textContent}.`; }
   async function chiedi() {
     clearTimeout(giro); if (!vista || D.hidden || signal.aborted || !POSTI_VERI.acceso || S.vero?.prova) return; const manca = POSTI_VERI.ogni - (performance.now() - chiesto); if (manca > 0) { giro = setTimeout(chiedi, manca); return scaduto(); }
     chiesto = performance.now(); let v = null; try { const q = await fetch(POSTI_VERI.file, { cache: 'no-store', signal }); if (q.ok) v = leggiOccupati(await q.json()); } catch { /* senza file si va avanti come sempre */ } if (signal.aborted) return; if (v) aggiorna(v); else scaduto(); clearTimeout(giro); if (vista) giro = setTimeout(chiedi, POSTI_VERI.ogni);
   }
-  const scaduto = () => { if (S.vero && !S.vero.prova && Date.now() - S.vero.quando > POSTI_VERI.scade) aggiorna(null); };
+  const scaduto = () => { if (S.vero && !S.vero.prova && Date.now() - S.vero.quando > S.vero.scade) aggiorna(null); };
   A(D, 'visibilitychange', () => { if (!D.hidden && vista) chiedi(); });
   /** un esempio inventato, sempre lo stesso: gruppi di poltrone vicine, più fitti davanti */
   const esempio = () => { let n = 7; const caso = () => (n = (n * 16807) % 2147483647) / 2147483647, o = new Set(); for (const f in FILE) for (let i = 1; i <= FILE[f];) { const g = 1 + Math.floor(caso() * 4); if (caso() < .52 - ORDINE.indexOf(f) * .024) for (let k = 0; k < g && i + k <= FILE[f]; k++) o.add(f + (i + k)); i += g; } return { quando: Date.now(), occupati: o, prova: true }; };
