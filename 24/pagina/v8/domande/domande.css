@@ -1,0 +1,39 @@
+/* domande · prefisso do- · versione approvata da Andrea il 24 dicembre (corsa/v8/regia/prova-domande): stesse misure, stessi colori, stessa stampa. Non ritoccare a occhio: prove/uguale.mjs la confronta con l'approvata */
+.do{--g:clamp(16px,2.5vw,40px);--s:min(calc(103svh/1230),calc(42.8vw/850));--d:0svh;position:relative;z-index:0;isolation:isolate;background:#b0261e url(linee.webp) 0 0/100% 100svh no-repeat;color:#efe8e2;-webkit-font-smoothing:antialiased}
+.do.do-lega{--d:46svh;margin-top:-100svh}
+.do ::selection{background:#0e0b0a;color:#efe8e2}
+.do-scena,.do-fondo{position:absolute;inset:0;pointer-events:none}.do-scena{z-index:0}.do-fondo{z-index:1;overflow:hidden;overflow:clip}
+.do-tela{position:sticky;top:0;display:block;width:100%;height:100lvh}
+.do-fede{position:absolute;left:1.2vw;top:calc(var(--d) + 3.5svh);width:calc(840*var(--s));height:calc(2170*var(--s));max-width:none}
+.do-passa .do-fede{visibility:hidden}
+.do-testi{position:relative;z-index:2;box-sizing:border-box;width:min(52vw,900px);min-height:max(600px,100svh);margin:0 var(--g) 0 auto;padding:20px 0;top:0;display:flex;flex-direction:column;justify-content:center}
+.do-lega .do-testi{margin-top:var(--d)}.do.do-lega::before{content:"";display:table}
+.do-t{margin:0 0 clamp(16px,3svh,32px);font-weight:900;font-size:min(4.7vw,8.2svh);line-height:.88;letter-spacing:-.035em;text-transform:uppercase;text-wrap:balance}
+.do-attesa .do-testi{opacity:0}.do-testi{transition:opacity .4s}
+/* il filo sopra ogni domanda e' una corda: quando la domanda si apre vibra come una voce */
+.do details{position:relative}
+.do details::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:#efe8e2}
+.do-corda{position:absolute;left:0;top:-14px;width:100%;height:28px;overflow:visible;pointer-events:none;visibility:hidden}.do-corda path{fill:none;stroke:#efe8e2;stroke-width:2;vector-effect:non-scaling-stroke}
+.do .do-suona::before{visibility:hidden}.do-suona .do-corda{visibility:visible}
+.do summary{box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:clamp(46px,6.3svh,60px);padding:4px 0;list-style:none;cursor:pointer;font-weight:900;font-size:clamp(20px,1.72vw,30px);line-height:.98;letter-spacing:-.025em;text-transform:uppercase;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.do summary::-webkit-details-marker{display:none}
+.do summary{position:relative}.do summary:focus-visible{outline:0}.do summary:focus-visible::after{content:"";position:absolute;inset:3px -10px 1px;border:3px solid #fff;pointer-events:none}
+.do summary i{flex:none;width:18px;height:18px;background:linear-gradient(currentColor 0 0) 50%/100% 3px no-repeat,linear-gradient(currentColor 0 0) 50%/3px 100% no-repeat;transition:rotate .4s}
+.do :is(.do-on,details[open]:not(.do-chiude))>summary i{rotate:45deg}
+.do-r{overflow:hidden}
+.do details p{margin:0;padding:0 0 18px;max-width:36em;font-weight:700;font-size:clamp(17px,1.3vw,21px);line-height:1.32;letter-spacing:-.01em}
+.do p a{display:inline-block;padding:11px 0;margin:-11px 0;color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em}
+.do p a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* la grana di tutto il sito (body::after) alza i neri della stampa di 4-5 livelli: qui la stampa ha gia' la sua, quindi mentre la sezione e' a schermo si spegne */
+body::after{transition:opacity .3s}.su-rosso body::after{opacity:0}
+/* la testata: sul rosso vince il rosso, anche mentre la sezione di carta le passa ancora sotto */
+.su-rosso.su-carta .top,.su-rosso.su-carta .top .menu-b{color:var(--carta)}.su-rosso.su-carta .top .brand img{filter:none}
+@media (max-width:760px){
+  .do{--s:calc(56svh/1130);background-image:url(linee-tel.webp)}
+  .do-fede{left:calc(44vw - 400*var(--s));top:calc(var(--d) + 8.5svh);clip-path:inset(0 0 47.926% 0)}
+  .do-testi{display:block;width:auto;min-height:0;margin:0 var(--g);padding:calc(64.5svh + 14px) 0 40px}
+  .do-lega .do-testi{margin-top:0;padding-top:calc(var(--d) + 64.5svh + 14px)}
+  .do-t{font-size:12.2vw}
+  .do summary{font-size:6vw;min-height:58px}
+}
+@media (prefers-reduced-motion:reduce){.do *,.do ::before{transition:none!important}}
