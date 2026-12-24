@@ -4,12 +4,12 @@
 const lim = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), dolce = (t) => t * t * (3 - 2 * t);
 
 /**
- * el = dove si ascolta la mano · campo() → [su, giù, fine] punti tra cui può stare il centro; sotto «fine» (le scritte, i bottoni) la mano non conta e la striscia torna sulle facce · giro() → [[y, secondi], …] le soste quando va da sola · apertura() → punti a riposo
+ * el = dove si ascolta la mano · rif = rispetto a cosa si misura (se la tela sborda dalla sezione, la tela) · campo() → [su, giù, fine] punti tra cui può stare il centro; sotto «fine» (le scritte, i bottoni) la mano non conta e la striscia torna sulle facce · giro() → [[y, secondi], …] le soste quando va da sola · apertura() → punti a riposo
  * restituisce { passo(t, dt, stampa) da chiamare prima di ogni disegno, strappa(), salta(), libera(si) }
  */
-export function segueMano(el, { campo, giro, apertura, minimo = 90, pendenza = -.022, calma = false, signal } = {}) {
+export function segueMano(el, { rif = el, campo, giro, apertura, minimo = 90, pendenza = -.022, calma = false, signal } = {}) {
   let W = 1, H = 1, mx = 0, my = 0, dentro = false, preme = false, mossa = -1e9, sosta = 0, tSosta = 0, y = null, vy = 0, ap = 0, va = 0, pe = pendenza, vp = 0, gx = 0, go = 0, al = 0, ingresso = null, ascolta = true;
-  const S = { passive: true, signal }, dove = (x, yy) => { const r = el.getBoundingClientRect(); W = r.width; H = r.height; mx = x - r.left; my = yy - r.top; if (!dentro) gx = mx; dentro = true; mossa = performance.now(); };
+  const S = { passive: true, signal }, dove = (x, yy) => { const r = rif.getBoundingClientRect(); W = r.width; H = r.height; mx = x - r.left; my = yy - r.top; if (!dentro) gx = mx; dentro = true; mossa = performance.now(); };
   el.addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch') dove(e.clientX, e.clientY); }, S); el.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') { dentro = preme = false; mossa = performance.now() - 900; } }, S);
   el.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'touch' && !e.target.closest('a,button,select')) preme = true; }, S); addEventListener('pointerup', () => { preme = false; }, S);
   const tocco = (e) => { const q = e.touches[0]; if (q) dove(q.clientX, q.clientY); }, via = () => { dentro = preme = false; mossa = performance.now(); };
@@ -17,7 +17,7 @@ export function segueMano(el, { campo, giro, apertura, minimo = 90, pendenza = -
   const molla = (x, v, a, k, c, dt) => { const n = Math.max(1, Math.ceil(dt / .008)), h = dt / n; for (let i = 0; i < n; i++) { v += (k * (a - x) - c * v) * h; x += v * h; } return [x, v]; };
   return {
     passo(t, ms, stampa) {
-      const s = stampa.striscia, dt = Math.min(.05, ms / 1000), [su, giu, fine = 1e9] = campo(), base = Math.max(minimo, apertura()), G = giro(); W = el.clientWidth; H = el.clientHeight; if (y === null) { y = G[0][0]; ap = base; tSosta = t; }
+      const s = stampa.striscia, dt = Math.min(.05, ms / 1000), [su, giu, fine = 1e9] = campo(), base = Math.max(minimo, apertura()), G = giro(); W = rif.clientWidth; H = rif.clientHeight; if (y === null) { y = G[0][0]; ap = base; tSosta = t; }
       const mano = ascolta && !calma && (dentro || t - mossa < 1500) && !ingresso && my < fine; if (!mano && !calma && !ingresso && t - tSosta > G[sosta % G.length][1] * 1000) { sosta++; tSosta = t; } if (mano) { tSosta = t; sosta = 0; }
       const resp = calma ? 0 : Math.sin(t * .00061) * 3.2 + Math.sin(t * .00107 + 1) * 1.8, meta = lim(mano ? my : G[sosta % G.length][0], su, giu) + resp; [y, vy] = calma ? [meta, 0] : mano ? molla(y, vy, meta, 120, 17, dt) : molla(y, vy, meta, 7, 5.6, dt);
       const tira = lim(vy / 2400, -.15, .15) * lim((mx - W / 2) / (W / 2), -1, 1); [pe, vp] = molla(pe, vp, pendenza + (mano ? tira : Math.sin(t * .00043) * .007), 85, 13, dt);

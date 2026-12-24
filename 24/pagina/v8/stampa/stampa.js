@@ -85,7 +85,7 @@ export function creaStampa(tela, opz) {
   const { fondo = 'rosso', posa, sotto = 'ledwall', suTempo, ogni, caduta, denso = 2 } = opz, stop = new AbortController(), { signal } = stop;
   const striscia = { y: 0, apertura: 0, pendenza: 0, avanza: 1, alza: 0, x: 0, gonfia: 0, ...opz.striscia }, fogli = { alto: [0, 0, 0], basso: [0, 0, 0], sotto: 1 };       // fogli: quanto si sono spostati i due pezzi del manifesto (x, y in punti, giro in radianti); sotto 0 = si vede quello che c'è dietro la tela
   let base = opz.base || '', C = null, gl = null, pr = null, tx = null, W = 0, H = 0, K = 1, id = 0, acceso = false, visibile = true, morto = false, fermo = opz.fermo ?? matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let video = null, pieno = false, nuovo = false, fw = 0, fh = 0, tel = false, fase = 'ferma', tFase = 0, luce = 1, salita = true, mano = [-1e4, -1e4], voce = 0, ultimo = 0, firma = '', disegnati = 0, medio = 0, lenti = 0, T0 = performance.now(), risolvi, celle = [];
+  let prestato = false, video = null, pieno = false, nuovo = false, fw = 0, fh = 0, tel = false, fase = 'ferma', tFase = 0, luce = 1, salita = true, mano = [-1e4, -1e4], voce = 0, ultimo = 0, firma = '', disegnati = 0, medio = 0, lenti = 0, T0 = performance.now(), risolvi, celle = [];
   const pronta = new Promise((si) => { risolvi = si; });
 
   /* ── grafica ── */
@@ -128,13 +128,13 @@ export function creaStampa(tela, opz) {
   }
   function creaVideo() {
     video = document.createElement('video'); video.muted = true; video.defaultMuted = true; video.playsInline = true; video.setAttribute('playsinline', ''); video.setAttribute('muted', ''); video.preload = 'auto'; video.loop = !!C.anello; video.disableRemotePlayback = true; video.crossOrigin = 'anonymous'; let visto = -1;
-    const prendi = () => { if (morto || signal.aborted || !gl || video.readyState < 2 || !video.videoWidth) return; carica(video, video.videoWidth, video.videoHeight); visto = video.currentTime; risolvi(true); };
+    const prendi = () => { if (morto || signal.aborted || !gl || video.readyState < 2 || !video.videoWidth || (pieno && !acceso)) return; carica(video, video.videoWidth, video.videoHeight); visto = video.currentTime; risolvi(true); };
     if (video.requestVideoFrameCallback) { const f = () => { if (signal.aborted) return; prendi(); video.requestVideoFrameCallback(f); }; video.requestVideoFrameCallback(f); } video.guarda = () => { if (!video.requestVideoFrameCallback && video.currentTime !== visto) prendi(); };
     video.addEventListener('seeked', prendi, { signal }); video.addEventListener('ended', () => { if (fase === 'gira' || fase === 'sale') passa('tiene'); }, { signal }); video.addEventListener('error', () => { console.warn('stampa: filmato non leggibile, resta il primo fotogramma'); }, { signal });
     video.src = file(); video.load();
   }
   const passa = (f) => { fase = f; tFase = performance.now(); };
-  const parte = () => { if (!video || fermo) return; const p = video.play(); p?.catch?.(() => { const via = () => { if (acceso && fase !== 'pausa') video.play().catch(() => {}); }; for (const e of ['touchend', 'click', 'keydown']) addEventListener(e, via, { once: true, passive: true, signal }); }); };
+  const parte = () => { if (!video || fermo) return; const p = video.play(); p?.catch?.(() => { const via = () => { if ((acceso || prestato) && fase !== 'pausa') video.play().catch(() => {}); }; for (const e of ['touchend', 'click', 'keydown']) addEventListener(e, via, { once: true, passive: true, signal }); }); };
   /** l'esposizione: sale da nero quando il manifesto si scopre, scende a zero quando il gesto è finito (restano le sagome), poi si ricomincia */
   function esposizione(t) {
     const s = (t - tFase) / 1000; if (fase === 'sale') { luce = lim(s / .5); if (s >= .5) passa('gira'); } else if (fase === 'gira' || fase === 'pausa') luce = 1; else if (fase === 'tiene') { luce = 1; if (s >= (C.tieni ?? 0)) passa('scende'); } else if (fase === 'scende') { luce = 1 - lim(s / .35); if (s >= .35) { passa('torna'); video.currentTime = 0; parte(); } } else if (fase === 'torna') { luce = 0; if (s > .06 && !video.seeking) passa('sale'); }
@@ -168,18 +168,20 @@ export function creaStampa(tela, opz) {
     sveglia();
   })();
   const vista = new IntersectionObserver(([e]) => { visibile = e.isIntersecting && !document.hidden; cambia(); }, { rootMargin: '2% 0px' }); vista.observe(tela); document.addEventListener('visibilitychange', () => { const r = tela.getBoundingClientRect(); visibile = !document.hidden && r.bottom > 0 && r.top < innerHeight; cambia(); }, { signal });
-  function cambia() { if (!video) return sveglia(); if (acceso && visibile) { if (fase !== 'pausa' && fase !== 'tiene' && fase !== 'scende') parte(); sveglia(); } else video.pause(); }
+  function cambia() { if (!video) return sveglia(); if (prestato && !acceso) { if (document.hidden) video.pause(); else parte(); return; } if (acceso && visibile) { if (fase !== 'pausa' && fase !== 'tiene' && fase !== 'scende') parte(); sveglia(); } else video.pause(); }
   const api = {
     striscia, fogli, pronta,
     /** si accende: la luce sale da zero in mezzo secondo (salita: false per partire già in piena luce) */
     async accendi({ salita: s = true } = {}) { if (morto) return; if (acceso && fase !== 'pausa') return; const da = fase; acceso = true; if (da === 'pausa') passa('gira'); else { passa(s && !fermo ? 'sale' : 'gira'); if (s && !fermo) luce = 0; } await prepara1(); if (!acceso || morto) return; if (da !== 'pausa' && video && video.currentTime > .05 && !C.anello) video.currentTime = 0; if (da !== 'pausa' && s && !fermo) passa('sale'); cambia(); sveglia(); },
-    spegni() { acceso = false; video?.pause(); cancelAnimationFrame(id); id = 0; },
+    spegni() { acceso = false; if (!prestato) video?.pause(); cancelAnimationFrame(id); id = 0; },
+    /** il filmato serve anche a qualcun altro: finché è prestato continua a girare anche con la stampa spenta */
+    presta(si) { prestato = si; if (!acceso) cambia(); },
     pausa() { passa('pausa'); video?.pause(); },
     vai(s) { if (video) { video.currentTime = s; if (fase === 'tiene' || fase === 'scende' || fase === 'torna') passa('gira'); } },
     carica: prepara1, disegna, misura() { W = 0; misura(); }, mano(x, y) { mano = [x, y]; }, voce(v) { voce = v; },
     stato: () => ({ morto, acceso, visibile, fase, luce, tempo: video?.currentTime ?? 0, durata: video?.duration || 0, gira: !!video && !video.paused, tel, K: +K.toFixed(2), tela: [tela.width, tela.height], film: [fw, fh * 2], disegnati, medio: +medio.toFixed(1), lenti }),
     get celle() { return celle; }, get dati() { return C; }, get video() { return video; },
-    distruggi() { stop.abort(); acceso = false; morto = true; cancelAnimationFrame(id); vista.disconnect(); if (video) { video.pause(); video.removeAttribute('src'); video.load(); } gl?.getExtension('WEBGL_lose_context')?.loseContext(); },
+    distruggi() { stop.abort(); acceso = prestato = false; morto = true; cancelAnimationFrame(id); vista.disconnect(); if (video) { video.pause(); video.removeAttribute('src'); video.load(); } gl?.getExtension('WEBGL_lose_context')?.loseContext(); },
   };
   addEventListener('resize', () => { if (acceso) { W = 0; firma = ''; } }, { signal, passive: true });
   return api;

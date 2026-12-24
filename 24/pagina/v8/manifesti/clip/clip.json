@@ -120,7 +120,7 @@
   "file": "tubo.mp4",
   "tel": "tubo-tel.mp4",
   "fps": 30,
-  "n": 65,
+  "n": 83,
   "w": 1280,
   "h": 720,
   "soggetti": [
@@ -134,7 +134,7 @@
   "luce": [
    1.25
   ],
-  "tieni": 0,
+  "tieni": 1.1,
   "ritaglio_tel": [
    0.1953125,
    0.609375

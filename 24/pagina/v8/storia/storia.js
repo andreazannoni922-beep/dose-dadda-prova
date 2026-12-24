@@ -16,7 +16,7 @@ export function creaStoria(radice, { muro = false, qui = new URL('./', import.me
   const giu = $('#st-squadra .st-giu'), parole = [...radice.querySelectorAll('#st-tubo .st-t span')];
   const gesti = {
     campo: (t) => { if (giu) { const k = molla(lim((t - .92) / .95)); giu.style.transform = k >= 1 ? '' : `rotate(${(1 - k) * 4.6}deg) translateY(${(1 - k) * .10}em)`; } },                          // la terza riga e' a terra finche' lui non lo tira su
-    tubo: (t) => { const k = dolce(lim((t - 1.25) / .8)); parole.forEach((p, i) => { p.style.transform = k ? `translate3d(${(i ? 1 : -1) * k * -.0}px,${k * .10}em,0) scale(${1 - k * .06})` : ''; }); },
+    tubo: (t) => { const su = innerWidth / innerHeight <= .8 || innerWidth <= 760, k = dolce(lim((t - 1.95) / .8)); parole.forEach((p, i) => { p.style.transform = k ? `translate3d(0,${k * (su ? -.10 : .10)}em,0) scale(${1 - k * .06})` : ''; p.style.transformOrigin = su ? '0 0' : i ? '100% 100%' : '0 100%'; }); },
   };
   /* una tela per persona, che nasce poco prima di servire e muore quando il manifesto e' lontano: mai piu' di tre manifesti accesi, anche sui telefoni vecchi */
   for (const img of radice.querySelectorAll('.st-chi')) vive.push({ img, casa: img.parentElement, sez: img.closest('.mf'), nome: img.dataset.clip, s: null, tela: null });

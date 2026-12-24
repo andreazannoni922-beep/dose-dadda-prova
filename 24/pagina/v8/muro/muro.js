@@ -36,7 +36,7 @@ export function taglia(W, H, seme) {
   let dir = r() < .5 ? -1 : 1; const strisce = [];
   for (let i = 0; i < n; i++) {
     if (i) dir = r() < .82 ? -dir : dir; const t0 = ordine[i] / (n - 1) * .36 + (ordine[i] ? r() * .05 : 0), dur = mix(.5, .62, r()), a = mix(.13, .24, r()), b = mix(.09, .17, r());
-    strisce.push({ su: curve[i], giu: curve[i + 1], dir, t0, t1: Math.min(1, t0 + dur), g: corsa([[0, 0], [a, b], [a + mix(.12, .2, r()), b + mix(.03, .07, r())], [mix(.62, .7, r()), mix(.5, .6, r())], [1, 1]]), inc: (r() < .5 ? -1 : 1) * mix(.1, .3, r()), seme: r() * 100, r: r(), q: r(), da: -m, a: W + m, h: pesi[i] / tot * H });
+    strisce.push({ su: curve[i], giu: curve[i + 1], dir, t0, t1: Math.min(1, t0 + dur), g: corsa([[0, 0], [a, b], [a + mix(.12, .2, r()), b + mix(.03, .07, r())], [mix(.62, .7, r()), mix(.5, .6, r())], [1, 1]]), inc: (r() < .5 ? -1 : 1) * mix(.1, .3, r()), seme: r() * 100, r: r(), q: r(), da: -m * .36, a: W + m * .5, h: pesi[i] / tot * H });
   }
   const fine = Math.max(...strisce.map((s) => s.t1)); strisce.forEach((s) => { s.t1 = s.t1 / fine; s.t0 = s.t0 / fine; });
   // lingue di carta che restano attaccate un attimo: fette sottili tolte al bordo di una striscia, che si staccano dopo
@@ -99,10 +99,13 @@ export function creaMuro(cont, { fermo = matchMedia('(prefers-reduced-motion: re
     const cima = p > .5 ? b : a, f = cima < N ? fondo(M[cima]) : ''; if (palco.dataset.cima !== f) { palco.dataset.cima = f; palco.toggleAttribute('data-carta', f === 'carta'); palco.toggleAttribute('data-rosso', f === 'rosso'); const R = document.documentElement; R.style.backgroundColor = getComputedStyle(cima < N ? M[cima] : cont.nextElementSibling?.firstElementChild || R).backgroundColor; }
     const nome = cima < N ? M[cima].id : ''; if (stato.cima !== nome) { stato.cima = nome; document.documentElement.dataset.mf = nome; dispatchEvent(new CustomEvent('mf-cambia', { detail: { id: nome || null, fondo: f } })); }
     if (p === 0 && a < N && b < N && M[b].dataset.pronto !== '1') { M[b].dataset.pronto = '1'; M[b].dispatchEvent(new CustomEvent('mf-pronto')); }
+    if (p === 0 && a < N && !tagli[a]) setTimeout(() => { if (vivo && W && !tagli[a]) scalda(a); }, 120);
     stato.attivo = Math.min(a, N); stato.sotto = b; stato.p = p; cont.classList.toggle('mu-finito', a >= N);
   }
+  // il taglio del prossimo strappo si prepara a pagina ferma; la prima volta si fa anche un disegno a vuoto, così la scheda video è già pronta
+  let caldo = false; function scalda(a) { const T = taglio(a); if (caldo || !carta || !pulita) return; caldo = true; posa(T, .5); poligono(T); carta.stacca(-900, 0, 1, T.u, T.col); carta.disegna(T, esposti(T), T.col, 0); carta.svuota(); carta.pulisci(); }
   // qualche pezzo si stacca del tutto e cade: solo andando avanti, solo dalle strisce grandi
-  function brandelli(T, p0, p1) { T.strisce.forEach((s, i) => { if (s.lingua) return; [.34 + s.r * .16, .66 + s.q * .14].forEach((g, j) => { const c = s.t0 + (s.t1 - s.t0) * g; if (p0 < c && p1 >= c && (i + j) % 2 === 0 && s.F > 0 && s.F < W) carta.stacca(s.F, s.yc + (s.r - .5) * s.h * .6, s.dir, T.u, T.col); }); }); }
+  function brandelli(T, p0, p1) { T.strisce.forEach((s) => { if (s.lingua || s.q < .5) return; const c = s.t0 + (s.t1 - s.t0) * (.4 + s.r * .3); if (p0 < c && p1 >= c && s.F > 0 && s.F < W) carta.stacca(s.F, s.yc + (s.r - .5) * s.h * .5, s.dir, T.u, T.col); }); }
   const est = (t) => 1 - Math.pow(1 - t, 3);
   function giro(t) {
     raf = 0; if (!vivo) return; const dt = Math.min(50, t - t0 || 16); t0 = t; const y = leggi(), g = daY(y);

@@ -24,15 +24,16 @@ export function posti(w, s, d) {
   const u = w.length - 1, fine = out[u][0] + L[w[u]].x1 * s * out[u][1], W = larga(w) * s, c = W / fine; return out.map(([a, k]) => [a * c, k * c]);
 }
 
-export function creaData(sez, { fermo = matchMedia('(prefers-reduced-motion: reduce)').matches } = {}) {
+export function creaData(sez, { fermo = matchMedia('(prefers-reduced-motion: reduce)').matches, tendina = false } = {}) {
   const S = [...sez.querySelectorAll('svg[data-parola]')].map((v) => ({ v, w: v.dataset.parola, P: [...v.querySelectorAll('path')], W: 0, H: 0, s: 1, d: null, q: null, vel: null })), fine = new AbortController(), { signal } = fine;
   S.forEach((o) => { o.d = o.P.map(() => 0); o.vel = o.P.map(() => 0); });
   const scrivi = (o) => posti(o.w, o.s, o.d).forEach(([x, k], i) => o.P[i].setAttribute('transform', `translate(${x.toFixed(2)} 0) scale(${k.toFixed(4)} 1)`));
   const misura = () => S.forEach((o) => { const W = o.v.clientWidth, H = o.v.clientHeight; if (W < 20 || H < 20 || (W === o.W && H === o.H)) return; o.W = W; o.H = H; o.s = W / larga(o.w); o.v.setAttribute('viewBox', `0 0 ${W} ${H}`); const r = cl(W / 900, .6, 1.25); [...o.w].forEach((ch, i) => o.P[i].setAttribute('d', lettera(ch, o.s, H, r, i * 29 + 1))); scrivi(o); });
   const oss = new ResizeObserver(misura); S.forEach((o) => oss.observe(o.v)); misura();
 
-  // la tendina di «Salva la data»: Esc e un clic fuori la richiudono (chi la apre è il guscio della pagina, che ha #salva)
+  // la tendina di «Salva la data»: Esc e un clic fuori la richiudono (ad aprirla è il guscio della pagina; con tendina: true la apre lei)
   const cal = sez.querySelector('#cal'), btn = sez.querySelector('#salva'), chiudi = (e) => { if (cal && !cal.hidden && (e.type === 'keydown' ? e.key === 'Escape' : !e.target.closest?.('#cal,#salva'))) { cal.hidden = true; btn.setAttribute('aria-expanded', 'false'); if (e.type === 'keydown') btn.focus({ preventScroll: true }); } };
+  if (tendina) btn?.addEventListener('click', () => { cal.hidden = !cal.hidden; btn.setAttribute('aria-expanded', String(!cal.hidden)); }, { signal });
   addEventListener('keydown', chiudi, { signal }); addEventListener('click', chiudi, { signal });
   if (fermo) return { distruggi() { fine.abort(); oss.disconnect(); } };
 
@@ -52,11 +53,11 @@ export function creaData(sez, { fermo = matchMedia('(prefers-reduced-motion: red
     if (moto && sveglio) raf = requestAnimationFrame(giro);
   }, vai = () => { if (!raf && sveglio) { prima = performance.now(); raf = requestAnimationFrame(giro); } };
   const passa = () => { if (sveglio && !mano) { onda = 0; vai(); } clearTimeout(timer); timer = setTimeout(passa, 6500); };
-  const accendi = () => { if (sveglio) return; sveglio = true; clearTimeout(timer); timer = setTimeout(passa, 900); }, spegni = () => { sveglio = false; mano = null; onda = -1; clearTimeout(timer); };
+  const accendi = () => { if (sveglio) return; sveglio = true; clearTimeout(timer); timer = setTimeout(passa, 900); }, spegni = () => { sveglio = false; mano = null; onda = -1; clearTimeout(timer); }, murata = () => !!sez.closest('.mu-vivo');
   if (matchMedia('(hover:hover)').matches) { sez.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; mano = { x: e.clientX, y: e.clientY }; vai(); }, { passive: true, signal }); sez.addEventListener('pointerleave', () => { mano = null; vai(); }, { signal }); }
   // nel muro si sveglia quando è il manifesto in vista; fuori dal muro quando entra nello schermo
-  sez.addEventListener('mf-vista', accendi, { signal }); sez.addEventListener('mf-via', spegni, { signal }); let io = null;
-  if (!sez.closest('.mu-vivo')) { io = new IntersectionObserver(([e]) => e.isIntersecting ? accendi() : spegni(), { threshold: .4 }); io.observe(sez); } else if (sez.dataset.mu) accendi();
-  document.addEventListener('visibilitychange', () => { if (document.hidden) spegni(); else if (!sez.closest('.mu-vivo') || sez.dataset.mu) accendi(); }, { signal });
-  return { onda: () => { onda = 0; accendi(); vai(); }, distruggi() { fine.abort(); oss.disconnect(); io?.disconnect(); clearTimeout(timer); cancelAnimationFrame(raf); } };
+  sez.addEventListener('mf-vista', accendi, { signal }); sez.addEventListener('mf-via', spegni, { signal });
+  const io = new IntersectionObserver(([e]) => { if (!murata()) e.isIntersecting ? accendi() : spegni(); }, { threshold: .4 }); io.observe(sez); if (murata() && sez.dataset.mu) accendi();
+  document.addEventListener('visibilitychange', () => { if (document.hidden) spegni(); else if (!murata() || sez.dataset.mu) accendi(); }, { signal });
+  return { onda: () => { onda = 0; accendi(); vai(); }, distruggi() { fine.abort(); oss.disconnect(); io.disconnect(); clearTimeout(timer); cancelAnimationFrame(raf); } };
 }

@@ -16,23 +16,26 @@
 #st-squadra .st-n{left:var(--gut);bottom:var(--giu)}
 /* 2 · due vite: due manifesti affiancati, sotto a ognuno un'etichetta di carta strappata */
 .st-meta{position:absolute;top:calc(-1*var(--fuori-su));bottom:calc(-1*var(--fuori-giu));overflow:hidden}.st-a{left:0;width:50%;background:#b0261e}.st-b{left:50%;right:0;background:#0e0b0a}.st-meta .st-tela{inset:0;height:100%}
-.st-a .st-chi{height:min(94svh,56vw);right:0;bottom:4svh}.st-b .st-chi{height:min(138svh,86vw);left:50%;translate:-45% 0;top:3svh}
+.st-a .st-chi{height:min(94svh,66vw);right:0;bottom:4svh}.st-b .st-chi{height:min(138svh,86vw);left:50%;translate:-45% 0;top:3svh}
 .st-p{left:0;right:0;bottom:0;filter:drop-shadow(0 -3px 5px rgb(0 0 0/.42))}.st-strappo{background:#efe8e2;color:#0e0b0a;padding:clamp(24px,4svh,38px) var(--gut) calc(var(--giu) + var(--fuori-giu))}
 .st-meta .st-t{font-size:min(5.25vw,10.6svh);line-height:.88;white-space:nowrap}.st-meta .st-n{margin-top:.7em}
 /* 3 · il tubo: da solo non ci va */
-#st-tubo .st-chi{width:max(100vw,160svh);left:50%;translate:-50% 0;top:calc(-1*var(--fuori-su))}
+#st-tubo .st-chi{width:max(100vw,160svh);left:50%;translate:-50% 0;top:76px}   /* il tubo comincia sotto il logo */
 #st-tubo .st-righe{left:var(--gut);right:var(--gut);bottom:var(--giu);display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.5svh,16px) 0;align-items:end}
 #st-tubo .st-t{grid-column:1/-1;grid-row:2;display:flex;justify-content:space-between;align-items:flex-end;font-size:min(6.8vw,12.6svh)}#st-tubo .st-t span+span,#st-tubo .st-n2{text-align:right}#st-tubo .st-n2{justify-self:end}
 /* 4 · space patty */
 #st-patty .st-t{left:var(--gut);top:var(--su)}#st-patty .st-n{right:var(--gut);top:calc(var(--su) + min(9.4vw,16.4svh)*.95)}
-#st-patty .st-chi{height:min(74svh,52vw);left:50%;translate:-50% 0;bottom:0}
-@media(max-width:760px){
+#st-patty .st-chi{height:min(72svh,56vw);left:50%;translate:-50% 0;bottom:0}
+@media (max-width:760px),(max-aspect-ratio:4/5){
  .st{--giu:78px;--su:66px}   /* sopra il logo, in basso la barra col biglietto */
  .st-t{font-size:min(13.6vw,8.6svh)}.st-n{font-size:18px;max-width:none}
  #st-squadra .st-chi{--h:min(66svh,112vw);height:var(--h);left:calc(3vw - var(--h)*.144);right:auto;bottom:14svh}#st-squadra .st-n{right:var(--gut)}
  .st-meta{left:0;right:0;width:auto}.st-a{bottom:calc(50% + 29px)}.st-b{top:calc(50% - 29px);left:0}.st-a .st-strappo{padding-bottom:12px}
  .st-a .st-chi{height:52svh;right:0;bottom:auto;top:calc(.4svh + var(--fuori-su))}.st-b .st-chi{height:84svh;left:auto;right:-7vw;translate:none;top:1svh}
  .st-meta .st-t{font-size:min(8.9vw,5.6svh)}.st-meta .st-n{font-size:17px;max-width:none;margin-top:.35em}.st-strappo{padding:19px var(--gut) 12px}.st-b .st-strappo{padding-bottom:calc(70px + var(--fuori-giu))}
- #st-tubo .st-chi{width:auto;height:calc(60svh + var(--fuori-su))}#st-tubo .st-righe{display:block}#st-tubo .st-t{display:block;font-size:min(10.7vw,7.2svh);margin:.22em 0 .26em}#st-tubo .st-t span{display:block}#st-tubo .st-t span+span,#st-tubo .st-n2{text-align:left}#st-tubo .pc{display:none}
+ /* tubo sul telefono: le parole in alto, sotto il tubo con le mani di Dose che lo reggono, l'ultima riga in fondo */
+ #st-tubo .st{--fs:min(10.7vw,7.2svh);--cima:calc(var(--su) + 34px + var(--fs)*2.78)}#st-tubo .st-chi{width:auto;top:var(--cima);height:calc(100svh - var(--cima) - 24px)}
+ #st-tubo .st-righe{display:block;top:var(--su);bottom:var(--giu)}#st-tubo .st-t{display:block;font-size:var(--fs);margin:.2em 0 0}#st-tubo .st-t span{display:block}#st-tubo .st-t span+span,#st-tubo .st-n2{text-align:left}#st-tubo .st-n2{position:absolute;left:0;bottom:0;justify-self:start}#st-tubo .pc{display:none}
  #st-patty .st-t{font-size:min(12.4vw,8.6svh)}#st-patty .st-n{left:var(--gut);right:var(--gut);top:calc(var(--su) + min(12.4vw,8.6svh)*2.62 + 12px)}#st-patty .st-chi{height:min(60svh,103vw);translate:-51% 0;bottom:46px}
 }
+@media (max-width:760px) and (max-height:600px){#st-squadra .st-chi{--h:min(56svh,112vw);bottom:23svh}#st-patty .st-chi{height:min(52svh,103vw);bottom:40px}}

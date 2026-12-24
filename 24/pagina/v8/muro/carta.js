@@ -18,7 +18,7 @@ void main(){vec2 q=vM/uU;
  vec3 N=normalize(vN);bool fronte=N.z>0.;if(!fronte)N=-N;
  vec2 g=vec2(piega(q+vec2(2.,0.))-piega(q-vec2(2.,0.)),piega(q+vec2(0.,2.))-piega(q-vec2(0.,2.)))/4.;
  N=normalize(N+vec3(-g*uP,0.));
- float l=dot(N,normalize(vec3(-.42,-.58,.7))),lit=clamp(.4+.84*l,.36,1.16);
+ float l=dot(N,normalize(vec3(-.42,-.58,.7))),lit=clamp(.46+.77*l,.44,1.16);
  float gr=h(floor(vM*1.6)),fi=.55*n(vec2(q.x*.05+q.y*.03,q.y*.8+uS))+.45*n(q*.42);
  vec3 carta=vec3(.937,.910,.886)*(.9+.13*fi+.05*(gr-.5));
  carta=mix(carta,uC,.08*smoothstep(.42,.85,n(q*.011+uS))+.015);
@@ -96,20 +96,20 @@ export function creaCarta(tela, { dprMax = 2 } = {}) {
     T.strisce.forEach((s, i) => { if (!i) return; const e = E[i], c = s.su; alt = E.alt[i]; for (let j = 0; j < T.M; j++) { const l = e[j]; if (!l || e[j + 1] !== l || o > bordi.length - 40) continue; v(j, c, l, -den, s.seme); v(j + 1, c, l, -den, s.seme); v(j, c, l, fuo, s.seme); v(j, c, l, fuo, s.seme); v(j + 1, c, l, -den, s.seme); v(j + 1, c, l, fuo, s.seme); } });
     if (!o) return; usa(B, bordi, o); gl.uniform1f(B.u.uU, Math.max(T.u, .62)); gl.drawArrays(gl.TRIANGLES, 0, o / 7);
   }
-  // brandelli: pochi pezzi grandi che cadono girando, con il loro tempo; davanti la stampa, dietro la carta
-  const pezzi = [], N4 = 5, brano = new Float32Array((N4 + 1) * 2 * FL), IB = griglia(N4, 1); let bIdx = null, tB = 0;
+  // brandelli: due o tre pezzi grandi, a forma di strappo, che cadono girando con il loro tempo; davanti la stampa, dietro la carta
+  const pezzi = [], N4 = 7, brano = new Float32Array((N4 + 1) * 2 * FL), IB = griglia(N4, 1); let bIdx = null, tB = 0;
   function cadono(tempo, u) {
     const dt = Math.min(.04, Math.max(0, tempo - tB)); tB = tempo; if (!pezzi.length) return; if (!bIdx || !gl.isBuffer(bIdx)) { bIdx = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bIdx); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, IB, gl.STATIC_DRAW); }
     for (let k = pezzi.length - 1; k >= 0; k--) {
-      const b = pezzi[k]; b.vy += 2300 * u * dt; b.vx *= 1 - 1.6 * dt; b.vy *= 1 - 1.1 * dt; b.x += (b.vx + Math.sin(b.ax * 1.3) * 90 * u) * dt; b.y += b.vy * dt; b.ax += b.wx * dt; b.az += b.wz * dt; if (b.y > H + b.l) { pezzi.splice(k, 1); continue; }
+      const b = pezzi[k]; b.vy += 2700 * u * dt; b.vx *= 1 - 1.4 * dt; b.vy *= 1 - .9 * dt; b.x += (b.vx + Math.sin(b.ax * 1.3) * 70 * u) * dt; b.y += b.vy * dt; b.ax += b.wx * dt; b.az += b.wz * dt; if (b.y > H + b.l) { pezzi.splice(k, 1); continue; }
       const ca = Math.cos(b.az), sa = Math.sin(b.az), cx = Math.cos(b.ax), sx = Math.sin(b.ax); let o = 0;
-      for (let i = 0; i <= N4; i++) { const w = i / N4 - .5, cur = b.cu * w * 2, px = b.l * (Math.sin(cur) / (b.cu * 2)), pz = b.l * ((1 - Math.cos(cur)) / (b.cu * 2)); for (let j = 0; j < 2; j++) { const py = (j - .5) * b.h, nz = Math.cos(cur), n1 = -Math.sin(cur), Y = py * cx - pz * sx, Z = py * sx + pz * cx, NY = -nz * sx, NZ = nz * cx; brano[o++] = b.x + px * ca - Y * sa; brano[o++] = b.y + px * sa + Y * ca; brano[o++] = Z + 60 * u; brano[o++] = n1 * ca - NY * sa; brano[o++] = n1 * sa + NY * ca; brano[o++] = NZ; brano[o++] = b.s * 90 + w * b.l; brano[o++] = b.s * 40 + py; brano[o++] = j ? b.h : 0; brano[o++] = j ? 0 : b.h; brano[o++] = (w + .5) * b.l; brano[o++] = (.5 - w) * b.l; } }
-      usa(L, brano, o); gl.uniform1f(L.u.uD, 1500 * u); gl.uniform3fv(L.u.uC, b.col); gl.uniform1f(L.u.uS, b.s); gl.uniform1f(L.u.uU, Math.max(.5, u * .7)); gl.uniform1f(L.u.uP, 6); gl.disable(gl.DEPTH_TEST); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bIdx); gl.drawElements(gl.TRIANGLES, IB.length, gl.UNSIGNED_SHORT, 0);
+      for (let i = 0; i <= N4; i++) { const w = i / N4 - .5, cur = b.cu * w * 2, px = b.l * (Math.sin(cur) / (b.cu * 2)), pz = b.l * ((1 - Math.cos(cur)) / (b.cu * 2)), al = b.h * b.f[i][0]; for (let j = 0; j < 2; j++) { const py = (j - .5) * al + b.h * b.f[i][1], nz = Math.cos(cur), n1 = -Math.sin(cur), Y = py * cx - pz * sx, Z = py * sx + pz * cx, NY = -nz * sx, NZ = nz * cx; brano[o++] = b.x + px * ca - Y * sa; brano[o++] = b.y + px * sa + Y * ca; brano[o++] = Z + 60 * u; brano[o++] = n1 * ca - NY * sa; brano[o++] = n1 * sa + NY * ca; brano[o++] = NZ; brano[o++] = b.s * 90 + w * b.l; brano[o++] = b.s * 40 + py; brano[o++] = j ? al : 0; brano[o++] = j ? 0 : al; brano[o++] = (w + .5) * b.l; brano[o++] = (.5 - w) * b.l; } }
+      usa(L, brano, o); gl.uniform1f(L.u.uD, 1500 * u); gl.uniform3fv(L.u.uC, b.col); gl.uniform1f(L.u.uS, b.s); gl.uniform1f(L.u.uU, Math.max(.5, u * .8)); gl.uniform1f(L.u.uP, 6); gl.disable(gl.DEPTH_TEST); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bIdx); gl.drawElements(gl.TRIANGLES, IB.length, gl.UNSIGNED_SHORT, 0);
     }
   }
   return {
-    get viva() { return viva; }, get cadono() { return pezzi.length > 0; }, get persa() { return gl.isContextLost(); },
-    stacca(x, y, dir, u, col) { if (pezzi.length > 9) return; const r = Math.random; pezzi.push({ x, y, vx: dir * (160 + 420 * r()) * u, vy: -(80 + 330 * r()) * u, ax: r() * 6, az: r() * 6, wx: (4 + 6 * r()) * (r() < .5 ? -1 : 1), wz: (r() - .5) * 7, l: (34 + 74 * r()) * u, h: (18 + 34 * r()) * u, cu: .3 + .9 * r(), s: r() * 50, col }); },
+    get viva() { return viva; }, get cadono() { return pezzi.length > 0; }, get persa() { return gl.isContextLost(); }, svuota() { pezzi.length = 0; },
+    stacca(x, y, dir, u, col) { if (pezzi.length > 3) return; const r = Math.random, f = [...Array(N4 + 1).keys()].map((i) => [Math.max(.06, Math.pow(Math.sin(Math.PI * (i + .35) / (N4 + .7)), .62) * (.62 + .5 * r())), (r() - .5) * .3]); pezzi.push({ x, y, f, vx: dir * (140 + 340 * r()) * u, vy: -(120 + 300 * r()) * u, ax: r() * 6, az: r() * 6, wx: (3 + 4 * r()) * (r() < .5 ? -1 : 1), wz: (r() - .5) * 5, l: (120 + 130 * r()) * u, h: (58 + 52 * r()) * u, cu: .3 + .7 * r(), s: r() * 50, col }); },
     misura(w, h) { W = w; H = h; d = Math.min(devicePixelRatio || 1, dprMax, Math.sqrt(3.4e6 / (w * h))); tela.width = Math.round(w * d); tela.height = Math.round(h * d); },
     pulisci() { if (viva) { gl.viewport(0, 0, tela.width, tela.height); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); } },
     disegna(T, E, col, tempo) {
