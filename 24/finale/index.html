@@ -1,0 +1,47 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Con chi vieni?</title>
+<style>
+@font-face{font-family:"Schibsted Grotesk";font-weight:400 900;src:url(schibsted-grotesk-latin.woff2) format("woff2")}
+:root{--carb:#0e0b0a;--carta:#efe8e2;--fuoco:#b0261e;--gut:clamp(16px,2.5vw,40px)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--carb);font-family:"Schibsted Grotesk",sans-serif;color:var(--carta);-webkit-font-smoothing:antialiased}
+.sc{position:relative;height:100svh;min-height:600px;overflow:hidden;isolation:isolate;touch-action:manipulation}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block}
+h2{position:absolute;z-index:2;left:var(--gut);top:clamp(72px,9svh,104px);margin:0;font-weight:900;font-size:min(10.6vw,19svh);line-height:.86;letter-spacing:-.035em;text-transform:uppercase;pointer-events:none}
+.n{position:absolute;z-index:2;translate:-50% -50%;margin:0;font-weight:900;font-size:min(3vw,5.2svh);line-height:.9;letter-spacing:-.03em;text-transform:uppercase;text-align:center;pointer-events:none;white-space:nowrap}
+.b{position:absolute;z-index:3;left:var(--gut);right:var(--gut);bottom:clamp(18px,3.6svh,36px);display:flex;gap:12px;align-items:center;justify-content:flex-end}.b a{height:56px;padding:0 26px;display:grid;place-items:center;font-weight:800;font-size:18px;text-decoration:none;color:var(--carb);background:var(--carta)}.b a.r{background:var(--fuoco);color:#fff}
+@media(max-width:760px){h2{font-size:18.6vw;top:74px;line-height:.84}.n{font-size:4.9vw}.b{flex-direction:column;align-items:stretch;gap:10px}.b a{width:100%}}
+</style>
+<section class="sc"><canvas></canvas><h2>Con chi<br>vieni?</h2><p class="n" data-s="0">Fila G<br>posto 9</p><p class="n" data-s="1">Posto 10</p><div class="b"><a class="r" href="#">Prendi il biglietto</a><a href="#">Mandalo a un amico</a></div></section>
+<script type="module">
+const $=s=>document.querySelector(s),cv=$('canvas'),sc=$('.sc'),gl=cv.getContext('webgl2',{antialias:false,alpha:false});
+const A=[[228,345],[235,262],[262,200],[310,165],[370,152],[440,162],[520,195],[575,240],[603,290],[600,360],[588,468],[566,482],[548,600],[541,650],[530,800],[512,850],[182,706],[166,655],[150,668],[106,650],[96,470],[70,442],[82,405],[140,356],[218,339]],B=[[640,470],[648,330],[660,275],[700,246],[800,233],[900,244],[1000,270],[1100,318],[1165,368],[1196,430],[1201,560],[1196,735],[1245,768],[1290,850],[1302,904],[612,904],[600,898],[592,850],[548,872],[531,862],[545,600],[568,482],[632,468]],PIASTRE=[[330,548],[905,783]],BASE=[1400,904],ETI=[[352,650],[885,690]];
+const FS=`#version 300 es
+precision highp float;out vec4 o;uniform vec2 R,cov0,covk,te,pa,pb;uniform float T,Fa,Fb,D;uniform sampler2D foto,ma,mb;
+const vec3 RED=vec3(.690,.149,.118),EMB=vec3(1.,.42,.12),CARB=vec3(.055,.043,.039);
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.)),f.x),f.y);}float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*noise(p);p=p*2.07+13.7;a*=.5;}return v;}
+float L(vec2 u){return dot(texture(foto,u).rgb,vec3(.34,.5,.16));}
+vec2 brucia(vec2 u,vec2 p,float s,float F){ // x: quanto e' acceso, y: brace
+ vec2 q=(u-p)*vec2(1.55,1.);float r=length(q)*.92+(fbm(u*vec2(9.3,6.)*1.1+3.)-.47)*.34+(noise(u*vec2(62.,40.))-.5)*.02;float d=F-r;float in_=smoothstep(.0,.0035,s);
+ float a=smoothstep(0.,.006,d)*in_;float f=exp(-pow(d/.006,2.))*in_*step(.001,F);float cont=exp(-abs(s)/.0032)*smoothstep(0.,.03,d);return vec2(a,f*1.25+cont*(.42+.4*noise(u*vec2(30.,20.)+vec2(T*.8,-T*1.6))));}
+void main(){vec2 v=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/R,u=cov0+v*covk;vec2 e=te*1.6;
+ float tl=L(u-e),tr=L(u+vec2(e.x,-e.y)),bl=L(u+vec2(-e.x,e.y)),br=L(u+e),tc=L(u-vec2(0.,e.y)),bc=L(u+vec2(0.,e.y)),ml=L(u-vec2(e.x,0.)),mr=L(u+vec2(e.x,0.));
+ float gx=(tr+2.*mr+br)-(tl+2.*ml+bl),gy=(bl+2.*bc+br)-(tl+2.*tc+tr);float c=L(u);float ed=smoothstep(.10,.40,length(vec2(gx,gy)));vec2 p=gl_FragCoord.xy/D;ed*=.70+.5*hash(floor(p/6.)+floor(T*12.)*.37);
+ float bw=pow(smoothstep(.05,.85,c),1.25)*.42;vec3 fil=max(CARB+vec3(bw)*vec3(.95,.90,.87),RED*ed*1.35);
+ vec3 vero=texture(foto,u).rgb;
+ float sa=texture(ma,u).r,sb=texture(mb,u).r;vec2 a=brucia(u,pa,sa,Fa),b=brucia(u,pb,sb,Fb);
+ float luce=.92+.05*sin(T*2.3)+.03*sin(T*5.1);vec3 k=fil*(1.-.35*smoothstep(.0,.9,v.y*0.+(1.-c)));
+ k=mix(k,vero*1.22*luce,max(a.x,b.x));k+=EMB*(a.y+b.y)*vec3(1.,.8,.7);
+ // la luce delle poltrone accese cade un poco attorno
+ float at=exp(-max(-sa,0.)/.035)*a.x*0.+exp(-max(-sa,0.)/.05)*step(sa,0.)*smoothstep(.2,.75,Fa)+exp(-max(-sb,0.)/.05)*step(sb,0.)*smoothstep(.2,.75,Fb);k+=vero*.30*at;
+ k=mix(CARB,k,smoothstep(-.015,.10,u.y)*(1.-smoothstep(.90,1.,u.y))*step(0.,u.y)*step(u.y,1.));k+=(hash(p+fract(T*24.)*91.)-.5)*.055;vec2 z=v-.5;k*=1.-dot(z,z)*.4;o=vec4(k,1.);}`;
+const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(x));return x},pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,`#version 300 es
+void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0.,1.);}`));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);const u=Object.fromEntries(['R','cov0','covk','te','pa','pb','T','Fa','Fb','D','foto','ma','mb'].map(n=>[n,gl.getUniformLocation(pr,n)]));
+const trama=(i,f)=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);f()};
+const im=new Image();im.src='due.jpg';await im.decode();trama(0,()=>gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im));
+// distanza dal contorno della poltrona, in frazioni di larghezza: positiva dentro
+function sdf(P){const w=280,h=181,o=new Float32Array(w*h),Q=P.map(([x,y])=>[x/BASE[0],y/BASE[0]]);for(let j=0;j<h;j++)for(let i=0;i<w;i++){const x=(i+.5)/w,y=(j+.5)/h*BASE[1]/BASE[0];let d=9,ins=false;for(let a=0,b=Q.length-1;a<Q.length;b=a++){const[x1,y1]=Q[a],[x2,y2]=Q[b],ex=x2-x1,ey=y2-y1,t=Math.max(0,Math.min(1,((x-x1)*ex+(y-y1)*ey)/(ex*ex+ey*ey))),dx=x-x1-ex*t,dy=y-y1-ey*t;d=Math.min(d,dx*dx+dy*dy);if((y1>y)!==(y2>y)&&x<(x2-x1)*(y-y1)/(y2-y1)+x1)ins=!ins}o[j*w+i]=(ins?1:-1)*Math.sqrt(d)}return{o,w,h}}
+[A,B].forEach((P,i)=>{const s=sdf(P);trama(1+i,()=>gl.texImage2D(gl.TEXTURE_2D,0,gl.R16F,s.w,s.h,0,gl.RED,gl.FLOAT,s.o))});
+let cov0=[0,0],covk=[1,1],dpr=1;function misura(){const W=sc.clientWidth,H=sc.clientHeight;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;const ai=BASE[0]/BASE[1],as=W/H,tel=as<.85;let k;if(as>ai){k=[1,ai/as];cov0=[0,(1-k[1])*.8]}else{k=[as/ai,1];cov0=[(1-k[0])*.35,0]}
+ if(tel){const l=.80;k=[l,l*ai/as];cov0=[.115,1-.80*k[1]]}covk=k;document.querySelectorAll('.n').forEach((e,i)=>{const x=ETI[i][0]/BASE[0],y=ETI[i][1]/BASE[1];e.style.left=(x-cov0[0])/covk[0]*100+'%';e.style.top=(y-cov0[1])/covk[1]*100+'%'})}misura();addEventListener('resize',misura);
+let Fa=0,Fb=0,giu=false,auto=true;const t0=performance.now();window.metti=(a,b)=>{auto=false;Fa=a;Fb=b};addEventListener('pointerdown',e=>{if(!e.target.closest('a'))giu=true});addEventListener('pointerup',()=>giu=false);
+function giro(n){requestAnimationFrame(giro);const t=(n-t0)/1000;if(auto){Fa=Math.min(1,t/1.4);Fb=giu?Math.min(1.1,Fb+1/60/.9):Fb>=1?1.1:Math.max(0,Fb-1/60/.5)}gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(u.R,cv.width,cv.height);gl.uniform2f(u.cov0,...cov0);gl.uniform2f(u.covk,...covk);gl.uniform2f(u.te,1/1980,1/1278);gl.uniform2f(u.pa,PIASTRE[0][0]/BASE[0],PIASTRE[0][1]/BASE[1]);gl.uniform2f(u.pb,PIASTRE[1][0]/BASE[0],PIASTRE[1][1]/BASE[1]);gl.uniform1f(u.T,t);gl.uniform1f(u.Fa,Fa);gl.uniform1f(u.Fb,Fb);gl.uniform1f(u.D,dpr);gl.uniform1i(u.foto,0);gl.uniform1i(u.ma,1);gl.uniform1i(u.mb,2);gl.drawArrays(gl.TRIANGLES,0,3)}requestAnimationFrame(giro);window.pronto=true;
+</script></html>

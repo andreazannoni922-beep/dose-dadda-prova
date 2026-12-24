@@ -1,0 +1,99 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Il fuoco scrive la data</title>
+<style>
+@font-face{font-family:"Schibsted Grotesk";font-weight:400 900;src:url(schibsted-grotesk-latin.woff2) format("woff2")}
+:root{--carb:#0e0b0a;--carta:#efe8e2;--fuoco:#b0261e;--gut:clamp(16px,2.5vw,40px)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--carb);font-family:"Schibsted Grotesk",sans-serif;color:var(--carb);-webkit-font-smoothing:antialiased}
+.sc{position:relative;height:100svh;min-height:600px;overflow:hidden;isolation:isolate}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+.frase,.data{position:absolute;margin:0;font-weight:900;text-transform:uppercase;letter-spacing:-.035em;color:transparent;z-index:1;white-space:pre}
+.frase{left:var(--gut);bottom:clamp(18px,3.4svh,40px);font-size:min(9.4vw,15.6svh);line-height:.86}
+.data{left:calc(var(--gut) - .5vw);top:clamp(64px,8.6svh,96px);line-height:.74}.data i{font-style:normal;display:block}.data .r1{font-size:min(16.1vw,27svh);margin-bottom:.035em}.data .r2{font-size:min(19.7vw,33svh)}
+.fatti{position:absolute;z-index:2;left:var(--gut);right:var(--gut);bottom:clamp(20px,4.4svh,44px);display:grid;grid-template-columns:.8fr 1.25fr 1.25fr;gap:0 clamp(18px,2.4vw,40px)}
+.f{border-top:3px solid var(--carb);padding:14px 0 0;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(18px,3svh,34px)}
+.f b{display:block;font-weight:900;font-size:clamp(34px,4.35vw,78px);line-height:.9;letter-spacing:-.035em;text-transform:uppercase}
+.f small{display:block;margin-top:8px;font-weight:700;font-size:clamp(16px,1.25vw,20px);line-height:1.25;letter-spacing:-.01em}
+.f a{font-weight:700;font-size:clamp(17px,1.35vw,21px);color:inherit;text-decoration:none;display:flex;justify-content:space-between;align-items:center;min-height:56px;border-top:1px solid rgb(14 11 10/.3)}
+.f a.b{background:var(--fuoco);color:#fff;padding:0 20px;border:0}
+.eta{grid-column:1/-1;margin:clamp(14px,2.4svh,26px) 0 0;font-weight:900;font-size:clamp(20px,2vw,36px);line-height:.95;letter-spacing:-.03em;text-transform:uppercase}
+.fatti>*{clip-path:inset(0 0 100% 0);transition:clip-path .5s cubic-bezier(.2,.7,.2,1)}.su .fatti>*{clip-path:inset(0)}.su .fatti>:nth-child(2){transition-delay:.07s}.su .fatti>:nth-child(3){transition-delay:.14s}.su .fatti>:nth-child(4){transition-delay:.2s}
+.g{display:none}@media(max-width:760px){.g{display:inline}
+ .frase{font-size:12.9vw;line-height:.88;bottom:26px}
+ .data{top:70px}.data .r1{font-size:min(69vw,40svh);letter-spacing:-.05em;margin-left:-.02em}.data .r2{font-size:19.6vw}
+ .fatti{grid-template-columns:1fr;gap:0;bottom:16px}
+ .f{border-top-width:2px;padding:8px 0;flex-direction:row;align-items:center;gap:10px;min-height:56px}.f b{font-size:7.6vw}.f small{margin-top:2px;font-size:16px}.f a{border:0;min-height:44px;font-size:16px;white-space:nowrap;text-decoration:underline;text-underline-offset:4px}
+ .f a.b{min-height:52px;padding:0 14px;text-decoration:none}.eta{order:3;margin:8px 0 0;font-size:6.1vw;text-wrap:balance;border-top:2px solid;padding-top:10px}
+}
+</style>
+<section class="sc"><canvas></canvas>
+<p class="frase">Stavolta
+le storie
+sono le loro.</p>
+<h2 class="data"></h2>
+<div class="fatti">
+<div class="f"><div><b><span class="g">Giovedì, </span>ore 21</b><small>28 gennaio 2027</small></div><a href="#">Salva la data</a></div>
+<div class="f"><div><b>Teatro Carani</b><small>Sassuolo, via Mazzini 28</small></div><a href="#">Come arrivare</a></div>
+<div class="f"><div><b>30 € + 3 €</b><small>di commissione online, posto numerato</small></div><a class="b" href="#">Prendi il biglietto</a></div>
+<p class="eta">Dai 14 anni si entra senza genitori.</p></div></section>
+<script type="module">
+const $=s=>document.querySelector(s),cv=$('canvas'),fr=$('.frase'),da=$('.data'),sc=$('.sc');
+const gl=cv.getContext('webgl2',{antialias:false,alpha:false});
+const FS=`#version 300 es
+precision highp float; out vec4 o; uniform vec2 R,M; uniform float T,P,Mf,D,Fm; uniform sampler2D A,B;
+const vec3 CARB=vec3(.055,.043,.039),CARTA=vec3(.937,.910,.886),RED=vec3(.690,.149,.118),HOT=vec3(1.,.44,.12);
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*noise(p);p=p*2.07+13.7;a*=.5;}return v;}
+void main(){
+ vec2 px=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y),uv=px/R,q=px/min(R.x*.7,R.y);
+ float a=texture(A,uv).r,b=texture(B,uv).r;                                   // distanze in punti dello schermo, negative dentro le lettere
+ float un=1./min(R.x*.7,R.y),da=a*un;
+ float n=fbm(q*3.1)-.47,n2=noise(q*24.)-.5,n3=noise(q*110.)-.5,via=smoothstep(0.,.06,da);
+ float arr=max(da,0.)*.92+(n*.42+(uv.y-.45)*.16)*via+n2*.028*smoothstep(0.,.02,da);   // quando arriva il fuoco: parte dai bordi delle lettere, sale piu' in fretta di quanto scende
+ float F=mix(-.03,Fm,P),d=F-arr;
+ float dentroA=1.-smoothstep(-.7,.7,a);
+ float ap=max(smoothstep(0.,.0035,d),dentroA);
+ float eb=b+(n2*2.4+n3*1.5)*min(D,1.35);                                                  // il bordo della data e' mangiato dal fuoco di un paio di punti: carbone vero, ma si legge
+ float dentroB=1.-smoothstep(-.8,.8,eb);
+ float carta=ap*(1.-dentroB);
+ // la carta: fibra, e il bruno dove il fuoco e' appena passato
+ float fib=(noise(px*vec2(.9,.22)/D)-.5)*.022+(noise(px*vec2(.16,.8)/D+9.)-.5)*.018;
+ vec3 c=CARTA*(1.+fib);
+ float br=exp(-max(d,0.)/.05)*(1.-dentroA*step(P,.02));
+ c=mix(c,vec3(.36,.19,.10),br*.82); c=mix(c,vec3(.07,.04,.03),exp(-max(d,0.)/.011)*(1.-dentroA)*.9);
+ float alone=exp(-max(eb,0.)/(7.*D))*(.34+.3*n2)*smoothstep(.02,.16,d); c=mix(c,vec3(.30,.16,.09),alone);
+ // il nero: davanti al fuoco si scalda, con le onde rosse che ha gia' il sito Flames
+ vec3 k=CARB; float cal=exp(min(d,0.)/.075)*exp(-max(d,0.)/.055)*smoothstep(-.03,.012,F); float onda=step(.62,fract((n*6.)+arr*9.-T*.12));
+ k+=RED*cal*(.38+.42*onda)*(1.-dentroB*.55);
+ c=mix(k,c,carta);
+ // il filo di brace: sul fronte e, appena passato, sul contorno della data
+ float sf=.72+.28*noise(px*.09/D+vec2(T*3.,-T*5.));
+ float filo=exp(-pow(d/.0042,2.))*(1.-dentroA*.0)*(1.-dentroB*.8)*smoothstep(-.03,-.005,F);
+ float caldo=smoothstep(-.004,.01,d)*exp(-max(d-.01,0.)/.07);
+ vec2 dm=(px-M)*un; float mano=Mf*exp(-dot(dm,dm)/.012);
+ float bordo=exp(-abs(eb)/(1.5*D)),bordo2=exp(-max(-eb,0.)/(8.*D))*dentroB;
+ float acceso=clamp(caldo+mano*(.55+.9*noise(q*14.+vec2(T*.9,-T*1.3))),0.,1.3);
+ c+=HOT*filo*1.45*sf; c=mix(c,HOT*1.25*sf,bordo*acceso*.95); c+=RED*bordo2*acceso*.95*sf;
+ o=vec4(pow(clamp(c,0.,1.),vec3(1.)),1.);
+}`;
+const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(x));return x};
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,`#version 300 es
+void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0.,1.);}`));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+const U=n=>gl.getUniformLocation(pr,n),u=Object.fromEntries(['R','M','T','P','Mf','D','A','B','Fm'].map(n=>[n,U(n)]));
+// distanza esatta (Felzenszwalb), in due passate
+function edt(g,w,h){const INF=1e20,n=Math.max(w,h),f=new Float64Array(n),v=new Int32Array(n),z=new Float64Array(n+1);const riga=(o,p,m)=>{for(let i=0;i<m;i++)f[i]=g[o+i*p];let k=0;v[0]=0;z[0]=-INF;z[1]=INF;for(let i=1;i<m;i++){let s;do{const r=v[k];s=(f[i]-f[r]+i*i-r*r)/(2*(i-r))}while(s<=z[k]&&--k>-1);k++;v[k]=i;z[k]=s;z[k+1]=INF}k=0;for(let i=0;i<m;i++){while(z[k+1]<i)k++;const r=v[k];g[o+i*p]=f[r]+(i-r)*(i-r)}};for(let x=0;x<w;x++)riga(x,w,h);for(let y=0;y<h;y++)riga(y*w,1,w)}
+function campo(el,W,H,k){const c=document.createElement('canvas');c.width=Math.round(W*k);c.height=Math.round(H*k);const x=c.getContext('2d',{willReadFrequently:true}),r0=sc.getBoundingClientRect();x.scale(k,k);x.fillStyle='#fff';x.textBaseline='alphabetic';
+ const nodi=[];const giro=n=>{for(const m of n.childNodes){if(m.nodeType===3)nodi.push(m);else giro(m)}};giro(el);
+ for(const m of nodi){const s=getComputedStyle(m.parentElement),fs=parseFloat(s.fontSize);x.font=`900 ${fs}px "Schibsted Grotesk"`;x.letterSpacing=s.letterSpacing;let riga='',top=null,left=0;const righe=[];const ra=document.createRange();const t=m.textContent;for(let i=0;i<t.length;i++){if(t[i]==='\n'){if(riga)righe.push([riga,left,top]);riga='';top=null;continue}ra.setStart(m,i);ra.setEnd(m,i+1);const b=ra.getBoundingClientRect();if(!b.width)continue;if(top===null){top=b.top+b.height/2;left=b.left}riga+=t[i]}if(riga)righe.push([riga,left,top]);
+  for(const[t2,l,cy]of righe){const T2=t2.toUpperCase(),me=x.measureText(T2),as=me.fontBoundingBoxAscent,de=me.fontBoundingBoxDescent;x.fillText(T2,l-r0.left,cy-r0.top+(as-de)/2)}}
+ const w=c.width,h=c.height,im=x.getImageData(0,0,w,h).data,f=new Float64Array(w*h),g=new Float64Array(w*h);for(let i=0;i<w*h;i++){const a=im[i*4+3]/255;f[i]=a>=1?0:a<=0?1e20:Math.max(0,.5-a)**2;g[i]=a>=1?1e20:a<=0?0:Math.max(0,a-.5)**2}
+ edt(f,w,h);edt(g,w,h);const o=new Float32Array(w*h);for(let i=0;i<w*h;i++)o[i]=Math.sqrt(f[i])-Math.sqrt(g[i]);return{o,w,h}}
+const tex=[gl.createTexture(),gl.createTexture()];let dpr=1,Fm=.7;
+let lontano=0;function carica(i,el,W,H,k){const c=campo(el,W,H,k);const s=dpr/k;lontano=0;for(let j=0;j<c.o.length;j++){c.o[j]*=s;if(c.o[j]>lontano)lontano=c.o[j]}gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,tex[i]);for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);gl.texImage2D(gl.TEXTURE_2D,0,gl.R16F,c.w,c.h,0,gl.RED,gl.FLOAT,c.o)}
+function misura(){const W=sc.clientWidth,H=sc.clientHeight;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;gl.viewport(0,0,cv.width,cv.height);da.innerHTML=innerWidth<=760?'<i class="r1">28</i><i class="r2">Gennaio</i>':'<i class="r1">Giovedì 28</i><i class="r2">Gennaio</i>';const t0=performance.now();carica(0,fr,W,H,Math.min(1,900/W));Fm=lontano/dpr/Math.min(W*.7,H)*.92+.27;carica(1,da,W,H,Math.min(2,1800/W));window.msCampi=performance.now()-t0}
+await document.fonts.load('900 100px "Schibsted Grotesk"');misura();addEventListener('resize',misura);
+let P=0,va=0,m=[-1e4,-1e4],mt=[-1e4,-1e4],mf=0,t0=performance.now(),fermo=new URLSearchParams(location.search).get('p');if(fermo!==null)P=+fermo;
+window.metti=v=>{P=v;va=0;fermo=1};window.parti=()=>{fermo=null;va=performance.now()};
+addEventListener('pointermove',e=>{mt=[e.clientX,e.clientY];mf=1});addEventListener('wheel',()=>{if(!va&&P===0)parti()},{passive:true});addEventListener('pointerdown',()=>{if(!va&&P===0)parti()});
+const DUR=1700;function giro(n){requestAnimationFrame(giro);if(va){const k=Math.min(1,(n-va)/DUR);P=k*k*(1.9-.9*k)}sc.classList.toggle('su',P>.8);if(m[0]<-999)m=[...mt];m=m.map((v,i)=>v+(mt[i]-v)*.12);mf*=.985;
+ gl.uniform2f(u.R,cv.width,cv.height);gl.uniform2f(u.M,m[0]*dpr,m[1]*dpr);gl.uniform1f(u.Mf,P>=.99?mf:0);gl.uniform1f(u.T,(n-t0)/1000);gl.uniform1f(u.P,P);gl.uniform1f(u.Fm,Fm);gl.uniform1f(u.D,dpr);gl.uniform1i(u.A,0);gl.uniform1i(u.B,1);gl.drawArrays(gl.TRIANGLES,0,3)}requestAnimationFrame(giro);window.pronto=true;
+</script></html>

@@ -1,0 +1,51 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive"><meta name="viewport" content="width=device-width,initial-scale=1"><title>La carta finisce in mano a Fede</title>
+<style>
+@font-face{font-family:"Schibsted Grotesk";font-weight:400 900;src:url(schibsted-grotesk-latin.woff2) format("woff2")}
+:root{--carb:#0e0b0a;--carta:#efe8e2;--fuoco:#b0261e;--gut:clamp(16px,2.5vw,40px)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--fuoco);font-family:"Schibsted Grotesk",sans-serif;color:var(--carta);-webkit-font-smoothing:antialiased}
+.sc{position:relative;height:100svh;min-height:600px;overflow:hidden;background:var(--fuoco);isolation:isolate}
+.calore{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.fede{position:absolute;left:0;top:0;width:840px;height:2170px;transform-origin:0 0;z-index:1;max-width:none;will-change:transform}
+.foglio{position:absolute;left:0;top:0;width:100vw;height:100svh;transform-origin:0 0;z-index:3;background:var(--carta) url(carta-pc.jpg) 0 0/100% 100%;will-change:transform,opacity}
+.dx{position:absolute;z-index:2;right:var(--gut);top:0;bottom:0;width:min(52vw,900px);display:flex;flex-direction:column;justify-content:center}
+h2{margin:0 0 clamp(16px,3svh,32px);font-weight:900;font-size:min(4.7vw,8.2svh);line-height:.88;letter-spacing:-.035em;text-transform:uppercase;text-wrap:balance}
+.r{position:relative}.r svg{position:absolute;left:0;top:-14px;width:100%;height:28px;overflow:visible;pointer-events:none}.r path{fill:none;stroke:var(--carta);stroke-width:2;vector-effect:non-scaling-stroke}
+.r button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:20px;width:100%;min-height:clamp(46px,6.3svh,60px);padding:4px 0;cursor:pointer;font-weight:900;font-size:clamp(20px,1.72vw,30px);line-height:.98;letter-spacing:-.025em;text-transform:uppercase}
+.r button:focus-visible{outline:3px solid #fff;outline-offset:2px}.r i{flex:none;width:18px;height:18px;background:linear-gradient(currentColor 0 0) 50%/100% 3px no-repeat,linear-gradient(currentColor 0 0) 50%/3px 100% no-repeat;transition:rotate .4s}.ap i{rotate:45deg}
+.r p{margin:0;max-width:36em;font-weight:700;font-size:clamp(17px,1.3vw,21px);line-height:1.32;letter-spacing:-.01em}.r .s{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1)}.r .s>div{overflow:hidden}.r p{padding:0 0 18px}.ap .s{grid-template-rows:1fr}
+.dx,.dx *{will-change:auto}.dx{opacity:0;transition:opacity .4s}.su .dx{opacity:1}
+@media(max-width:760px){.sc{height:auto;min-height:0;padding-top:calc(64.5svh + 14px)}.fede{clip-path:inset(0 0 1040px 0)}.calore{position:fixed}.dx{position:relative;right:auto;width:auto;margin:0 var(--gut);display:block;padding-bottom:40px}h2{font-size:12.2vw}.foglio{background-image:url(carta-tel.jpg)}.r button{font-size:6vw;min-height:58px}}
+</style>
+<section class="sc"><canvas class="calore"></canvas><img class="fede" src="fede-chiede.webp" alt="Fede Salva sul palco del Carani con i fogli delle domande in mano">
+<div class="foglio"></div>
+<div class="dx"><h2>A loro le domande le fa Fede Salva. Le tue sono qui.</h2><div class="l"></div></div></section>
+<script type="module">
+const $=s=>document.querySelector(s),sc=$('.sc'),fe=$('.fede'),fo=$('.foglio'),cv=$('.calore');
+const Q=[["È una data del tour con Awed?","No. È una serata a parte, con Dose, Dadda e Fede Salva."],["Mio figlio può venire senza di me?","Sì, se ha almeno 14 anni: gli basta il suo biglietto. Sotto i 14 anni entra accompagnato da un adulto."],["Quanto si paga in tutto?","33 € a persona se compri online: 30 € il biglietto e 3 € la commissione di Vivaticket. Per ora c'è solo il biglietto intero."],["Come mi arriva il biglietto?","È un e-ticket. All'ingresso basta mostrarlo dal telefono."],["A che ora devo arrivare?","Almeno un quarto d'ora prima. Si comincia alle 21:00."],["Vengo in sedia a rotelle.","I posti sono in platea, nelle file A e O. Prima di comprare senti la biglietteria del teatro: 0536 1878833."],["Ho un'altra domanda.","Scrivi a flamesfestival@gmail.com."],["Siamo in due. Possiamo stare vicini?","Se ci sono poltrone libere una accanto all'altra, sì."]];
+$('.l').innerHTML=Q.map(([d,r])=>`<div class="r"><svg preserveAspectRatio="none" viewBox="0 0 1000 28"><path d="M0 14H1000"/></svg><button aria-expanded="false"><span>${d}</span><i></i></button><div class="s"><div><p>${r}</p></div></div></div>`).join('');
+/* la carta a tutto schermo rimpicciolisce fino al foglio che Fede ha in mano: quattro angoli, una sola camera che si allontana */
+const FOGLIO=[[516,690],[724,650],[706,800],[538,880]];      // angoli del foglio nella foto (840 x 2170)
+const mix=(a,b,t)=>a+(b-a)*t,quinta=t=>t<.5?8*t**4:1-(-2*t+2)**4/2;
+function omografia(w,h,p){const[[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=p,dx1=x1-x2,dx2=x3-x2,dy1=y1-y2,dy2=y3-y2,sx=x0-x1+x2-x3,sy=y0-y1+y2-y3,D=dx1*dy2-dx2*dy1,g=(sx*dy2-dx2*sy)/D,k=(dx1*sy-sx*dy1)/D;const a=x1-x0+g*x1,b=x3-x0+k*x3,d=y1-y0+g*y1,e=y3-y0+k*y3;return`matrix3d(${a/w},${d/w},0,${g/w},${b/h},${e/h},0,${k/h},0,0,1,0,${x0},${y0},0,1)`}
+let q=1;function posa(){const W=innerWidth,H=innerHeight,tel=W<=760,s1=tel?H*.56/1130:Math.min(H*1.03/1230,W*.428/850),X1=tel?W*.44-400*s1:W*.012,Y1=tel?H*.085:H*.035;const cx=621,cy=755,e=quinta(q),zoom=Math.exp(mix(Math.log(Math.max(W/(150*s1),H/(120*s1))),0,e)),s=s1*zoom,X=mix(W/2,X1+cx*s1,e)-cx*s,Y=mix(H/2,Y1+cy*s1,e)-cy*s;
+ fe.style.transform=`translate(${X}px,${Y}px) scale(${s})`;const pieno=[[0,0],[W,0],[W,H],[0,H]],lega=Math.min(1,q*1.5),l=lega*lega*(3-2*lega);const p=FOGLIO.map(([x,y],i)=>[mix(pieno[i][0],X+x*s,l),mix(pieno[i][1],Y+y*s,l)]);fo.style.transform=omografia(W,H,p);fo.style.opacity=q<.72?1:Math.max(0,1-(q-.72)/.2);fo.style.visibility=q>.93?'hidden':'visible';sc.classList.toggle('su',q>.85)}
+window.metti=v=>{q=v;posa()};addEventListener('resize',posa);await fe.decode().catch(()=>{});await document.fonts.load('900 40px "Schibsted Grotesk"');
+/* la riga sopra la risposta e' una corda: quando apri una domanda vibra come una voce */
+const righe=[...document.querySelectorAll('.r')];const corde=new Map();
+function apri(i){righe.forEach((r,j)=>{const a=j===i&&!r.classList.contains('ap');r.classList.toggle('ap',a);r.querySelector('button').setAttribute('aria-expanded',a);if(a){corde.set(r,performance.now());voce=1;origine=r}})}window.apri=apri;righe.forEach((r,i)=>r.querySelector('button').addEventListener('click',()=>apri(i)));
+let voce=0,origine=null;const congela=new URLSearchParams(location.search).get('t');window.vibra=null;
+function corda(r,t){const k=t/1100,p=r.querySelector('path');if(k>=1){p.setAttribute('d','M0 14H1000');return false}let d='';const am=11*(1-k)**1.6;for(let i=0;i<=120;i++){const u=i/120,pac=Math.exp(-(((u-(.1+k*1.1))/.34)**2)),y=14+am*pac*(Math.sin(u*52-t*.045)*.62+Math.sin(u*97+t*.03)*.38);d+=(i?'L':'M')+(u*1000).toFixed(1)+' '+y.toFixed(2)}p.setAttribute('d',d);return true}
+/* le linee di calore del sito Flames, in carbone sul rosso: partono dalla bocca di Fede e si piegano sotto la mano */
+const gl=cv.getContext('webgl2',{antialias:false,alpha:false}),FS=`#version 300 es
+precision highp float;out vec4 o;uniform vec2 R,M,B;uniform float T,V,A;const vec3 RED=vec3(.690,.149,.118),SCU=vec3(.455,.075,.060),HOT=vec3(.918,.300,.200);
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.)),f.x),f.y);}float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*noise(p);p=p*2.03+17.1;a*=.5;}return v;}
+void main(){vec2 px=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y),q=px/R.y,b=B/R.y,m=M/R.y;vec2 d=q-m;q+=d*.28*exp(-dot(d,d)*18.);float r=length((q-b)*vec2(.82,1.18));float f=fbm(q*2.1+vec2(T*.018,T*.035));
+ float dir=smoothstep(-.15,.5,(q-b).x/(r+.001));                    // la voce va verso le domande
+ float c=r*7.5+f*3.4-T*.10-V*1.6;float iso=abs(fract(c)-.5);float ln=1.-smoothstep(.035,.085,iso);
+ float chiazza=smoothstep(.40,.66,fbm(q*1.25+vec2(-T*.02,9.)));float a=ln*(.22+.78*chiazza)*(.20+.80*dir)*smoothstep(.05,.22,r)*(1.-.45*smoothstep(.7,1.9,r));float vic=exp(-dot(d,d)*26.);
+ vec3 k=mix(RED,SCU,a*.92);k=mix(k,HOT,ln*max(vic*.8,V*.75*exp(-pow((r-(1.-V)*1.7)/.16,2.))));k*=1.+(hash(px+floor(T*12.))-.5)*.035;o=vec4(k,1.);}`;
+const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(x));return x},pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,`#version 300 es
+void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0.,1.);}`));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);const u=Object.fromEntries(['R','M','B','T','V','A'].map(n=>[n,gl.getUniformLocation(pr,n)]));
+let m=[-1e4,-1e4];addEventListener('pointermove',e=>m=[e.clientX,e.clientY]);const t0=performance.now();
+function giro(n){requestAnimationFrame(giro);const k=.75,w=Math.round(cv.clientWidth*k),h=Math.round(cv.clientHeight*k);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}gl.viewport(0,0,w,h);voce*=.972;for(const[r,t]of corde)if(!corda(r,n-t))corde.delete(r);const f=fe.getBoundingClientRect(),z=f.width/840;gl.uniform2f(u.R,w,h);gl.uniform2f(u.M,m[0]*k,m[1]*k);gl.uniform2f(u.B,(f.left+478*z)*k,(f.top+262*z)*k);gl.uniform1f(u.T,(n-t0)/1000+4);gl.uniform1f(u.V,voce<.01?0:voce);gl.drawArrays(gl.TRIANGLES,0,3)}requestAnimationFrame(giro);posa();window.pronto=true;
+</script></html>

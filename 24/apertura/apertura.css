@@ -1,0 +1,52 @@
+/* apertura «Senza filtri» · prefisso ap- · stile del sito Flames: carbone, carta, rosso fuoco, Schibsted Grotesk 900 maiuscolo stretto */
+.ap{position:relative;z-index:2;height:100vh;height:100svh;background:#050302;color:#fff;font-family:var(--f,"Schibsted Grotesk",sans-serif)}
+.ap-scena{height:100%;overflow:hidden;overflow:clip}
+/* una schermata in più: è l'entrata nel film. Il margine negativo fa salire la sezione dopo sotto a questa, così quando «nel-film» la fa sparire il suo primo fotogramma è già lì, fermo in cima */
+.ap.ap-vivo:not(.ap-calma,.ap-senza){height:200vh;height:calc(100lvh + 100svh);margin-bottom:-100vh;margin-bottom:-100lvh}
+.ap.ap-vivo:not(.ap-calma,.ap-senza) .ap-scena{position:sticky;top:0;height:100vh;height:100lvh}
+.ap.ap-dentro:not(.ap-calma,.ap-senza){opacity:0;pointer-events:none}.ap-lontana *{pointer-events:none!important}
+.ap-tela,.ap-fermo,.ap-fermo img{position:absolute;inset:0 0 auto;width:100%;height:100vh;height:100lvh;display:block}
+.ap-tela{touch-action:pan-y;opacity:0}.ap-tela.ap-accesa{opacity:1}.ap-fermo-si .ap-tela{transition:opacity .6s linear}.ap-tela.ap-altrove{height:100%}   /* altrove = prestata alla chiusura della pagina */
+.ap-mira .ap-tela{cursor:pointer}
+.ap-fermo img{object-fit:cover;object-position:50% 0}
+.ap-video{position:absolute;width:2px;height:2px;opacity:.01;pointer-events:none}
+.ap-strappo{position:fixed;inset:0;z-index:60;width:100%;height:100%;pointer-events:none}
+.ap-ui{position:absolute;inset:0 0 auto;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:86px var(--gut,20px) clamp(18px,3svh,30px);pointer-events:none}
+.ap-ui [hidden],.ap-let.ap-no{display:none}
+.ap-titoli{position:relative}
+.ap-let{display:block;width:100%;height:auto;fill:#fff}.ap-let-2{display:none}.ap-let.ap-fetta{position:absolute;inset:0;overflow:visible;will-change:transform}
+:is(.ap-scegli,.ap-nome){margin:0;font-weight:900;font-size:clamp(44px,8.1vw,190px);line-height:.86;letter-spacing:-.04em;text-transform:uppercase;white-space:nowrap}
+.ap-nome select{appearance:none;-webkit-appearance:none;margin:0;padding:0;border:0;border-bottom:.06em solid var(--fuoco-vivo,#e0442c);border-radius:0;background:none;color:inherit;font:inherit;line-height:.9;letter-spacing:inherit;cursor:pointer;pointer-events:auto}.ap-nome option{color:#0e0b0a;background:#fff;font-size:18px;letter-spacing:0}
+/* dall'alto le tendine ci sono solo per chi usa la tastiera: appena ci si arriva prendono il posto del titolo */
+.ap[data-stato="alto"] .ap-nome:not(:focus-within){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ap[data-stato="alto"] .ap-titoli:has(select:focus) .ap-scegli{display:none}
+.ap-piede{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 4vw;margin-top:clamp(16px,2.4svh,30px)}
+.ap-parole{display:grid;grid-template-columns:auto auto;gap:0 clamp(28px,5vw,110px)}
+:is(.ap-parole h1,.ap-parole p,.ap-nota){margin:0;font-weight:700;font-size:clamp(17px,1.36vw,30px);line-height:1.22;letter-spacing:-.015em}
+.ap-nota{max-width:26em;text-wrap:balance}
+.ap-atti{display:flex;gap:10px;flex:none}
+.ap-b{display:inline-flex;align-items:center;justify-content:center;min-height:clamp(54px,4vw,84px);padding:0 1.4em;border:0;border-radius:0;background:var(--fuoco,#b0261e);color:#fff;font:800 clamp(18px,1.36vw,30px)/1 var(--f,"Schibsted Grotesk",sans-serif);letter-spacing:-.02em;white-space:nowrap;cursor:pointer;pointer-events:auto;text-decoration:none;transition:background .2s,color .2s}
+.ap-b2{background:var(--carta,#efe8e2);color:#0e0b0a}:is(.ap-senza,.ap:not(.ap-vivo)) .ap-b2{display:none}
+@media(hover:hover){.ap-b:hover{background:var(--fuoco-vivo,#e0442c)}.ap-b2:hover{background:#fff}}
+.ap :is(.ap-b,select):focus-visible{outline:3px solid #fff;outline-offset:4px}
+.ap-qui{position:absolute;left:0;top:0;margin:0;font-weight:900;font-size:clamp(26px,2.9vw,64px);line-height:.9;letter-spacing:-.035em;text-transform:uppercase;white-space:nowrap;opacity:0;pointer-events:none;will-change:transform;transition:opacity .12s linear}.ap-qui.ap-si{opacity:1}
+
+/* come entrano ed escono le parole: tagliate dal basso, come tutto il sito */
+.ap-vivo:not(.ap-scritte) .ap-ui{visibility:hidden}
+@keyframes ap-sale{from{transform:translate3d(0,64%,0);clip-path:inset(0 0 100% 0)}to{transform:none;clip-path:inset(-20% 0 -20% 0)}}
+@keyframes ap-riga{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.ap-scritte:not(.ap-secca) :is(.ap-parole div,.ap-nota,.ap-scegli,.ap-nome){animation:ap-sale .62s cubic-bezier(.16,1,.3,1) both}
+.ap-scritte:not(.ap-secca) .ap-parole div{animation-delay:.26s}.ap-scritte:not(.ap-secca) .ap-parole div+div{animation-delay:.34s}
+.ap-scritte:not(.ap-secca) .ap-atti .ap-b{animation:ap-riga .5s cubic-bezier(.7,0,.2,1) .42s both}.ap-scritte:not(.ap-secca) .ap-atti .ap-b+.ap-b{animation-delay:.5s}
+.ap-let,.ap-scegli,.ap-nome,.ap-parole,.ap-nota{transition:opacity .18s linear}.ap-via :is(.ap-let,.ap-scegli,.ap-nome,.ap-parole,.ap-nota){opacity:0}
+
+@media (max-aspect-ratio:4/5){
+  .ap-ui{padding:64px 16px max(14px,env(safe-area-inset-bottom,0px))}
+  .ap-let-1{display:none}.ap-let-2{display:block}
+  .ap-scegli{font-size:min(15.6vw,150px);line-height:.88}.ap-nome{font-size:min(19.4vw,190px);line-height:.88}:is(.ap-scegli,.ap-nome)>span{display:block}
+  .ap-piede{flex-direction:column;align-items:stretch;gap:12px;margin-top:12px}.ap-parole{grid-template-columns:1fr;gap:4px}:is(.ap-parole h1,.ap-parole p,.ap-nota){font-size:clamp(17px,2.9vw,30px);line-height:1.2}.ap-nota{max-width:none}
+  .ap-atti{gap:8px}.ap-b{flex:1 1 0;min-height:clamp(52px,8.6vw,84px);padding:0 8px;font-size:clamp(18px,3vw,30px)}
+}
+/* finestre basse e larghe: si stringe tutto, niente sopra niente */
+@media (min-aspect-ratio:4/5) and (max-height:560px) and (max-width:980px){.ap-parole{grid-template-columns:1fr;white-space:nowrap}.ap .ap-b{padding:0 16px;font-size:16px}.ap-ui{padding-inline:max(var(--gut,20px),env(safe-area-inset-right,0px))}}
+@media (min-aspect-ratio:4/5) and (max-height:560px){.ap-ui{padding-top:60px}.ap-b{min-height:48px}:is(.ap-parole h1,.ap-parole p,.ap-nota){font-size:16px}.ap-let-1{width:min(100%,150svh)}}
+@media (prefers-reduced-motion:reduce){.ap *{animation:none!important;transition:none!important}}
