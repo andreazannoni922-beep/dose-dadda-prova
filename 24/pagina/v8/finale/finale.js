@@ -9,38 +9,11 @@ const CLIP = { file: 'vicini.mp4', tel: 'vicini-tel.mp4', fps: 24, n: 96, w: 248
 const TESTA = .322, OCCHI = [.226, .234], BOCCA = [[.437, .320], [.304, .328]];                                        // dove stanno testa, occhi e bocche dentro il ritaglio (parti della sua altezza)
 const VERO = [1.06, 1.12], STACCA = .62, RIATTACCA = .54, SITO = 'https://www.flamesfestival.it/', MSG = 'Il 28 gennaio Dose e Dadda sono al Carani di Sassuolo. Vieni con me?';
 
-const $0 = (el, s) => el.querySelector(s);
-
-/** LA GRANA DA PELLICOLA, uguale su tutta la tela (volti, vestiti, parete, carta): 24 volte al secondo, in tinta neutra. È lei che dà definizione alla ripresa ingrandita: sui volti non c'è nessun'altra lavorazione.
- *  Si posa sopra il disegno del motore, nello stesso istante e nella stessa tela: dove il punto è chiaro aggiunge, dove è scuro toglie in proporzione */
-function pellicola(tela, forza = .034) {
-  let gl = null, p = null, t = null, ds = null;
-  const prepara = () => {
-    gl = tela.getContext('webgl2'); if (!gl || gl.isContextLost()) return false; p = gl.createProgram();
-    for (const [k, s] of [[gl.VERTEX_SHADER, 'void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0.,1.);}'], [gl.FRAGMENT_SHADER, 'precision highp float;uniform highp sampler2D n;uniform vec3 d;out vec4 o;void main(){float g=(textureLod(n,(gl_FragCoord.xy+d.xy)/256.,0.).r-.5)*d.z;o=vec4(vec3(max(g,0.)*.42),1.+min(g,0.));}']]) { const x = gl.createShader(k); gl.shaderSource(x, '#version 300 es\n' + s); gl.compileShader(x); gl.attachShader(p, x); }
-    gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { console.warn('grana', gl.getProgramInfoLog(p)); return false; }
-    // 256x256 punti a caso, appena ammorbiditi: un granello è largo un punto e mezzo dello schermo
-    const N = 256, a = new Float32Array(N * N), b = new Float32Array(N * N); let s = 90817; const r = () => { s = (s + 0x6D2B79F5) | 0; let x = Math.imul(s ^ (s >>> 15), 1 | s); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
-    for (let i = 0; i < a.length; i++) a[i] = Math.sqrt(-2 * Math.log(1 - r() * .99999)) * Math.cos(6.2831853 * r());
-    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) b[y * N + x] = a[y * N + x] * .56 + .22 * (a[y * N + ((x + 1) & 255)] + a[y * N + ((x + 255) & 255)]);
-    let q = 0; for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const v = a[y * N + x] = b[y * N + x] * .56 + .22 * (b[((y + 1) & 255) * N + x] + b[((y + 255) & 255) * N + x]); q += v * v; }
-    q = 32 / Math.sqrt(q / a.length); const o = new Uint8Array(N * N); for (let i = 0; i < o.length; i++) o[i] = lim(127.5 + a[i] * q, 0, 255);
-    gl.activeTexture(gl.TEXTURE4); t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, N, N, 0, gl.RED, gl.UNSIGNED_BYTE, o); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.REPEAT], [gl.TEXTURE_WRAP_T, gl.REPEAT]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
-    gl.useProgram(p); gl.uniform1i(gl.getUniformLocation(p, 'n'), 4); ds = gl.getUniformLocation(p, 'd'); return true;
-  };
-  return () => {
-    if (gl === false || (!gl && !prepara())) { gl = false; return; }
-    const k = Math.floor(performance.now() / 41.7); gl.useProgram(p); gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform3f(ds, (k * 97) % 256, (k * 57) % 256, forza / .1255 * (devicePixelRatio > 1.4 ? 1 : .8));
-    gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.ONE, gl.SRC_ALPHA, gl.ZERO, gl.ONE); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.disable(gl.BLEND); gl.activeTexture(gl.TEXTURE3);
-  };
-}
-
 /**
  * el = .fi · opz: base (cartella del pezzo), posti () => ['F12', …], fermo
  * restituisce { parti, ferma, distruggi, stato, pronta }
  */
 export function creaFinale(el, opz = {}) {
-  const grana = pellicola($0(el, '.fi-tela'));
   const $ = (s) => el.querySelector(s), palco = $('.fi-palco'), tela = $('.fi-tela'), figure = [$('.fi-dose'), $('.fi-dadda')], titolo = $('.fi-t'), stop = new AbortController(), { signal } = stop;
   const base = opz.base ? new URL(opz.base, document.baseURI).href : new URL('./', import.meta.url).href, calma = opz.fermo ?? matchMedia('(prefers-reduced-motion: reduce)').matches, piccolo = matchMedia('(max-aspect-ratio: 4/5)').matches && Math.min(innerWidth, innerHeight) < 700;
   let W = 0, H = 0, su = 0, corsa = 1, cima = 0, celle = [], p = -1, vp = 0, giuPezzo = 0, vGiu = 0, staccato = false, lampo = -1e9, morto = false, viva = false;
@@ -58,12 +31,12 @@ export function creaFinale(el, opz = {}) {
   const stile = {
     clip: CLIP, base, tel: piccolo || !!navigator.connection?.saveData, fondo: 'rosso', posa, sotto: 'ledwall', primo: { pc: base + 'primo.webp', tel: base + 'primo-tel.webp' }, luce: opz.luce || [1.22, 1.60], colore: [...VERO], fermo: calma,
     buio: () => [Math.min(occhi() + testaH() * .52, cima - H * .05), cima + H * .05, .22], piede: [.97, 1], voce: () => BOCCA.map(([x, y], i) => [celle[i].x + celle[i].h * x, celle[i].y + celle[i].h * y]),
-    ogni: passo, suTempo: grana, caduta: () => { el.classList.remove('fi-viva'); if (!viva) el.classList.add('fi-ferma'); },
+    ogni: passo, caduta: () => { el.classList.remove('fi-viva'); if (!viva) el.classList.add('fi-ferma'); },
   };
   const stampa = creaStampa(tela, stile);
 
   /** con riduci movimento: una fotografia, con la striscia ferma e larga da sopra i capelli fino al titolo. Se il bordo di sopra finirebbe sotto la testata, resta fuori */
-  const fotografia = () => { stampa.disegna(); const o = occhi(), h = testaH(), su1 = o - h * .60, a = su1 < su + 84 ? -60 - W * .03 : su1, b = Math.min(o + h * .66, soglia()); Object.assign(stampa.striscia, { y: (a + b) / 2, apertura: b - a, pendenza: -.03, avanza: 1, alza: .3 }); stampa.disegna(); grana(); };
+  const fotografia = () => { stampa.disegna(); const o = occhi(), h = testaH(), su1 = o - h * .60, a = su1 < su + 84 ? -60 - W * .03 : su1, b = Math.min(o + h * .66, soglia()); Object.assign(stampa.striscia, { y: (a + b) / 2, apertura: b - a, pendenza: -.03, avanza: 1, alza: .3 }); stampa.disegna(); };
 
   function passo(t, ms, s) {
     if (calma) return;
@@ -84,17 +57,14 @@ export function creaFinale(el, opz = {}) {
   }
 
   /* ── «Mandalo a un amico» ── */
-  const esito = $('.fi-esito'), manda = $('.fi-manda'), scritta = manda.textContent, posti = () => [].concat(opz.posti?.() || window.PAGINA?.posti || []).filter((x) => /^[A-Z]\d{1,2}$/.test(x)).slice(0, 4), link = () => SITO + (posti().length ? '?posto=' + posti().join(',') : ''); let tDice = 0;
-  /** la risposta prende per due secondi e mezzo il posto della scritta sul bottone, che resta largo uguale */
-  const dice = (x) => { manda.style.minWidth = manda.offsetWidth + 'px'; manda.textContent = esito.textContent = x; clearTimeout(tDice); tDice = setTimeout(() => { manda.textContent = scritta; esito.textContent = manda.style.minWidth = ''; }, 2500); };
-  const aMano = (x) => { const a = document.createElement('textarea'); a.value = x; a.style.cssText = 'position:fixed;top:0;opacity:0;font-size:16px'; document.body.append(a); a.select(); let ok = false; try { ok = document.execCommand('copy'); } catch {} a.remove(); manda.focus({ preventScroll: true }); return ok; };
-  const copia = async () => { const x = MSG + ' ' + link(); let ok = true; try { await navigator.clipboard.writeText(x); } catch { ok = aMano(x); } dice(ok ? 'Link copiato' : 'flamesfestival.it'); };
-  manda.addEventListener('click', async (e) => { e.preventDefault(); if (!navigator.share) return copia(); try { await navigator.share({ text: MSG, url: link() }); } catch (x) { if (x.name !== 'AbortError') copia(); } }, { signal });
+  const esito = $('.fi-esito'), dice = (x) => { esito.textContent = x; }, posti = () => [].concat(opz.posti?.() || window.PAGINA?.posti || []).filter((x) => /^[A-Z]\d{1,2}$/.test(x)).slice(0, 4), link = () => SITO + (posti().length ? '?posto=' + posti().join(',') : '');
+  const copia = async () => { try { await navigator.clipboard.writeText(MSG + ' ' + link()); dice('Link copiato.'); } catch { dice('Copia questo link: ' + link()); } };
+  $('.fi-manda')?.addEventListener('click', async (e) => { e.preventDefault(); if (!navigator.share) return copia(); try { await navigator.share({ text: MSG, url: link() }); } catch (x) { if (x.name !== 'AbortError') copia(); } }, { signal });
 
   const pronta = (async () => {
     el.classList.add(calma ? 'fi-ferma' : 'fi-corre'); stampa.accendi({ salita: false }); if (!await stampa.pronta || signal.aborted) return false;
     if (calma) { stampa.spegni(); fotografia(); addEventListener('resize', () => requestAnimationFrame(fotografia), { signal, passive: true }); }
     requestAnimationFrame(() => requestAnimationFrame(() => { viva = true; el.classList.add('fi-viva'); })); return true;
   })();
-  return { pronta, stampa, mano, parti: () => { if (!morto && !calma) stampa.accendi({ salita: false }); }, ferma: () => stampa.spegni(), stato: () => ({ ...stampa.stato(), p: +p.toFixed(4), cade: +giuPezzo.toFixed(3), staccato, colore: stile.colore.map((v) => +v.toFixed(2)), striscia: { ...stampa.striscia }, misure: { W, H, su, corsa, cima, soglia: celle.length ? soglia() : 0, occhi: celle.length ? occhi() : 0, testa: celle.length ? testaH() : 0 } }), distruggi() { morto = true; clearTimeout(tDice); stop.abort(); stampa.distruggi(); el.classList.remove('fi-viva', 'fi-vera'); } };
+  return { pronta, stampa, mano, parti: () => { if (!morto && !calma) stampa.accendi({ salita: false }); }, ferma: () => stampa.spegni(), stato: () => ({ ...stampa.stato(), p: +p.toFixed(4), cade: +giuPezzo.toFixed(3), staccato, colore: stile.colore.map((v) => +v.toFixed(2)), striscia: { ...stampa.striscia }, misure: { W, H, su, corsa, cima, soglia: celle.length ? soglia() : 0, occhi: celle.length ? occhi() : 0, testa: celle.length ? testaH() : 0 } }), distruggi() { morto = true; stop.abort(); stampa.distruggi(); el.classList.remove('fi-viva', 'fi-vera'); } };
 }

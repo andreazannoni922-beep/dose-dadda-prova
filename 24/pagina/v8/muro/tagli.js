@@ -192,29 +192,4 @@ function morsi(T, r) {
   T.brandelli = (p0, p1, stacca) => cade.forEach((c) => { if (p0 >= c.p || p1 < c.p) return; const { b } = c, f = Math.atan2(b.y0 - b.y, b.x0 - b.x) + c.a, x = b.x - Math.cos(f) * b.R * c.q * .5, y = b.y - Math.sin(f) * b.R * c.q * .5; if (dentro(x, y, 60)) stacca({ x, y, vx: Math.cos(f) * 760 * c.v * u, vy: (Math.sin(f) * 420 * c.v - 420) * u, l: c.l, tozzo: 1 }); });
 }
 
-/* ── FOGLIO: la pagina di un calendario a strappo. Una mano prende l'angolo in basso a destra, il foglio si gira tutto intero, si strappa dalla cima e se ne va in alto. Lassù resta un filo di carta, che poi viene via ── */
-function foglio(T, r) {
-  const { W, H, tel, u, su } = T, m = 60, corto = Math.min(W, H), cima = su + cl(H * .017, 10, 17), dx = tel ? 5 : 8, M = Math.ceil((W + 2 * m) / dx), sm = r() * 900;
-  const filo = new Float32Array(M + 1).map((_, j) => { const x = j * dx - m; return cima + onda(x / (150 * u + 30), sm) * 13 * Math.max(u, .6) + spez(x / 31, sm + 5) * 9 * Math.max(u, .6) + spez(x / 9, sm + 9) * 4; });
-  const L = Object.assign(LEMBO(), { seme: r() * 100, foglio: [W, H, cima], mar: 90, amp: .045, luce: [.62, 1.14], pieghe: 3.2, verso: -1, giro: .55, cono: .3 }), tira = corsa([[0, 0], [.07, .04], [.2, .2], [.45, .54], [.57, .62], [.67, .675], [.85, .89], [1, 1]]);
-  // la carta lungo una retta parallela alla piega: quella dentro i quattro lati del foglio
-  L.lim = (D) => { let a = -1e6, b = 1e6; const taglio = (o, v, min, max) => { if (Math.abs(v) < 1e-5) return; const s = (min - o) / v, t = (max - o) / v; a = Math.max(a, Math.min(s, t)); b = Math.min(b, Math.max(s, t)); }; taglio(L.x + L.nx * D, L.ax, 0, W); taglio(L.y + L.ny * D, L.ay, su, H); if (b < a) a = b = (a + b) / 2; L.ta = a; L.tb = b; };
-  let d = 1e9, xt = 1e9, via = 0;
-  T.posa = (p) => {
-    T.p = p; const g = tira(p), f = mix(tel ? .74 : .8, tel ? 1.36 : 1.4, li(g / .85)), nx = L.nx = Math.cos(f), ny = L.ny = Math.sin(f), R = L.R1 = corto * (tel ? .15 : .118) * mix(.4, 1, li(g / .3)), max = W * nx + H * ny;
-    d = mix(max, su * ny - R * 1.2 - 110 * u, g); L.ax = -ny; L.ay = nx; L.x = nx * d; L.y = ny * d; L.lung = max - d; via = li((p - .86) / .14); xt = (d - cima * ny) / nx;
-    L.tha = mix(2.2, 2.55, li(g / .3)); L.thb = L.tha + .38; L.R2 = corto * .3; L.l1 = Math.max(40 * u, L.lung - L.tha * R - L.giro * L.R2); L.passoOnda = corto * .24; L.fase = p * 5; T.lembi = p > 0 && p < 1 ? [L] : [];
-  };
-  const alto = (j) => filo[cl(j, 0, M)] - via * (cima - su + 44);
-  T.poligono = () => {
-    const A = [-m, -m], R = [A, [W + m, -m], [W + m, H + m], [-m, H + m]], P = [], s = (q) => q[0] * L.nx + q[1] * L.ny - d - 1.5;
-    R.forEach((q, i) => { const z = R[(i + 1) % 4], a = s(q), b = s(z); if (a <= 0) P.push(q); if ((a <= 0) !== (b <= 0)) { const k = a / (a - b); P.push([mix(q[0], z[0], k), mix(q[1], z[1], k)]); } });
-    if (xt < W + m) { P.push(A, [W + m, -m]); for (let j = M; j >= 0; j--) { P.push([j * dx - m, alto(j)]); if (j * dx - m < xt - 40) break; } P.push([Math.max(-m, xt - 60), -m]); }
-    return 'polygon(' + (P.length > 2 ? P : [A, A, A]).map((q) => px(q[0], q[1])).join(',') + ')';
-  };
-  // la fibra del filo rimasto in cima, dove il foglio si è già staccato
-  T.bordi = (v) => { const den = 26 * u + 5, fuo = 34 * u + 6, p = (j, D) => { const x = j * dx - m; v(x, alto(j) + D, D, x, sm % 97, LUCE[1], Math.max(0, alto(j) - su)); }; for (let j = Math.max(0, Math.floor((xt + m) / dx)); j < M; j++) { p(j, -den); p(j + 1, -den); p(j, fuo); p(j, fuo); p(j + 1, -den); p(j + 1, fuo); } };
-  T.chiude = 560;
-}
-
-const TIPI = { strisce, sfonda, morsi, foglio };
+const TIPI = { strisce, sfonda, morsi };

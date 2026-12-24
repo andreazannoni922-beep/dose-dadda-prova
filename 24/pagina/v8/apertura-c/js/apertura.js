@@ -21,7 +21,7 @@ export function creaAperturaManifesto(sezione, { clip = new URL('../../manifesti
   const buio = (w, h) => basso() ? [h * 2, h * 2 + 1, 1] : [cima - h * .10, cima + h * .10, .46];
   const stampa = creaStampa(tela, {
     clip: 'loro', base: clip, fondo: 'rosso', alfa: true, posa, sotto: 'ledwall', primo: { pc: primi + 'loro.webp', tel: primi + 'loro-tel.webp' }, luce: [2.05, 2.5], colore: [1.28, 1.34], fermo: calma,
-    piede: () => { if (!alto() || platea.attesa) return 2; const c = celle[1], l = lett; return [(cima + l * .84 - c.y) / c.h, (cima + l + 92 - c.y) / c.h]; }, buio, voce: () => [[celle[0].x + celle[0].h * .52, celle[0].y + celle[0].h * .29], [celle[1].x + celle[1].h * .36, celle[1].y + celle[1].h * .33]],
+    piede: () => { if (!alto()) return 2; const c = celle[1], l = lett; return [(cima + l * .84 - c.y) / c.h, (cima + l + 92 - c.y) / c.h]; }, buio, voce: () => [[celle[0].x + celle[0].h * .52, celle[0].y + celle[0].h * .29], [celle[1].x + celle[1].h * .36, celle[1].y + celle[1].h * .33]],
     ogni: (t, dt, s) => { if (!platea?.passo(t, s)) mano.passo(t, dt, s); }, caduta: () => sezione.classList.remove('ap-viva'),
   });
   const manifesto = () => { const r = tela.getBoundingClientRect(); return { W: r.width, H: r.height, top: r.top, left: r.left, celle: stampa.celle, buio: buio(r.width, r.height), colore: [1.28, 1.34] }; };
@@ -32,5 +32,5 @@ export function creaAperturaManifesto(sezione, { clip = new URL('../../manifesti
   })();
   pronta.then((si) => { if (si && !platea.link()) setTimeout(() => platea.scalda(), subito ? 600 : 1500); });
   for (const e of ['pointerdown', 'keydown']) addEventListener(e, () => mano.salta(), { signal, passive: true });
-  return { stampa, mano, pronta, platea, parti() { if (!platea.aperta) stampa.accendi({ salita: false }); }, ferma() { if (!platea.aperta) stampa.spegni(); }, apriSala: (posti) => platea.apri(posti), stato: () => ({ ...stampa.stato(), striscia: { ...stampa.striscia }, sala: platea.stato() }), distruggi() { stop.abort(); stampa.distruggi(); } };
+  return { stampa, mano, pronta, platea, parti() { if (!platea.aperta) stampa.accendi({ salita: false }); }, ferma() { if (!platea.aperta) stampa.spegni(); }, apriSala: (posti) => pronta.then(() => platea.apri(posti)), stato: () => ({ ...stampa.stato(), striscia: { ...stampa.striscia }, sala: platea.stato() }), distruggi() { stop.abort(); stampa.distruggi(); } };
 }

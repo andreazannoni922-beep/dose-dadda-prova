@@ -128,20 +128,13 @@ export function creaStampa(tela, opz) {
   }
   function creaVideo() {
     video = document.createElement('video'); video.muted = true; video.defaultMuted = true; video.playsInline = true; video.setAttribute('playsinline', ''); video.setAttribute('muted', ''); video.preload = 'auto'; video.loop = !!C.anello; video.disableRemotePlayback = true; video.crossOrigin = 'anonymous'; let visto = -1;
-    let caldo = false;
-    /* il primo caricamento di un filmato costa: si fa a vuoto mentre il manifesto aspetta fermo, così non cade a strappo cominciato. La stampa resta quella del primo fotogramma */
-    const scalda = () => { if (caldo) return; caldo = true; const t = piano(); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, video); gl.deleteTexture(t); };
-    const prendi = () => { if (morto || signal.aborted || !gl || video.readyState < 2 || !video.videoWidth) return; if (pieno && !acceso) return scalda(); carica(video, video.videoWidth, video.videoHeight); visto = video.currentTime; risolvi(true); };
+    const prendi = () => { if (morto || signal.aborted || !gl || video.readyState < 2 || !video.videoWidth || (pieno && !acceso)) return; carica(video, video.videoWidth, video.videoHeight); visto = video.currentTime; risolvi(true); };
     if (video.requestVideoFrameCallback) { const f = () => { if (signal.aborted) return; prendi(); video.requestVideoFrameCallback(f); }; video.requestVideoFrameCallback(f); } video.guarda = () => { if (!video.requestVideoFrameCallback && video.currentTime !== visto) prendi(); };
-    video.addEventListener('seeked', prendi, { signal }); video.addEventListener('loadeddata', prendi, { signal }); video.addEventListener('ended', () => { if (fase === 'gira' || fase === 'sale') passa('tiene'); }, { signal }); video.addEventListener('error', () => { console.warn('stampa: filmato non leggibile, resta il primo fotogramma'); }, { signal });
+    video.addEventListener('seeked', prendi, { signal }); video.addEventListener('ended', () => { if (fase === 'gira' || fase === 'sale') passa('tiene'); }, { signal }); video.addEventListener('error', () => { console.warn('stampa: filmato non leggibile, resta il primo fotogramma'); }, { signal });
     video.src = file(); video.load();
   }
   const passa = (f) => { fase = f; tFase = performance.now(); };
-  /* la rete e la scheda video sono di chi si vede. Se il manifesto si spegne col filmato a metà lo scarico si ferma, e riprende quando torna; con la sala aperta sopra («ap-stato») gli altri manifesti riposano */
-  let riposa = 0, coperta = false; const vivo = () => (acceso && visibile && !coperta) || prestato, intero = () => { const b = video.buffered; return b.length > 0 && b.end(b.length - 1) >= (video.duration || 1e9) - .15; };
-  const molla = () => { clearTimeout(riposa); riposa = setTimeout(() => { if (!video || video.vuoto || morto || vivo() || intero()) return; video.vuoto = true; video.removeAttribute('src'); video.load(); }, 500); }, riprendi = () => { clearTimeout(riposa); if (video?.vuoto) { video.vuoto = false; video.src = file(); video.load(); } };
-  document.addEventListener('ap-stato', (e) => { const c = /^(alto|seduto)$/.test(e.detail?.stato) && !e.target.contains(tela) && !tela.closest('.ap-sala'); if (c === coperta) return; coperta = c; cambia(); if (c) molla(); }, { signal });
-  const parte = () => { if (!video || fermo) return; riprendi(); const p = video.play(); p?.catch?.(() => { const via = () => { if ((acceso || prestato) && fase !== 'pausa') video.play().catch(() => {}); }; for (const e of ['touchend', 'click', 'keydown']) addEventListener(e, via, { once: true, passive: true, signal }); }); };
+  const parte = () => { if (!video || fermo) return; const p = video.play(); p?.catch?.(() => { const via = () => { if ((acceso || prestato) && fase !== 'pausa') video.play().catch(() => {}); }; for (const e of ['touchend', 'click', 'keydown']) addEventListener(e, via, { once: true, passive: true, signal }); }); };
   /** l'esposizione: sale da nero quando il manifesto si scopre, scende a zero quando il gesto è finito (restano le sagome), poi si ricomincia */
   function esposizione(t) {
     const s = (t - tFase) / 1000; if (fase === 'sale') { luce = lim(s / .5); if (s >= .5) passa('gira'); } else if (fase === 'gira' || fase === 'pausa') luce = 1; else if (fase === 'tiene') { luce = 1; if (s >= (C.tieni ?? 0)) passa('scende'); } else if (fase === 'scende') { luce = 1 - lim(s / .35); if (s >= .35) { passa('torna'); video.currentTime = 0; parte(); } } else if (fase === 'torna') { luce = 0; if (s > .06 && !video.seeking) passa('sale'); }
@@ -159,30 +152,28 @@ export function creaStampa(tela, opz) {
     const s = striscia, m = lim(W / 900, .62, 1.15), giu = (f) => [f[0], f[1], Math.cos(f[2]), Math.sin(f[2])]; gl.uniform4f(u.S, s.y, s.avanza <= 0 ? 0 : s.apertura, s.pendenza, s.avanza >= 1 ? 1e5 : -80 + (W + 160) * s.avanza); gl.uniform3f(u.N, 13 + s.y / 170, s.alza, m); gl.uniform3f(u.GO, s.x, s.gonfia, Math.max(90, W * .13)); const bu = opz.buio?.(W, H) || [1e6, 1e6 + 1, 1]; const pd = [].concat((typeof opz.piede === 'function' ? opz.piede(W, H) : opz.piede) ?? 2); gl.uniform4f(u.Q, pd[0], bu[0], bu[1], bu[2]); gl.uniform1f(u.QF, pd[1] ?? 1); gl.uniform4fv(u.FA, giu(fogli.alto)); gl.uniform4fv(u.FB, giu(fogli.basso)); gl.drawArrays(gl.TRIANGLES, 0, 3); disegnati++; if (video && suTempo) suTempo(video.currentTime, video.duration || C.n / C.fps); return true;
   }
   function giro(t) {
-    id = 0; if (!acceso || !visibile || coperta || morto) return; id = requestAnimationFrame(giro); const dt = Math.min(64, t - ultimo); ultimo = t; ogni?.(t, dt, api); video?.guarda();
+    id = 0; if (!acceso || !visibile || morto) return; id = requestAnimationFrame(giro); const dt = Math.min(64, t - ultimo); ultimo = t; ogni?.(t, dt, api); video?.guarda();
     // si ridisegna solo se è cambiato qualcosa: un fotogramma del filmato, la striscia, la luce, o la grana che bolle (10 volte al secondo)
     const s = striscia, f = [s.y.toFixed(2), s.apertura.toFixed(2), s.pendenza.toFixed(4), s.avanza.toFixed(4), s.x.toFixed(1), s.gonfia.toFixed(1), s.alza.toFixed(2), Math.floor(t / 100), luce, fase, fogli.alto, fogli.basso, fogli.sotto, voce.toFixed(2)].join(); if (f === firma && !nuovo) return; firma = f; if (disegna(t) && dt < 60) { medio += (dt - medio) * .05; if (disegnati > 90 && medio > 23 && lenti < 2) { lenti++; medio = 14; disegnati = 0; } }
   }
-  const sveglia = () => { if (!id && acceso && visibile && !coperta && !morto && pr) { ultimo = performance.now(); id = requestAnimationFrame(giro); } };
+  const sveglia = () => { if (!id && acceso && visibile && !morto && pr) { ultimo = performance.now(); id = requestAnimationFrame(giro); } };
 
   /* ── comandi ── */
-  /* la prima immagine si decodifica fuori dal filo principale: da <img> costava 20-30 ms a strappo già cominciato */
-  const immagine = async (f) => { try { return await createImageBitmap(await (await fetch(f)).blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }); } catch { const i = new Image(); i.crossOrigin = 'anonymous'; i.src = f; await i.decode(); return i; } };
   let avvio = null;
   const prepara1 = () => avvio ||= (async () => {
     C = typeof opz.clip === 'string' ? (await leggi(base + 'clip.json'))[opz.clip] : opz.clip; if (signal.aborted) return; W = tela.clientWidth; H = tela.clientHeight; const q = posa(W, H).find(Boolean), alta = q ? q.h * Math.min(devicePixelRatio || 1, 2) : 1e4, rete = navigator.connection; tel = opz.tel ?? (alta < 900 || !!rete?.saveData || /2g|3g/.test(rete?.effectiveType || '')); if (!C.tel || !copre(posa(W, H))) tel = false;
     posiziona(); const ok = await monta(); if (!ok || signal.aborted) return;
-    const f = opz.primo && (typeof opz.primo === 'string' ? opz.primo : tel ? opz.primo.tel : opz.primo.pc); if (f) immagine(f).then((i) => { if (!(signal.aborted || pieno || morto)) { carica(i, i.naturalWidth || i.width, i.naturalHeight || i.height); risolvi(true); firma = ''; sveglia(); if (!acceso) disegna(); } i.close?.(); }).catch(() => {});
+    const f = opz.primo && (typeof opz.primo === 'string' ? opz.primo : tel ? opz.primo.tel : opz.primo.pc); if (f) { const i = new Image(); i.crossOrigin = 'anonymous'; i.src = f; i.decode().then(() => { if (signal.aborted || pieno || morto) return; carica(i, i.naturalWidth, i.naturalHeight); risolvi(true); firma = ''; sveglia(); if (!acceso) disegna(); }).catch(() => {}); }
     if (!fermo) creaVideo(); else if (!f) { creaVideo(); video.addEventListener('loadeddata', () => { video.currentTime = opz.fotogramma || 0; }, { signal, once: true }); }
     sveglia();
   })();
   const vista = new IntersectionObserver(([e]) => { visibile = e.isIntersecting && !document.hidden; cambia(); }, { rootMargin: '2% 0px' }); vista.observe(tela); document.addEventListener('visibilitychange', () => { const r = tela.getBoundingClientRect(); visibile = !document.hidden && r.bottom > 0 && r.top < innerHeight; cambia(); }, { signal });
-  function cambia() { if (!video) return sveglia(); if (prestato && !acceso) { if (document.hidden) video.pause(); else parte(); return; } if (acceso && visibile && !coperta) { if (fase !== 'pausa' && fase !== 'tiene' && fase !== 'scende') parte(); sveglia(); } else { video.pause(); molla(); } }
+  function cambia() { if (!video) return sveglia(); if (prestato && !acceso) { if (document.hidden) video.pause(); else parte(); return; } if (acceso && visibile) { if (fase !== 'pausa' && fase !== 'tiene' && fase !== 'scende') parte(); sveglia(); } else video.pause(); }
   const api = {
     striscia, fogli, pronta,
     /** si accende: la luce sale da zero in mezzo secondo (salita: false per partire già in piena luce) */
     async accendi({ salita: s = true } = {}) { if (morto) return; if (acceso && fase !== 'pausa') return; const da = fase; acceso = true; if (da === 'pausa') passa('gira'); else { passa(s && !fermo ? 'sale' : 'gira'); if (s && !fermo) luce = 0; } await prepara1(); if (!acceso || morto) return; if (da !== 'pausa' && video && video.currentTime > .05 && !C.anello) video.currentTime = 0; if (da !== 'pausa' && s && !fermo) passa('sale'); cambia(); sveglia(); },
-    spegni() { acceso = false; if (!prestato) { video?.pause(); molla(); } cancelAnimationFrame(id); id = 0; },
+    spegni() { acceso = false; if (!prestato) video?.pause(); cancelAnimationFrame(id); id = 0; },
     /** il filmato serve anche a qualcun altro: finché è prestato continua a girare anche con la stampa spenta */
     presta(si) { prestato = si; if (!acceso) cambia(); },
     pausa() { passa('pausa'); video?.pause(); },

@@ -37,7 +37,7 @@ export function creaData(sez, { fermo = matchMedia('(prefers-reduced-motion: red
   addEventListener('keydown', chiudi, { signal }); addEventListener('click', chiudi, { signal });
   if (fermo) return { distruggi() { fine.abort(); oss.disconnect(); } };
 
-  let raf = 0, prima = 0, mano = null, onda = -1, sveglio = false, timer = 0, strappo = false;
+  let raf = 0, prima = 0, mano = null, onda = -1, sveglio = false, timer = 0;
   const FORZA = .34, giro = (t) => {
     raf = 0; const dt = Math.min(.034, (t - prima) / 1000 || .016); prima = t; let moto = false; if (onda >= 0) { onda += dt / 1.5; if (onda > 1.6) onda = -1; else moto = true; }
     const base = sez.getBoundingClientRect();
@@ -47,19 +47,16 @@ export function creaData(sez, { fermo = matchMedia('(prefers-reduced-motion: red
         const cx = (ora[i][0] + L[o.w[i]].a * o.s * ora[i][1] / 2) / o.W; let m = 0;
         if (mano) { const dx = (mano.x - b.left) / b.width - cx, dy = mano.y < b.top ? b.top - mano.y : mano.y > b.bottom ? mano.y - b.bottom : 0; m = FORZA * Math.exp(-dx * dx * (n > 3 ? 26 : 5)) * Math.exp(-dy / 90); }
         else if (onda >= 0) { const v = (b.left + cx * b.width - base.left) / base.width, q = (onda - v * .9 - (o === S[0] ? 0 : .22)) / .16; m = .2 * Math.exp(-q * q); }
-        if (strappo) { o.vel[i] = 0; o.d[i] *= Math.exp(-dt * 26); if (Math.abs(o.d[i]) < .0008) o.d[i] = 0; } else o.vel[i] += ((m - o.d[i]) * 150 - o.vel[i] * 17) * dt; o.d[i] += o.vel[i] * dt; if (Math.abs(o.vel[i]) > .0015 || Math.abs(m - o.d[i]) > .0008) moto = true;
+        o.vel[i] += ((m - o.d[i]) * 150 - o.vel[i] * 17) * dt; o.d[i] += o.vel[i] * dt; if (Math.abs(o.vel[i]) > .0015 || Math.abs(m - o.d[i]) > .0008) moto = true;
       }); scrivi(o);
     });
     if (moto && sveglio) raf = requestAnimationFrame(giro);
   }, vai = () => { if (!raf && sveglio) { prima = performance.now(); raf = requestAnimationFrame(giro); } };
-  const passa = () => { if (sveglio && !mano && !strappo) { onda = 0; vai(); } clearTimeout(timer); timer = setTimeout(passa, 6500); };
+  const passa = () => { if (sveglio && !mano) { onda = 0; vai(); } clearTimeout(timer); timer = setTimeout(passa, 6500); };
   const accendi = () => { if (sveglio) return; sveglio = true; clearTimeout(timer); timer = setTimeout(passa, 900); }, spegni = () => { sveglio = false; mano = null; onda = -1; clearTimeout(timer); }, murata = () => !!sez.closest('.mu-vivo');
-  if (matchMedia('(hover:hover)').matches) { sez.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch' || strappo) return; mano = { x: e.clientX, y: e.clientY }; vai(); }, { passive: true, signal }); sez.addEventListener('pointerleave', () => { mano = null; vai(); }, { signal }); }
+  if (matchMedia('(hover:hover)').matches) { sez.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; mano = { x: e.clientX, y: e.clientY }; vai(); }, { passive: true, signal }); sez.addEventListener('pointerleave', () => { mano = null; vai(); }, { signal }); }
   // nel muro si sveglia quando è il manifesto in vista; fuori dal muro quando entra nello schermo
   sez.addEventListener('mf-vista', accendi, { signal }); sez.addEventListener('mf-via', spegni, { signal });
-  // mentre il foglio si stacca le lettere tornano al loro posto e stanno ferme: è carta stampata
-  sez.addEventListener('mf-strappo', () => { strappo = true; mano = null; onda = -1; vai(); }, { signal }); sez.addEventListener('mf-intero', () => { strappo = false; }, { signal });
-  sez.addEventListener('mf-ritratto', () => S.forEach((o) => { const v = o.d; o.d = o.P.map(() => 0); scrivi(o); o.d = v; }), { signal });
   const io = new IntersectionObserver(([e]) => { if (!murata()) e.isIntersecting ? accendi() : spegni(); }, { threshold: .4 }); io.observe(sez); if (murata() && sez.dataset.mu) accendi();
   document.addEventListener('visibilitychange', () => { if (document.hidden) spegni(); else if (!murata() || sez.dataset.mu) accendi(); }, { signal });
   return { onda: () => { onda = 0; accendi(); vai(); }, distruggi() { fine.abort(); oss.disconnect(); io.disconnect(); clearTimeout(timer); cancelAnimationFrame(raf); } };

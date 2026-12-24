@@ -9,24 +9,21 @@ const PROSP = `uniform vec2 uR;uniform float uD;vec4 schermo(vec3 p){vec2 c=uR*.
 `;
 const LEMBO_V = `precision highp float;attribute vec3 aP,aN;attribute vec2 aM;attribute vec4 aE;varying vec3 vN;varying vec2 vM;varying vec4 vE;${PROSP}
 void main(){vN=aN;vM=aM;vE=aE;gl_Position=schermo(aP);}`;
-const LEMBO_F = RUM + `varying vec3 vN;varying vec2 vM;varying vec4 vE;uniform vec3 uC,uT;uniform vec2 uL;uniform float uS,uU,uP;uniform vec4 uF;uniform sampler2D uI;
+const LEMBO_F = RUM + `varying vec3 vN;varying vec2 vM;varying vec4 vE;uniform vec3 uC,uT;uniform vec2 uL;uniform float uS,uU,uP;
 float piega(vec2 p){return .7*abs(2.*n(vec2(p.x*.8+p.y*.6,p.y*.8-p.x*.6)*vec2(.0052,.013)+uS)-1.)+.3*abs(2.*n(vec2(p.x*.55-p.y*.83,p.x*.83+p.y*.55)*vec2(.011,.026)+uS*1.7)-1.);}
 void main(){vec2 q=vM/uU;
  float t=min(vE.x,vE.y)/uU-(.4+4.2*n(vec2(q.x*.09+q.y*.05,uS))+2.2*n(vec2(q.x*.47+q.y*.31,uS+7.)))*uT.x;
  float fr=3.+15.*n(vec2(q.y*.055+q.x*.02,uS+3.))+6.*n(vec2(q.y*.31+q.x*.11,uS+5.)),f=min(vE.z/uU-fr*uT.y,vE.w/uU-fr*uT.z);
- if(uF.w>.5){t=min(min(vM.x,uF.x-vM.x),uF.y-vM.y)/uU;f=(vM.y-uF.z)/uU-fr*.6;}                              // un foglio intero: tre lati tagliati netti, in cima lo strappo
  float e=min(t,f),a=smoothstep(-.45,.55,e);if(a<.02)discard;
  vec3 N=normalize(vN);bool fronte=N.z>0.;if(!fronte)N=-N;
  vec2 g=vec2(piega(q+vec2(2.,0.))-piega(q-vec2(2.,0.)),piega(q+vec2(0.,2.))-piega(q-vec2(0.,2.)))/4.;
  N=normalize(N+vec3(-g*uP,0.));
- float l=dot(N,normalize(vec3(-.42,-.58,.7)));if(uF.w>.5&&!fronte)l=l*.6+.42;float lit=clamp(uL.x+(.02+uL.y-uL.x)*l,uL.x,uL.y);
+ float l=dot(N,normalize(vec3(-.42,-.58,.7))),lit=clamp(uL.x+(.02+uL.y-uL.x)*l,uL.x,uL.y);
  float gr=h(floor(vM*1.6)),fi=.55*n(vec2(q.x*.05+q.y*.03,q.y*.8+uS))+.45*n(q*.42);
  vec3 carta=vec3(.937,.910,.886)*(.9+.13*fi+.05*(gr-.5));
  carta=mix(carta,uC,.08*smoothstep(.42,.85,n(q*.011+uS))+.015);
- vec3 st=texture2D(uI,vM/uF.xy).rgb;carta*=1.-uF.w*.115*(1.-dot(st,vec3(.36)));                                     // davanti la stampa vera, dietro la si intravede attraverso la carta
- if(uF.w>.5&&fronte){lit=min(lit,1.05)*mix(.5,1.,smoothstep(0.,.75,N.z));st=mix(uC,st,smoothstep(.04,.3,N.z));}
- vec3 col=fronte&&uF.w>.5?st*(1.+.05*(gr-.5)):fronte?uC*(.93+.12*(gr-.5)+.06*fi):carta;
- float lab=1.-smoothstep(1.2,2.4+8.*n(vec2(q.x*.07+q.y*.07,uS+11.)),uF.w>.5?f:e);
+ vec3 col=fronte?uC*(.93+.12*(gr-.5)+.06*fi):carta;
+ float lab=1.-smoothstep(1.2,2.4+8.*n(vec2(q.x*.07+q.y*.07,uS+11.)),e);
  col=mix(col,vec3(.985,.972,.952)*(.9+.14*n(q*.7)),lab*.92);
  col*=lit;col*=mix(vec3(1.),vec3(1.12,.962,.915),clamp((1.-lit)*1.5,0.,1.));gl_FragColor=vec4(col*a,a);}`;
 const OMBRA_V = `precision highp float;attribute vec2 aP;attribute vec4 aE;varying vec4 vE;uniform vec2 uR;void main(){vE=aE;gl_Position=vec4(aP.x/uR.x*2.-1.,1.-aP.y/uR.y*2.,0.,1.);}`;
@@ -54,7 +51,7 @@ export function creaCarta(tela, { dprMax = 2 } = {}) {
   const insieme = gl.getExtension('KHR_parallel_shader_compile'), sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); return x; };
   const prog = (v, f, at) => { const p = gl.createProgram(), V = sh(gl.VERTEX_SHADER, v), F = sh(gl.FRAGMENT_SHADER, f); gl.attachShader(p, V); gl.attachShader(p, F); at.forEach((a, i) => gl.bindAttribLocation(p, i, a[0])); gl.linkProgram(p); return { p, V, F, u: {}, at, passo: at.reduce((a, b) => a + b[1], 0) * 4, buf: gl.createBuffer() }; };
   const raccogli = (P) => { if (!gl.getProgramParameter(P.p, gl.LINK_STATUS)) { if (gl.isContextLost()) return; throw new Error(gl.getShaderInfoLog(P.V) || gl.getShaderInfoLog(P.F) || 'programma'); } for (let i = 0, N = gl.getProgramParameter(P.p, gl.ACTIVE_UNIFORMS); i < N; i++) { const k = gl.getActiveUniform(P.p, i).name; P.u[k] = gl.getUniformLocation(P.p, k); } };
-  let L, O, B, G, idx, W = 0, H = 0, d = 1, viva = true, letti = false, vuota = null, stampa = null, stampata = null;
+  let L, O, B, G, idx, W = 0, H = 0, d = 1, viva = true, letti = false;
   const C = 64, R = 10, FL = 12, vert = new Float32Array((C + 1) * (R + 1) * FL), OC = 12, OR = 5, ombra = new Float32Array((OC + 1) * (OR + 1) * 6), bordi = new Float32Array(3600 * 6 * 7);
   const griglia = (c, r) => { const I = []; for (let i = 0; i < c; i++) for (let j = 0; j < r; j++) { const a = i * (r + 1) + j, b = a + r + 1; I.push(a, b, a + 1, a + 1, b, b + 1); } return new Uint16Array(I); };
   const N4 = 7, IL = griglia(C, R), IO = griglia(OC, OR), IB = griglia(N4, 1);
@@ -62,15 +59,11 @@ export function creaCarta(tela, { dprMax = 2 } = {}) {
     letti = false;
     L = prog(LEMBO_V, LEMBO_F, [['aP', 3], ['aN', 3], ['aM', 2], ['aE', 4]]); O = prog(OMBRA_V, OMBRA_F, [['aP', 2], ['aE', 4]]); B = prog(BORDO_V, BORDO_F, [['aP', 2], ['aE', 4], ['aH', 1]]); G = prog(GONFIO_V, GONFIO_F, [['aP', 2], ['aQ', 2]]);
     idx = { l: gl.createBuffer(), o: gl.createBuffer(), b: gl.createBuffer() }; gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idx.b); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, IB, gl.STATIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idx.l); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, IL, gl.STATIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idx.o); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, IO, gl.STATIC_DRAW);
-    vuota = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, vuota); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255])); stampa = gl.createTexture(); stampata = null; gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(0, 0, 0, 0); gl.disable(gl.CULL_FACE); gl.depthFunc(gl.LEQUAL);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(0, 0, 0, 0); gl.disable(gl.CULL_FACE); gl.depthFunc(gl.LEQUAL);
   }
   const pronta = () => { if (letti) return true; if (insieme && [L, O, B, G].some((P) => !gl.getProgramParameter(P.p, insieme.COMPLETION_STATUS_KHR))) return false; try { [L, O, B, G].forEach(raccogli); return letti = true; } catch (e) { viva = false; console.warn('muro: carta spenta', e); return false; } };
   prepara(); tela.addEventListener('webglcontextlost', (e) => { e.preventDefault(); viva = false; }); tela.addEventListener('webglcontextrestored', () => { prepara(); viva = true; });
   const usa = (P, dati, n) => { gl.useProgram(P.p); gl.bindBuffer(gl.ARRAY_BUFFER, P.buf); gl.bufferData(gl.ARRAY_BUFFER, dati.subarray(0, n), gl.DYNAMIC_DRAW); let o = 0; P.at.forEach((a, i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, a[1], gl.FLOAT, false, P.passo, o); o += a[1] * 4; }); for (let i = P.at.length; i < 4; i++) gl.disableVertexAttribArray(i); if (P.u.uR) gl.uniform2f(P.u.uR, W, H); };
-
-  // la stampa del foglio, piccola: serve solo a intravederla da dietro
-  function carica(S) { if (!S || S === stampata) return; gl.bindTexture(gl.TEXTURE_2D, stampa); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, S); [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach((p) => gl.texParameteri(gl.TEXTURE_2D, p[0], p[1])); stampata = S; }
-  const intero = (l) => { const f = l && l.foglio; gl.uniform4f(L.u.uF, f ? f[0] : 1, f ? f[1] : 1, f ? f[2] : 0, f ? 1 : 0); gl.bindTexture(gl.TEXTURE_2D, f && stampata ? stampa : vuota); };
 
   // il profilo del foglio che si piega: si alza dal muro, si ribalta, la punta si arriccia (apre: da 0 piatto a 1 tutto girato)
   const pr = { d: new Float32Array(C + 1), X: new Float32Array(C + 1), Z: new Float32Array(C + 1), t: new Float32Array(C + 1), a: new Float32Array(C + 1), b: new Float32Array(C + 1) };
@@ -88,10 +81,10 @@ export function creaCarta(tela, { dprMax = 2 } = {}) {
   function lembo(l, u, tempo, col) {
     if (l.lung < 3) return; const { x, y, nx, ny, ax, ay } = l, tot = profilo(l, u, tempo); let o = 0;
     for (let i = 0; i <= C; i++) {
-      const D = pr.d[i], X = pr.X[i], Z = pr.Z[i], ct = Math.cos(pr.t[i]), st = Math.sin(pr.t[i]); l.lim(D); pr.a[i] = l.ta; pr.b[i] = Math.max(l.ta, l.tb); const mar = l.mar || 0, a = l.ta - mar, lar = pr.b[i] - a + mar;
+      const D = pr.d[i], X = pr.X[i], Z = pr.Z[i], ct = Math.cos(pr.t[i]), st = Math.sin(pr.t[i]); l.lim(D); const a = pr.a[i] = l.ta, lar = Math.max(0, l.tb - a); pr.b[i] = a + lar;
       for (let j = 0; j <= R; j++) {
-        const v = j / R, t = a + lar * v, mx = x + nx * D + ax * t, my = y + ny * D + ay * t, dF = X - (l.foglio ? li(D / l.R1) : 1) * l.apre * (Math.sin(v * 4.1 + l.seme) * .6 + Math.sin(v * 9.7 + l.seme * 2.3) * .4) * Math.min(l.R1 * .8, 13 * u), nt = -(v - .5) * .34 * ct;                 // il centro si gonfia un poco, la piega non è mai dritta
-        const con = 1 + (l.cono || 0) * (v - .5), F = dF * con; vert[o++] = x + ax * t + nx * F; vert[o++] = y + ay * t + ny * F; vert[o++] = Z * con + Math.sin(v * 3.1416) * Math.min(Z * .1, 10 * u);                 // cono: la piega è più larga da una parte
+        const v = j / R, t = a + lar * v, mx = x + nx * D + ax * t, my = y + ny * D + ay * t, dF = X - l.apre * (Math.sin(v * 4.1 + l.seme) * .6 + Math.sin(v * 9.7 + l.seme * 2.3) * .4) * Math.min(l.R1 * .8, 13 * u), nt = -(v - .5) * .34 * ct;                 // il centro si gonfia un poco, la piega non è mai dritta
+        vert[o++] = x + ax * t + nx * dF; vert[o++] = y + ay * t + ny * dF; vert[o++] = Z + Math.sin(v * 3.1416) * Math.min(Z * .1, 10 * u);
         vert[o++] = -nx * st + ax * nt; vert[o++] = -ny * st + ay * nt; vert[o++] = ct; vert[o++] = mx; vert[o++] = my; vert[o++] = lar * v; vert[o++] = lar * (1 - v); vert[o++] = l.fin ? l.fin(mx, my) : 1e4; vert[o++] = tot - D + .01;
       }
     }
@@ -101,7 +94,7 @@ export function creaCarta(tela, { dprMax = 2 } = {}) {
     for (let i = 2; i < OC; i++) if (!zs[i]) { zs[i] = zs[i - 1]; ra[i] = ra[i - 1]; rb[i] = rb[i - 1]; } zs[0] = zs[1]; ra[0] = ra[1]; rb[0] = rb[1]; zs[OC] = zs[OC - 1]; ra[OC] = ra[OC - 1]; rb[OC] = rb[OC - 1]; for (let k = 0; k < 2; k++) for (let i = 1; i < OC; i++) zs[i] = (zs[i - 1] + zs[i] * 2 + zs[i + 1]) / 4; let q = 0;
     for (let i = 0; i <= OC; i++) { const z = zs[i], b = 9 * u + z * .34, mar = b * 1.04, X = i === 0 ? x0 - mar : i === OC ? x1 + mar : mix(x0, x1, (i - 1) / (OC - 2)); for (let j = 0; j <= OR; j++) { const t = j === 0 ? ra[i] - mar : j === OR ? rb[i] + mar : mix(ra[i], rb[i], (j - 1) / (OR - 2)); ombra[q++] = x + ax * t + nx * X + z * .42 + 3; ombra[q++] = y + ay * t + ny * X + z * .56 + 5; ombra[q++] = Math.min(X - x0, x1 - X); ombra[q++] = Math.min(t - ra[i], rb[i] - t); ombra[q++] = 1 / (1 + z / (260 * u)); ombra[q++] = b; } }
     usa(O, ombra, q); gl.uniform1f(O.u.uK, .58); gl.disable(gl.DEPTH_TEST); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idx.o); gl.drawElements(gl.TRIANGLES, IO.length, gl.UNSIGNED_SHORT, 0);
-    usa(L, vert, o); gl.uniform1f(L.u.uD, 1500 * Math.max(u, .6)); gl.uniform3fv(L.u.uC, col); gl.uniform3fv(L.u.uT, l.orlo); gl.uniform2f(L.u.uL, l.luce[0], l.luce[1]); gl.uniform1f(L.u.uS, l.seme); gl.uniform1f(L.u.uU, Math.max(u, .62)); gl.uniform1f(L.u.uP, l.pieghe || 9); intero(l);
+    usa(L, vert, o); gl.uniform1f(L.u.uD, 1500 * Math.max(u, .6)); gl.uniform3fv(L.u.uC, col); gl.uniform3fv(L.u.uT, l.orlo); gl.uniform2f(L.u.uL, l.luce[0], l.luce[1]); gl.uniform1f(L.u.uS, l.seme); gl.uniform1f(L.u.uU, Math.max(u, .62)); gl.uniform1f(L.u.uP, 9);
     gl.enable(gl.DEPTH_TEST); gl.clear(gl.DEPTH_BUFFER_BIT); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idx.l); gl.drawElements(gl.TRIANGLES, IL.length, gl.UNSIGNED_SHORT, 0); gl.disable(gl.DEPTH_TEST);
   }
   // la fibra bianca lungo i bordi strappati: il taglio dà i triangoli, qui si colorano (D distanza dal bordo: meno verso la carta, più verso il vuoto)
@@ -118,7 +111,7 @@ export function creaCarta(tela, { dprMax = 2 } = {}) {
       const b = pezzi[k]; b.vy += 2700 * u * dt; b.vx *= 1 - 1.4 * dt; b.vy *= 1 - .9 * dt; b.vz *= 1 - .8 * dt; b.x += (b.vx + Math.sin(b.ax * 1.3) * 70 * u) * dt; b.y += b.vy * dt; b.z += b.vz * dt; b.ax += b.wx * dt; b.az += b.wz * dt; if (b.y > H + b.l || b.z > 1240 * u) { pezzi.splice(k, 1); continue; }
       const ca = Math.cos(b.az), sa = Math.sin(b.az), cx = Math.cos(b.ax), sx = Math.sin(b.ax); let o = 0;
       for (let i = 0; i <= N4; i++) { const w = i / N4 - .5, cur = b.cu * w * 2, px = b.l * (Math.sin(cur) / (b.cu * 2)), pz = b.l * ((1 - Math.cos(cur)) / (b.cu * 2)), al = b.h * b.f[i][0]; for (let j = 0; j < 2; j++) { const py = (j - .5) * al + b.h * b.f[i][1], nz = Math.cos(cur), n1 = -Math.sin(cur), Y = py * cx - pz * sx, Z = py * sx + pz * cx, NY = -nz * sx, NZ = nz * cx; brano[o++] = b.x + px * ca - Y * sa; brano[o++] = b.y + px * sa + Y * ca; brano[o++] = Z + b.z; brano[o++] = n1 * ca - NY * sa; brano[o++] = n1 * sa + NY * ca; brano[o++] = NZ; brano[o++] = b.s * 90 + w * b.l; brano[o++] = b.s * 40 + py; brano[o++] = j ? al : 0; brano[o++] = j ? 0 : al; brano[o++] = (w + .5) * b.l; brano[o++] = (.5 - w) * b.l; } }
-      usa(L, brano, o); gl.uniform1f(L.u.uD, 1500 * u); gl.uniform3fv(L.u.uC, b.col); gl.uniform3f(L.u.uT, 1, 1, 1); gl.uniform2f(L.u.uL, .44, 1.16); gl.uniform1f(L.u.uS, b.s); gl.uniform1f(L.u.uU, Math.max(.5, u * .8)); gl.uniform1f(L.u.uP, 6); intero(null); gl.disable(gl.DEPTH_TEST); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idx.b); gl.drawElements(gl.TRIANGLES, IB.length, gl.UNSIGNED_SHORT, 0);
+      usa(L, brano, o); gl.uniform1f(L.u.uD, 1500 * u); gl.uniform3fv(L.u.uC, b.col); gl.uniform3f(L.u.uT, 1, 1, 1); gl.uniform2f(L.u.uL, .44, 1.16); gl.uniform1f(L.u.uS, b.s); gl.uniform1f(L.u.uU, Math.max(.5, u * .8)); gl.uniform1f(L.u.uP, 6); gl.disable(gl.DEPTH_TEST); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idx.b); gl.drawElements(gl.TRIANGLES, IB.length, gl.UNSIGNED_SHORT, 0);
     }
   }
   return {
@@ -131,9 +124,8 @@ export function creaCarta(tela, { dprMax = 2 } = {}) {
     pulisci() { if (viva) { gl.viewport(0, 0, tela.width, tela.height); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); } },
     disegna(T, tempo) {
       if (!viva || !pronta()) return; gl.viewport(0, 0, tela.width, tela.height); gl.disable(gl.DEPTH_TEST); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      if (T) { carica(T.stampa); if (T.gonfio) gonfio(T.gonfio); orli(T); T.lembi.forEach((l) => lembo(l, T.u, tempo, T.col)); } cadono(tempo, T ? T.u : Math.min(W, H) / 900);
+      if (T) { if (T.gonfio) gonfio(T.gonfio); orli(T); T.lembi.forEach((l) => lembo(l, T.u, tempo, T.col)); } cadono(tempo, T ? T.u : Math.min(W, H) / 900);
     },
-    prepara(T) { if (viva && T?.stampa) carica(T.stampa); },
     // un giro a vuoto con tutti i programmi, poi si pulisce: il primo strappo trova tutto già pronto
     scalda(T) { if (!viva || !pronta()) return false; pezzi.length = 0; this.stacca({ x: W * .5, y: H * .5 }, T.u, T.col); this.disegna(T, 0); gonfio({ k: .01, anello: (v) => [[0, 0], [9, 0], [0, 9]].forEach((q) => v(q[0], q[1], q[0] / 9, q[1] / 9)) }); pezzi.length = 0; this.pulisci(); gl.flush(); return true; },
     distruggi() { gl.getExtension('WEBGL_lose_context')?.loseContext(); }
