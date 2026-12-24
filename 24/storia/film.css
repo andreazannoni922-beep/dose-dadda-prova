@@ -1,0 +1,43 @@
+/* IL FILM a tutto schermo. Con lo script (.vivo) e' un palco solo che resta fermo mentre il film va; senza script, senza WebGL2, coi video vietati o con «riduci movimento» diventano cinque foto a tutto schermo con le stesse parole */
+.fi{--fi-su:0px;--fi-giu:0px;--mg:max(16px,4vw);--piede:calc(100lvh - 100dvh + var(--fi-giu) + max(22px,4svh));--grande:clamp(30px,min(4.4vw,8.6svh),150px);--meta:clamp(25px,min(3.85vw,7.6svh),130px);position:relative;background:#050505;color:#fff}
+.fi *{margin:0;box-sizing:border-box}
+.fi.alto{--grande:clamp(30px,8.7vw,96px);--meta:clamp(25px,7vw,78px)}
+@media(max-aspect-ratio:17/20){.fi{--grande:clamp(30px,8.7vw,96px);--meta:clamp(25px,7vw,78px)}}
+.fi [data-b],.fi:not(.vivo) p{font-size:var(--grande);font-weight:750;line-height:1.03;letter-spacing:-.032em;text-wrap:balance;text-shadow:0 0 .06em rgb(0 0 0/.62),0 .02em .2em rgb(0 0 0/.55),0 0 .7em rgb(0 0 0/.36)}
+.fi [data-b^="dose"],.fi [data-b^="dadda"],.fi [data-b^="tocco"]{font-size:var(--meta);line-height:1.06;letter-spacing:-.028em}
+.fi-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* il palco */
+.fi.vivo{overflow-anchor:none;contain:layout style;height:calc(360svh + 100lvh)}
+.fi.vivo .fi-scena{position:sticky;top:0;height:100lvh;overflow:clip;contain:strict;background:#050505;touch-action:pan-y pinch-zoom}
+.fi.vivo.dietro .fi-scena{visibility:hidden}                                                        /* sotto gli occhiali: c'e', ma non si vede */
+.fi.vivo .fi-sonda{position:absolute;left:0;top:0;width:0;height:100svh;visibility:hidden}
+.fi-primo img,.fi.vivo .fi-tela{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fi-primo img{object-fit:cover;object-position:50% 70%}
+@media(min-aspect-ratio:3/4){.fi-primo img{object-position:50% 10%}}
+@media(min-aspect-ratio:3/2){.fi-primo img{object-position:50% 0}}
+.fi.vivo .fi-tela{pointer-events:none}
+.fi.vivo .fi-m,.fi.vivo .fi-m div,.fi.vivo .fi-m p{display:contents}
+.fi.vivo .fi-foto{display:none}
+.fi.vivo [data-b]{position:absolute;left:var(--mg);bottom:var(--piede);max-width:calc(100% - 2*var(--mg));opacity:0;filter:blur(.32em);translate:0 .22em;transition:opacity .26s ease-in,filter .26s ease-in,translate .26s ease-in;pointer-events:none;will-change:opacity,filter}
+.fi.vivo [data-b].si{opacity:1;filter:none;translate:none;transition:opacity .42s ease-out,filter .55s cubic-bezier(.2,.7,.2,1),translate .7s cubic-bezier(.2,.8,.2,1)}
+.fi.vivo [data-b="tavolo"]{left:0;top:0;bottom:auto;transform-origin:0 0;letter-spacing:-.036em;line-height:.98;white-space:nowrap}
+
+/* telefono: tre righe sull'erba, sotto i piedi */
+@media(max-aspect-ratio:17/20){.fi.vivo [data-b="prata"]{font-size:clamp(24px,7.9vw,86px);line-height:1}}
+/* finestre quasi quadrate: sotto i due c'e' poca erba, la frase sta su una riga sola */
+@media(min-aspect-ratio:17/20) and (max-aspect-ratio:3/2){.fi.vivo [data-b="prata"]{font-size:3.36vw;white-space:nowrap}}
+
+/* senza video: foto a tutto schermo, una sotto l'altra, nessuna fascia in mezzo */
+.fi:not(.vivo) .fi-tela,.fi:not(.vivo) .fi-sonda,.fi:not(.vivo) .fi-primo{display:none}
+.fi:not(.vivo) .fi-m{position:relative;height:100svh;min-height:520px;overflow:hidden}
+.fi:not(.vivo) .fi-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% var(--dove,5%)}   /* --dove: cosa resta dentro quando la finestra e' piu' bassa della foto (titoli in alto, 2021 in basso) */
+.fi [data-m="vite"]{--dove:15%}.fi [data-m="scivolo"]{--dove:95%}.fi [data-m="patty"]{--dove:15%}
+@media(max-aspect-ratio:17/20){.fi [data-m="prata"],.fi [data-m="patty"]{--dove:40%}.fi [data-m="vite"]{--dove:50%}.fi [data-m="tavolo"]{--dove:28%}}
+.fi:not(.vivo) p{position:absolute;left:var(--mg);right:var(--mg);bottom:max(24px,4.5svh)}
+.fi:not(.vivo) .fi-due p{font-size:clamp(20px,min(2.75vw,5.6svh),90px);line-height:1.07;letter-spacing:-.024em}   /* le due frasi insieme: piu' piccole, cosi' stanno sotto il viso */
+.fi:not(.vivo) [data-m="scivolo"] p{font-size:clamp(20px,2.7vw,64px);line-height:1.08;letter-spacing:-.022em;bottom:max(14px,2.2svh)}   /* due righe basse: il 2021 per terra resta scoperto */
+.fi{--taglio:44%}@media(max-aspect-ratio:159/100){.fi{--taglio:38%}}                                   /* dove cade la riga nera nelle foto larghe e in quelle quasi quadrate */
+.fi:not(.vivo) .fi-due div:nth-of-type(1) p{right:auto;width:calc(var(--taglio) - 1.5*var(--mg))}.fi:not(.vivo) .fi-due div:nth-of-type(2) p{left:calc(var(--taglio) + .7*var(--mg))}
+@media(max-aspect-ratio:17/20){.fi:not(.vivo) .fi-due div:nth-of-type(1) p{right:var(--mg);width:auto;bottom:calc(43% + 12px)}.fi:not(.vivo) .fi-due p{font-size:clamp(20px,5.9vw,58px)}.fi:not(.vivo) [data-m="patty"] p{font-size:clamp(24px,6.6vw,62px)}.fi:not(.vivo) .fi-due div:nth-of-type(2) p{left:var(--mg)}.fi:not(.vivo) [data-m="scivolo"] p{font-size:clamp(22px,6.2vw,66px);bottom:auto;top:max(20px,3.4svh)}}
+.fi:not(.vivo) [data-b]{font-size:inherit}.fi:not(.vivo) [data-b="tavolo"]{display:none}   /* senza il gioco degli sguardi la frase non serve */

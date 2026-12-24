@@ -1,0 +1,11 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:,"><title>Il film, da solo</title>
+<style>@font-face{font-family:"Schibsted Grotesk";src:url(font.woff2) format("woff2");font-weight:400 900;font-display:block}html{background:#050505}body{margin:0;font-family:"Schibsted Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}.nero{height:100svh;background:#000}</style>
+<link rel="stylesheet" href="film.css"><link rel="stylesheet" href="parole-flames.css"></head><body>
+<script type="module">
+// ?prima = sopra il film c'e' una schermata di niente, come se ci fosse l'apertura (il film parte quando ci arrivi)
+import { creaFilm } from './film.js'; const q = new URLSearchParams(location.search); history.scrollRestoration = 'manual';
+const pezzo = (await (await fetch('pezzo.html')).text()).replaceAll('{{FILM}}', ''); document.body.insertAdjacentHTML('beforeend', (q.has('prima') ? '<div class="nero"></div>' : '') + pezzo + '<div class="nero"></div>');
+const sez = document.querySelector('#film'), f = creaFilm(sez, { base: './', daSola: true, alFine: () => { window.fine = performance.now(); }, allaScena: (k, n) => { (window.giro ??= []).push([Math.round(performance.now()), n]); } });
+if (f.dentro) { const { paroleFlames } = await import('./parole-flames.js'); paroleFlames(sez, f.dentro); }
+window.film = f.dentro ? Object.assign(f.dentro, { api: f }) : { api: f };
+</script></body></html>
