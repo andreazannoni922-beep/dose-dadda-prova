@@ -78,7 +78,7 @@ void main(){
   vec2 bp = vec2(v.x * uRes.x / uRes.y, v.y) * 2.4;
   float field = fbm(bp + vec2(0., -uTime * .12)) * .9 + noise(bp * 9. + uTime) * .1;
   float bth = uBurn < .001 ? -1. : mix(.16, .86, uBurn);   // il rumore sta circa fra .2 e .8: la bruciatura usa tutta la corsa
-  float rimZone = smoothstep(bth + .09, bth, field);
+  float rimZone = smoothstep(bth + .09, bth, field) * smoothstep(bth - .05, bth, field);          // solo sul bordo che brucia: dietro, la scena vera resta dritta
   uv += (vec2(noise(bp * 6. + uTime * 2.), noise(bp * 6. - uTime * 2.)) - .5) * rimZone * .018 * step(.001, uBurn);   // aria calda sul fronte
 
   vec2 vuv = cover(uv);
@@ -93,6 +93,9 @@ void main(){
   float gy = (tl + 2. * tc + tr) - (bl + 2. * bc + br);
   float e = smoothstep(.22, .62, length(vec2(gx, gy)) * uEdgeK);
   e *= .78 + .44 * hash(floor(p / 6.) + floor(uTime * 12.) * .37);   // brace: i contorni sfarfallano
+
+  // niente contorni rossi sulla pelle (occhi e palpebre): la tinta si legge dalla cella, che è già sfocata
+  { vec3 pc = texture2D(uCells, uv).rgb; float mx = max(pc.r, .001), pelle = smoothstep(.36, .5, pc.g / mx) * smoothstep(.93, .82, pc.g / mx) * smoothstep(.2, .32, pc.b / mx) * smoothstep(.88, .72, pc.b / mx) * smoothstep(.1, .25, pc.r); e *= 1. - pelle * .9; }
 
   // raster a rombi sulle celle (Undr Drift), con la curva B/N contrastata
   vec2 cc = uv * uGrid, cell = floor(cc), local = fract(cc) - .5;
@@ -115,7 +118,8 @@ void main(){
   float m = texture2D(uTrail, v).r * uTorch;
   float th = .40 + (noise(p / 22. + uTime * 1.6) - .5) * .09;
   float a = smoothstep(th, th + .06, m);
-  float ring = smoothstep(th - .08, th, m) * (1. - a);
+  vec2 pt = 3. / uRes; float gm = length(vec2(texture2D(uTrail, v + vec2(pt.x, 0.)).r - texture2D(uTrail, v - vec2(pt.x, 0.)).r, texture2D(uTrail, v + vec2(0., pt.y)).r - texture2D(uTrail, v - vec2(0., pt.y)).r)) * uTorch / 6.;
+  float ring = smoothstep(9. * uScale, 0., max(th - m, 0.) / max(gm, .0004)) * smoothstep(.0008, .002, gm) * (1. - a);          // filo sottile: dove la torcia si spegne non resta una macchia rossa
   col = mix(col, orig * 1.06, a);
   col = mix(col, RED * 1.25, ring * .95);
 
@@ -209,8 +213,8 @@ export function startBrace({ canvas, video, onCut, film: altro = null, giro = nu
   }
   resize(); addEventListener('resize', resize);
 
-  function paint(x, y, now, speed) {
-    const k = trail.width / W, r = Math.max(W, H) * .055 * (1 + Math.min(speed / 45, 1) * .7) * k;
+  function paint(x, y, now, speed, raggio = 0) {
+    const k = trail.width / W, r = raggio ? raggio * k : Math.max(W, H) * .055 * (1 + Math.min(speed / 45, 1) * .7) * k;
     const x1 = x * k, y1 = y * k, x0 = torch.px ?? x1, y0 = torch.py ?? y1;
     const steps = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / (r * .35)));
     for (let i = 1; i <= steps; i++) {
@@ -238,11 +242,11 @@ export function startBrace({ canvas, video, onCut, film: altro = null, giro = nu
     if (now - torch.last > 2600) {
       if (now - torch.last < 2700) { torch.px = null; torch.py = null; }
       const s = t * .32;
-      const g = giro?.(t, W, H);
+      const g = giro?.(t, W, H, lastShot, video.currentTime % film.dur - film.cuts[Math.max(0, lastShot)]);
       const x = g ? g[0] : W * (.5 + .26 * Math.sin(s * 1.3) + .06 * Math.sin(s * 3.1));
       const y = g ? g[1] : H * (.52 + .18 * Math.sin(s * 1.9 + 1.2));
       if (g && torch.px != null && Math.hypot(x * trail.width / W - torch.px, y * trail.height / H - torch.py) > trail.width * .12) { torch.px = torch.py = null; }          // da un viso all'altro la torcia si spegne e si riaccende, non striscia
-      paint(x, y, now, 8);
+      paint(x, y, now, g ? 0 : 8, g?.[2]);
     }
     for (const s of torch.sparks) { s.x += s.vx; s.y += s.vy; s.vy -= .02; s.life -= .022;
       tc.fillStyle = `rgba(255,255,255,${Math.max(0, s.life) * .9})`; tc.beginPath(); tc.arc(s.x, s.y, s.r, 0, Math.PI * 2); tc.fill(); }
@@ -260,7 +264,7 @@ export function startBrace({ canvas, video, onCut, film: altro = null, giro = nu
   function where() {
     const vt = video.currentTime % film.dur;
     let shot = 0; for (let i = 0; i < film.cuts.length; i++) if (vt >= film.cuts[i]) shot = i;
-    if (shot !== lastShot) { if (lastShot !== -1 || shot > 0) onCut?.(shot); lastShot = shot; }
+    if (shot !== lastShot) { if (giro) { tc.fillStyle = '#000'; tc.fillRect(0, 0, trail.width, trail.height); torch.px = torch.py = null; } if (lastShot !== -1 || shot > 0) onCut?.(shot); lastShot = shot; }
     return { shot, inShot: vt - film.cuts[shot] };
   }
   video.addEventListener('timeupdate', where);

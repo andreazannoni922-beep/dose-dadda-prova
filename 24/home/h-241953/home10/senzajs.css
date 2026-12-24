@@ -1,0 +1,7 @@
+/* senza JavaScript: le due sezioni nuove una sotto l'altra, con tutte le parole in vista */
+.in{opacity:1;translate:none;filter:none}.rise{clip-path:none;translate:none}
+.hero{height:200svh}.hero .stage{position:relative;height:200svh}.film,.src{display:none}
+.film-p{bottom:auto;height:100svh}.scrim.tl{height:100svh}.scrim.b{bottom:100svh;height:62svh}.du{bottom:calc(100svh + 24px)}
+.sr2{top:100svh;visibility:visible;--rv:1;--fe-h:min(92svh,56vw);--fe-x:max(var(--gut),3.5vw);--ce-x:calc(min(92svh,56vw)*.344 + 9vw);--ce-y:36svh;--se-h:min(3.9vw,8svh)}
+#serate{height:100svh}.palco-txt{opacity:1;translate:none;bottom:40svh}
+@media(max-width:760px),(max-aspect-ratio:9/10){.sr2{--fe-h:min(62svh,120vw);--fe-w:calc(min(62svh,120vw)*.344 + 8px);--fe-x:8px;--ce-x:16px;--ce-y:46svh;--se-h:min(8vw,6svh)}}
