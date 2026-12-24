@@ -21,7 +21,7 @@ const DENTRO = `<div class="ap-s-scena"></div><p class="ap-s-qui" aria-hidden="t
  * restituisce { apri, chiudi, prepara, passo(t, stampa) → vero se guida lei la striscia, aperta, posti, stato, distruggi }
  */
 export function creaPlatea(sezione, { stampa, mano, manifesto, primo, dati, calma, signal }) {
-  const D = document, el = D.createElement('div'); el.className = 'ap-sala'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'ap-s-h'); el.innerHTML = DENTRO; el.inert = true; D.body.append(el);
+  const D = document, el = D.createElement('div'); el.className = 'ap-sala'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'ap-s-h'); el.innerHTML = DENTRO; el.tabIndex = -1; el.inert = true; D.body.append(el);
   const $ = (s) => el.querySelector(s), scena = $('.ap-s-scena'), qui = $('.ap-s-qui'), testi = $('.ap-s-testi'), h2 = $('.ap-s-h'), nome = $('.ap-s-nome'), nota = $('.ap-s-nota'), piu = $('.ap-s-piu'), torna = $('.ap-s-torna'), sF = $('.ap-s-f'), sN = $('.ap-s-n'), voce = $('.ap-s-dice'), bottone = sezione.querySelector('.ap-scegli'), pezzi = [sezione.querySelector('.ap-stampa'), sezione.querySelector('.ap-testi')], caduta = pezzi[1], tinta = D.querySelector('meta[name=theme-color]');
   for (const s of ['.ap-quando', '.ap-prezzo']) $('.ap-s-info').append(sezione.querySelector(s).cloneNode(true)); $('.ap-atti').append(sezione.querySelector('.ap-atti a').cloneNode(true));
   for (const f in FILE) sF.add(new Option(f, f));
@@ -44,12 +44,12 @@ export function creaPlatea(sezione, { stampa, mano, manifesto, primo, dati, calm
   const avvisa = (n, detail) => sezione.dispatchEvent(new CustomEvent(n, { bubbles: true, detail })), passa = (s) => { S.stato = s; el.dataset.stato = s; avvisa('ap-stato', { stato: s, aperta: s !== 'chiusa' }); };
 
   /* ── la sala: si prepara una volta, da ferma, a pezzetti ── */
-  const sanno = () => { const s = sezione.querySelector('.ap-let-2'), b = s.viewBox.baseVal; return { w: b.width, h: b.height, tracciati: [...s.querySelectorAll('path')].map((p) => [...(p.getAttribute('transform') || '').match(/-?[\d.]+/g).map(Number), p.getAttribute('d')]) }; };
+  const lettere = ((s) => ({ w: s.viewBox.baseVal.width, h: s.viewBox.baseVal.height, tracciati: [...s.querySelectorAll('path')].map((p) => [...(p.getAttribute('transform') || '').match(/-?[\d.]+/g).map(Number), p.getAttribute('d')]) }))(sezione.querySelector('.ap-let-2'));
   function prepara() {
     return carico ||= (async () => {
       const piccolo = Math.min(innerWidth, innerHeight) < 600; tela = D.createElement('canvas'); tela.className = 'ap-s-tela'; tela.setAttribute('role', 'img'); tela.setAttribute('aria-label', 'La platea del Teatro Carani con le poltrone e lo schermo sul palco'); scena.replaceChildren(tela);
       const { creaSala } = await import('./sala.js'); if (signal.aborted) return null;
-      const Q = await creaSala(tela, { dati, piccolo, calma, lettere: sanno(), suSopra: (n, sola) => { S.sopra = n; S.sola = sola; tela.style.cursor = n && !sola ? 'pointer' : ''; }, suScelto: (v) => scelto(v), suArrivo: () => {}, suZona: (si) => { if (S.zona !== si) { S.zona = si; scrivi(); } }, suPasso: segui });
+      const Q = await creaSala(tela, { dati, piccolo, calma, lettere, suSopra: (n, sola) => { S.sopra = n; S.sola = sola; tela.style.cursor = n && !sola ? 'pointer' : ''; }, suScelto: (v) => scelto(v), suArrivo: () => {}, suZona: (si) => { if (S.zona !== si) { S.zona = si; scrivi(); } }, suPasso: segui });
       tela.addEventListener('webglcontextlost', (e) => { e.preventDefault(); persa(); }, { once: true });
       if (primo) { const i = new Image(); i.crossOrigin = 'anonymous'; i.src = primo(); await i.decode().then(() => { immagine = i; Q.film(i); }).catch(() => {}); } componi(Q); Q.inizio(); await Q.scalda(); if (signal.aborted) { Q.distruggi(); return null; } P = Q; misura(); return Q;
     })().catch((e) => { console.warn('sala', e); rotta = true; el.classList.add('ap-senza'); scrivi(); return null; });
@@ -77,7 +77,7 @@ export function creaPlatea(sezione, { stampa, mano, manifesto, primo, dati, calm
     // il manifesto passa davanti alla sala: stesso posto, stesse misure
     const c = getComputedStyle(sezione), r = el.getBoundingClientRect(), q = sezione.getBoundingClientRect(); foglio = D.createElement('div'); foglio.className = 'ap ap-s-foglio' + (sezione.classList.contains('ap-viva') ? ' ap-viva' : ''); foglio.inert = true; foglio.style.cssText = `top:${q.top - r.top}px;height:${q.height}px;--su:${c.getPropertyValue('--su') || '0px'};--giu:${c.getPropertyValue('--giu') || '0px'}`; foglio.append(...pezzi); el.append(foglio);
     const o = caduta.getBoundingClientRect(); caduta.style.transformOrigin = `${m.left + m.W / 2 - o.left}px ${m.top + m.H - o.top}px`; el.classList.add('ap-aperta'); el.inert = false; tolti = [...D.body.children].filter((x) => x !== el && x !== prova && !x.inert && !/^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test(x.tagName) && !x.matches('.top')); tolti.forEach((x) => { x.inert = true; });
-    if (tinta) { tintaPrima = tinta.content; tinta.content = '#0a0706'; } if (!S.link) { history.pushState({ ...history.state, apSala: 1 }, ''); spinta = true; } stampa.presta(true); scrivi(); h2.focus({ preventScroll: true });
+    if (tinta) { tintaPrima = tinta.content; tinta.content = '#0a0706'; } if (!S.link) { history.pushState({ ...history.state, apSala: 1 }, ''); spinta = true; } stampa.presta(true); scrivi(); el.focus({ preventScroll: true });
     // se la sala non è ancora pronta si resta sui colori veri del manifesto, poi si prosegue: niente caricamenti da guardare
     const poi = () => carico.then((Q) => { if (S.stato === 'chiusa' || S.stato === 'chiude') return; if (!Q) return via(); accendi(Q); stampa.fogli.sotto = 0; requestAnimationFrame(() => { via(); parte(Q); }); });
     if (viva) gesto = { verso: 1, W: m.W, H: m.H, fine: () => { if (S.stato === 'apre') aperto(); if (P && stampa.fogli.sotto === 0) via(); else poi(); } }; else { via(); aperto(); if (P) { accendi(P); parte(P); } else poi(); }

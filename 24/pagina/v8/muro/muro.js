@@ -41,7 +41,7 @@ export function creaMuro(cont, { fermo = matchMedia('(prefers-reduced-motion: re
     if (spinto !== i) { M[i].style.transformOrigin = tela.style.transformOrigin = `${T.cx.toFixed(1)}px ${T.cy.toFixed(1)}px`; spinto = i; } M[i].style.transform = tela.style.transform = `scale(${z.toFixed(4)})`;
   }
   // il taglio del prossimo strappo si prepara a pagina ferma; la prima volta si fa anche un disegno a vuoto, così la scheda video è già pronta
-  let caldo = false; function scalda(a) { const T = taglio(a); if (caldo || !carta || !pulita) return; caldo = true; T.posa(.1); T.poligono(); carta.stacca({ x: -900, y: 0 }, T.u, T.col); carta.disegna(T, 0); T.posa(.5); T.poligono(); carta.disegna(T, 0); carta.svuota(); carta.pulisci(); }
+  const caldi = new Set(); function scalda(a) { const T = taglio(a), tipo = M[a].dataset.strappo || ''; if (caldi.has(tipo) || !carta || !pulita) return; caldi.add(tipo); T.posa(.1); T.poligono(); carta.stacca({ x: -900, y: 0 }, T.u, T.col); carta.disegna(T, 0); T.posa(.5); T.poligono(); carta.disegna(T, 0); carta.svuota(); carta.pulisci(); }
   const est = (t) => 1 - Math.pow(1 - t, 3);
   function giro(t) {
     raf = 0; if (!vivo) return; const dt = Math.min(50, t - t0 || 16); t0 = t; const y = leggi(), g = daY(y);
@@ -63,5 +63,5 @@ export function creaMuro(cont, { fermo = matchMedia('(prefers-reduced-motion: re
   const alFuoco = (e) => { const m = e.target.closest('.mf'); if (m && m.dataset.mu !== 'sopra') { palco.scrollTop = 0; vai(m.id); } };      // il tasto Tab entra in un manifesto coperto: il muro ci va
   const alClic = (e) => { const a = e.target.closest('a[href^="#"]'), id = a && a.getAttribute('href').slice(1); if (id && noto(id) >= 0 && !e.defaultPrevented) { e.preventDefault(); vai(id); } };
   const oss = new ResizeObserver(misura); oss.observe(palco); addEventListener('scroll', sveglia, { passive: true }); palco.addEventListener('focusin', alFuoco); addEventListener('click', alClic); misura(); y0 = leggi(); q = Math.round(daY(y0)); mostra(q, q + 1, 0); sveglia();
-  return { vai, stato: () => ({ ...stato, id: M[stato.attivo]?.id || null }), distruggi() { vivo = false; oss.disconnect(); removeEventListener('scroll', sveglia); removeEventListener('click', alClic); palco.removeEventListener('focusin', alFuoco); carta?.distruggi(); tela.remove(); cont.classList.remove('mu-vivo', 'mu-finito'); document.documentElement.style.backgroundColor = ''; delete document.documentElement.dataset.mf; M.forEach((m) => { m.style.clipPath = ''; delete m.dataset.mu; }); } };
+  return { vai, stato: () => ({ ...stato, id: M[stato.attivo]?.id || null }), distruggi() { vivo = false; oss.disconnect(); removeEventListener('scroll', sveglia); removeEventListener('click', alClic); palco.removeEventListener('focusin', alFuoco); carta?.distruggi(); tela.remove(); cont.classList.remove('mu-vivo', 'mu-finito'); document.documentElement.style.backgroundColor = ''; delete document.documentElement.dataset.mf; M.forEach((m) => { m.style.clipPath = m.style.transform = ''; delete m.dataset.mu; }); } };
 }

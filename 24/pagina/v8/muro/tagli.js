@@ -132,7 +132,7 @@ function sfonda(T, r) {
     for (const lato of [-1, 1]) { const nx = c.s * lato, ny = -c.c * lato, lu = nx * LUCE[0] + ny * LUCE[1]; let prima = null; for (let i = 0; i <= N; i++) { const k = i / N, R = c.R - 3 + (l + 3) * k, g = w * (1 - k) * .5, q = punto(c, R, lato * g), h = 7 * (1 - k) * (1 - k) + 1.2, ora = [q[0], q[1], R, h]; if (prima) { const s = (a, D) => v(a[0] + nx * D, a[1] + ny * D, D, a[2], c.sm % 97, lu, a[3]); s(prima, -den); s(ora, -den); s(prima, fuo); s(prima, fuo); s(ora, -den); s(ora, fuo); } prima = ora; } }
   });
   // prima di cedere il manifesto viene spinto verso chi guarda, poi torna giù
-  T.spinta = (p) => 1 + .075 * li(p / .085) * (1 - li((p - .1) / .3));
+  T.spinta = (p) => 1 + (tel ? .045 : .075) * li(p / .085) * (1 - li((p - .1) / .3));
   // i pezzi del centro volano via verso chi guarda
   const quanti = tel ? 2 : 4, volo = [...Array(quanti)].map((_, i) => ({ p: mix(.1, .19, i / quanti), th: via + (i + r() * .7) * PI2 / quanti, v: mix(.8, 1.35, r()), z: mix(900, 2300, r()), l: mix(.6, 1.2, r()) }));
   T.brandelli = (p0, p1, stacca) => volo.forEach((b) => { const c = Math.cos(b.th), s = Math.sin(b.th), R = Math.min(W, H) * .17; if (p0 < b.p && p1 >= b.p) stacca({ x: cx + c * R, y: cy + s * R, vx: c * 1150 * b.v * u, vy: s * 1150 * b.v * u - 320 * u, vz: b.z * u, l: b.l }); });

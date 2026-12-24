@@ -5,6 +5,7 @@ const $ = (s) => document.querySelector(s), root = document.documentElement, TIN
 export function creaSerata({ fermo = matchMedia('(prefers-reduced-motion:reduce)').matches } = {}) {
   const muro = $('#muro'), casaOc = $('#m-oc'), barra = $('#barra'), dopo = $('.mu-dopo'), cima = $('meta[name=theme-color]'), P = {}, avvisa = (n) => (e) => { console.warn(n, e); root.classList.add('senza-' + n); };
   P.storia = creaStoria(muro, { muro: true });
+  for (const v of P.storia.vive) { v.sez.addEventListener('mf-strappo', () => v.s?.pausa()); v.sez.addEventListener('mf-intero', () => v.s?.accendi()); }          // mentre il manifesto si rompe la figura sta ferma: è carta
   casaOc.addEventListener('mf-vista', () => { try { P.apertura ? P.apertura.parti() : P.apertura = creaAperturaManifesto($('#oc'), { subito: scrollY > 40 || !!location.hash }); } catch (e) { avvisa('apertura')(e); } }); casaOc.addEventListener('mf-via', () => P.apertura?.ferma());
 
   // i pezzi dopo il muro si caricano quando mancano una schermata e mezza
