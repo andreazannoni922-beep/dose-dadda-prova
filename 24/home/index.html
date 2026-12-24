@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="it">
+<head>
+<base href="h-241802/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#0e0b0a">
+<link rel="preload" href="assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Schibsted Grotesk (OFL), variabile 400–900, in locale: niente cambio di carattere all'apertura */
+@font-face { font-family: "Schibsted Grotesk"; font-style: normal; font-weight: 400 900; font-display: block; src: url(assets/fonts/schibsted-grotesk-latin.woff2) format("woff2"); }
+html { background: #0e0b0a; }
+</style>
+
+<script type="importmap">{"imports":{"three":"./js/vendor/three/build/three.module.js","three/addons/":"./js/vendor/three/examples/jsm/"}}</script>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="home10/home.css">
+<!-- /head -->
+<!-- seo -->
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Flames">
+<meta name="application-name" content="Flames Festival">
+<title>Flames Festival Sassuolo · musica e sport a ingresso libero</title>
+<meta name="description" content="Flames Festival è il festival gratuito di musica e sport di Sassuolo. Nel 2026 quattro serate in pista e 25.000 persone. Il 2027 è in arrivo: seguici.">
+<!-- /seo -->
+<style>
+/* solo per la home */
+</style>
+</head>
+<body>
+<header class="sr"><h1>Flames Festival · Sassuolo · il 2027 è in arrivo</h1></header>
+
+<!-- top -->
+<div class="top">
+  <a aria-label="Flames Festival, home" class="brand" href="../">
+    <img src="assets/logo-flames.png" alt="Flames Festival" width="400" height="200">
+  </a>
+  <button class="menu-b" id="menuB" aria-expanded="false" aria-controls="menu">Menu <i aria-hidden="true"></i></button>
+</div>
+<!-- /top -->
+
+<main>
+  <section class="hero" id="hero" aria-labelledby="duo-t">
+    <div class="stage" id="stage">
+      <picture class="film-p" id="filmP"><source media="(max-aspect-ratio:1/1)" srcset="home10/duo-tel.webp"><img src="home10/duo-pc.webp" alt="Riccardo Dose e Dadda sul palco, davanti al ledwall del Flames Festival" width="1280" height="720" fetchpriority="high"></picture>
+      <canvas class="film" id="film" aria-hidden="true"></canvas>
+      <video class="src" id="src" muted playsinline loop preload="auto" crossorigin="anonymous"></video>
+      <div class="scrim tl"></div><div class="scrim b"></div>
+      <div class="du out" id="duo">
+        <h2 class="in" id="duo-t"><span class="sr">Dose e Dadda</span><svg class="du-let du-let1" viewBox="0 0 9122 711" aria-hidden="true"><path transform="translate(-20 700)" d="M20 0L400 0C640 0 800 -140 800 -350C800 -560 640 -700 400 -700L20 -700Z M160 -140L160 -560L377 -560C547 -560 660 -476 660 -350C660 -224 547 -140 378 -140ZM1032 -350C1032 -476 1146 -560 1317 -560C1488 -560 1602 -476 1602 -350C1602 -224 1488 -140 1317 -140C1146 -140 1032 -224 1032 -350Z M892 -350C892 -140 1062 0 1317 0C1572 0 1742 -140 1742 -350C1742 -560 1572 -700 1317 -700C1062 -700 892 -560 892 -350ZM1996 -489C1996 -531 2074 -560 2185 -560C2310 -560 2418 -523 2458 -467L2586 -534C2526 -634 2372 -700 2197 -700C1994 -700 1856 -611 1856 -479C1856 -205 2446 -329 2446 -216C2446 -172 2358 -142 2227 -142C2111 -142 2006 -179 1964 -235L1836 -168C1898 -68 2057 -2 2236 -2C2444 -2 2586 -92 2586 -225C2586 -495 1996 -372 1996 -489ZM2676 0L3376 0L3376 -140L2816 -140L2816 -280L3326 -280L3326 -420L2816 -420L2816 -560L3376 -560L3376 -700L2676 -700ZM4068 -160C4052 -141 4023 -129 3992 -129C3948 -129 3920 -153 3920 -205C3920 -225 3924 -258 3960 -274Z M4201 3L4385 3L4257 -146C4315 -193 4360 -261 4369 -316L4231 -340C4227 -305 4207 -267 4180 -245L4072 -364C4016 -426 3979 -466 3979 -504C3979 -542 4015 -560 4070 -560C4151 -560 4203 -520 4203 -459L4342 -476C4342 -610 4234 -700 4077 -700C3933 -700 3839 -624 3839 -509C3839 -460 3856 -409 3881 -384C3808 -360 3780 -284 3780 -204C3780 -70 3860 11 3984 11C4051 11 4119 -13 4153 -48Z"/><path transform="translate(4731 -300)" d="M-28 1000L352 1000C592 1000 752 860 752 650C752 440 592 300 352 300L-28 300Z M112 860L112 440L329 440C499 440 612 524 612 650C612 776 499 860 330 860ZM844 1000L1001 1000L1091 820L1454 820L1544 1000L1701 1000L1351 300L1194 300Z M1161 680L1273 457L1384 680ZM1788 1000L2168 1000C2408 1000 2568 860 2568 650C2568 440 2408 300 2168 300L1788 300Z M1928 860L1928 440L2145 440C2315 440 2428 524 2428 650C2428 776 2315 860 2146 860ZM2660 1000L3040 1000C3280 1000 3440 860 3440 650C3440 440 3280 300 3040 300L2660 300Z M2800 860L2800 440L3017 440C3187 440 3300 524 3300 650C3300 776 3187 860 3018 860ZM3532 1000L3689 1000L3779 820L4142 820L4232 1000L4389 1000L4039 300L3882 300Z M3849 680L3961 457L4072 680Z"/></svg><svg class="du-let du-let2" viewBox="0 0 4417 1512" aria-hidden="true"><path transform="translate(28 700)" d="M20 0L400 0C640 0 800 -140 800 -350C800 -560 640 -700 400 -700L20 -700Z M160 -140L160 -560L377 -560C547 -560 660 -476 660 -350C660 -224 547 -140 378 -140ZM1032 -350C1032 -476 1146 -560 1317 -560C1488 -560 1602 -476 1602 -350C1602 -224 1488 -140 1317 -140C1146 -140 1032 -224 1032 -350Z M892 -350C892 -140 1062 0 1317 0C1572 0 1742 -140 1742 -350C1742 -560 1572 -700 1317 -700C1062 -700 892 -560 892 -350ZM1996 -489C1996 -531 2074 -560 2185 -560C2310 -560 2418 -523 2458 -467L2586 -534C2526 -634 2372 -700 2197 -700C1994 -700 1856 -611 1856 -479C1856 -205 2446 -329 2446 -216C2446 -172 2358 -142 2227 -142C2111 -142 2006 -179 1964 -235L1836 -168C1898 -68 2057 -2 2236 -2C2444 -2 2586 -92 2586 -225C2586 -495 1996 -372 1996 -489ZM2676 0L3376 0L3376 -140L2816 -140L2816 -280L3326 -280L3326 -420L2816 -420L2816 -560L3376 -560L3376 -700L2676 -700ZM4068 -160C4052 -141 4023 -129 3992 -129C3948 -129 3920 -153 3920 -205C3920 -225 3924 -258 3960 -274Z M4201 3L4385 3L4257 -146C4315 -193 4360 -261 4369 -316L4231 -340C4227 -305 4207 -267 4180 -245L4072 -364C4016 -426 3979 -466 3979 -504C3979 -542 4015 -560 4070 -560C4151 -560 4203 -520 4203 -459L4342 -476C4342 -610 4234 -700 4077 -700C3933 -700 3839 -624 3839 -509C3839 -460 3856 -409 3881 -384C3808 -360 3780 -284 3780 -204C3780 -70 3860 11 3984 11C4051 11 4119 -13 4153 -48Z"/><path transform="translate(28 512)" d="M-28 1000L352 1000C592 1000 752 860 752 650C752 440 592 300 352 300L-28 300Z M112 860L112 440L329 440C499 440 612 524 612 650C612 776 499 860 330 860ZM844 1000L1001 1000L1091 820L1454 820L1544 1000L1701 1000L1351 300L1194 300Z M1161 680L1273 457L1384 680ZM1788 1000L2168 1000C2408 1000 2568 860 2568 650C2568 440 2408 300 2168 300L1788 300Z M1928 860L1928 440L2145 440C2315 440 2428 524 2428 650C2428 776 2315 860 2146 860ZM2660 1000L3040 1000C3280 1000 3440 860 3440 650C3440 440 3280 300 3040 300L2660 300Z M2800 860L2800 440L3017 440C3187 440 3300 524 3300 650C3300 776 3187 860 3018 860ZM3532 1000L3689 1000L3779 820L4142 820L4232 1000L4389 1000L4039 300L3882 300Z M3849 680L3961 457L4072 680Z"/></svg></h2>
+        <div class="du-r">
+          <p class="du-s in" style="--d:.1s">La storia<br> senza filtri.</p>
+          <p class="du-q in" style="--d:.18s">Giovedì 28 gennaio 2027, ore 21:00<br>Teatro Carani, Sassuolo</p>
+          <p class="du-a in" style="--d:.26s"><a class="se-b" href="../../pagina/" data-pagina>Scopri la serata</a></p>
+        </div>
+      </div>
+      <div class="sr2" id="serata">
+        <img class="se-fede" id="fede" src="home10/fede.webp" srcset="home10/fede-tel.webp 309w, home10/fede.webp 572w" sizes="(max-width:760px) 32vw, 32svh" width="572" height="1664" alt="Fede Salva sul palco, con le domande in mano" loading="lazy" decoding="async">
+        <div class="se-t">
+          <h2><span>Le domande <br>le fa</span> <span>Fede Salva.</span></h2>
+          <div class="se-d">
+            <p class="fill" id="fill"><span class="fr">Giovedì 28 gennaio 2027, ore&nbsp;21:00.</span> <span class="fr">Teatro Carani, Sassuolo.</span> <span class="fr">Platea 30&nbsp;€ + 3&nbsp;€ di commissione online.</span></p>
+            <div class="se-a"><a class="se-b" href="../../pagina/#posti" data-pagina>Scegli il posto</a><a class="se-b se-b2" href="https://www.vivaticket.com/it/ticket/la-storia-senza-filtri-dose-e-dadda/329562" target="_blank" rel="noopener" aria-label="Prendi il biglietto. Si apre Vivaticket in una nuova scheda">Prendi il biglietto</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IL PALCO IN 3D: il palco del Flames ricostruito in Three.js. Lo scroll porta la camera dal fondo del pubblico,
+       sopra le mani alzate e dentro i fasci di luce, fino dentro il ledwall, che mostra il video vero e poi "25.000". -->
+  <section class="palco" id="serate" aria-label="Flames Festival 2026: 25.000 persone in quattro serate">
+    <div class="palco-st">
+      <canvas class="palco-fx" id="palcoFx" aria-hidden="true"></canvas>
+      <p class="palco-k" id="palcoK1">La pista di atletica,<br>una sera di giugno.</p>
+      <div class="palco-txt" id="palcoTxt">
+        <p class="sr">25.000 persone in quattro serate, a ingresso libero.</p>
+        <p class="tot-s">Quattro serate,<br>tutte gratis.</p>
+        <p class="tot-d">25–28 giugno 2026 · pista di atletica, Sassuolo</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- OSPITI 2026: nomi interi in una grande lista, la foto rosso e nero accanto cambia quando un nome arriva al centro -->
+  <section class="osp" id="ospiti" aria-label="Ospiti 2026">
+    <h2 class="big rise">Sul palco<br>nel 2026</h2>
+    <div class="osp-grid">
+      <div class="osp-stage">
+        <div class="osp-frame" id="ospFrame">
+          <figure data-i="0" class="on"><img src="assets/img/artisti/fred-de-palma.webp" alt="Fred De Palma"></figure>
+          <figure data-i="1"><img src="assets/img/artisti/g-mineiro.webp" alt="G.Mineiro"></figure>
+          <figure data-i="2"><img src="assets/img/foto/s31.webp" alt="DJ set anni 90 al Flames Festival 2026" style="object-position: 50% 42%"></figure>
+          <figure data-i="3"><img src="assets/img/artisti/mambo-losco.webp" alt="Mambolosco"></figure>
+          <figure data-i="4"><img src="assets/img/artisti/latrelle.webp" alt="Latrelle"></figure>
+          <figure data-i="5"><img src="assets/img/cut/papav.webp" alt="Papa V"></figure>
+        </div>
+      </div>
+      <ol class="osp-list" id="ospList">
+        <li data-i="0" class="on"><span class="nm2">Fred De Palma</span><span class="when">Gio 25.06 · 7.000 persone</span></li>
+        <li data-i="1"><span class="nm2">G.Mineiro</span><span class="when">Gio 25.06 · con Fred De Palma</span></li>
+        <li data-i="2"><span class="nm2">DJ set anni 90</span><span class="when">Ven 26.06 · 3.000 persone</span></li>
+        <li data-i="3"><span class="nm2">Mambolosco</span><span class="when">Sab 27.06 · 9.000 persone</span></li>
+        <li data-i="4"><span class="nm2">Latrelle</span><span class="when">Sab 27.06 · con Mambolosco</span></li>
+        <li data-i="5"><span class="nm2">Papa V</span><span class="when">Dom 28.06 · 6.000 persone</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- IN BREVE: tre frasi di fatti, quelle che Google e le AI citano quando qualcuno chiede cos'è Flames -->
+  <section class="breve" aria-labelledby="breveT">
+    <h2 class="breve-t rise" id="breveT">In breve</h2>
+    <div class="breve-txt">
+      <p>Flames Festival è il festival gratuito di musica e sport di Sassuolo. Lo organizza Flames A.P.S. A.S.D., un'associazione di ragazzi di Sassuolo e Formigine nata nel 2022 con un torneo di calcio, la Flames Cup.</p>
+      <p>Nel 2026 il festival si è tenuto dal 25 al 28 giugno alla pista di atletica di Piazza Falcone e Borsellino, con il sostegno del Comune di Sassuolo: quattro serate a ingresso libero, 25.000 persone. Sul palco Fred De Palma, G.Mineiro, un DJ set anni 90, Mambolosco, Latrelle e Papa V.</p>
+      <p>Il 2027 è in arrivo.</p>
+    </div>
+  </section>
+
+  <!-- SPONSOR: i loghi dei partner in una fascia color carta che scorre in loop (tools/sponsor.py la genera da partner.html) -->
+  <!-- sponsor -->
+<section class="spons" aria-labelledby="spT">
+    <div class="spons-h">
+      <h2 class="big rise" id="spT">Chi ci<br>sostiene.</h2>
+      <a href="https://www.flamesfestival.it/partner">I 33 partner del 2026 <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+    </div>
+    <div class="spons-run">
+      <ul class="spons-track"><li style="--w:134"><img src="assets/img/loghi/officina-grafica.webp" alt="Officina Grafica" loading="lazy" decoding="async"></li><li style="--w:194"><img src="assets/img/loghi/rusticana.webp" alt="Pizzeria Rusticana" loading="lazy" decoding="async"></li><li style="--w:173"><img src="assets/img/loghi/asso.webp" alt="Asso Impianti" loading="lazy" decoding="async"></li><li style="--w:194"><img src="assets/img/loghi/garad.webp" alt="G.A.R.A.D., Iveco" loading="lazy" decoding="async"></li><li style="--w:180"><img src="assets/img/loghi/bartucca.webp" alt="Bartucca" loading="lazy" decoding="async"></li><li style="--w:127"><img src="assets/img/loghi/vittoria.webp" alt="Vittoria Assicurazioni, Andrea Magnani" loading="lazy" decoding="async"></li><li style="--w:102"><img src="assets/img/loghi/am-team.webp" alt="AM Team Assicurazioni" loading="lazy" decoding="async"></li><li style="--w:149"><img src="assets/img/loghi/gp-ricambi.webp" alt="GP Ricambi" loading="lazy" decoding="async"></li><li style="--w:171"><img src="assets/img/loghi/pf.webp" alt="PF Impianti Idraulici" loading="lazy" decoding="async"></li><li style="--w:89"><img src="assets/img/loghi/zini.webp" alt="Sanitaria Zini" loading="lazy" decoding="async"></li><li style="--w:140"><img src="assets/img/loghi/lito.webp" alt="Lito Group" loading="lazy" decoding="async"></li><li style="--w:159"><img src="assets/img/loghi/de-negri.webp" alt="Autoscuola De Negri" loading="lazy" decoding="async"></li><li style="--w:121"><img src="assets/img/loghi/picchio-rosso.webp" alt="Pizzeria Picchio Rosso" loading="lazy" decoding="async"></li><li style="--w:85"><img src="assets/img/loghi/pinguino.webp" alt="Il Pinguino" loading="lazy" decoding="async"></li><li style="--w:145"><img src="assets/img/loghi/cemic.webp" alt="Cemic" loading="lazy" decoding="async"></li><li style="--w:136"><img src="assets/img/loghi/linea-infissi.webp" alt="Linea Infissi" loading="lazy" decoding="async"></li><li style="--w:183"><img src="assets/img/loghi/conad.webp" alt="Conad" loading="lazy" decoding="async"></li><li style="--w:135"><img src="assets/img/loghi/saba.webp" alt="Saba Automation" loading="lazy" decoding="async"></li><li style="--w:173"><img src="assets/img/loghi/edil73.webp" alt="Edil 73" loading="lazy" decoding="async"></li><li style="--w:205"><img src="assets/img/loghi/bottega-pasta.webp" alt="Bottega della Pasta" loading="lazy" decoding="async"></li><li style="--w:121"><img src="assets/img/loghi/gazzotti.webp" alt="Gazzotti" loading="lazy" decoding="async"></li><li style="--w:128"><img src="assets/img/loghi/aragosta.webp" alt="Aragosta" loading="lazy" decoding="async"></li><li style="--w:200"><img src="assets/img/loghi/kerakoll.webp" alt="Kerakoll" loading="lazy" decoding="async"></li><li style="--w:102"><img src="assets/img/loghi/muffler.webp" alt="R.S. Sport Muffler" loading="lazy" decoding="async"></li><li style="--w:102"><img src="assets/img/loghi/pianeta-camper.webp" alt="Pianeta Camper" loading="lazy" decoding="async"></li><li style="--w:135"><img src="assets/img/loghi/debbia.webp" alt="Ottica Debbia" loading="lazy" decoding="async"></li><li style="--w:180"><img src="assets/img/loghi/euromac.webp" alt="Euromac" loading="lazy" decoding="async"></li><li style="--w:88"><img src="assets/img/loghi/avicola.webp" alt="Avicola Emiliana" loading="lazy" decoding="async"></li><li style="--w:119"><img src="assets/img/loghi/annovi.webp" alt="Aldo Annovi" loading="lazy" decoding="async"></li><li style="--w:104"><img src="assets/img/loghi/negresco.webp" alt="Negresco" loading="lazy" decoding="async"></li><li style="--w:196"><img src="assets/img/loghi/cdr.webp" alt="CDR 2" loading="lazy" decoding="async"></li><li style="--w:105"><img src="assets/img/loghi/pata.webp" alt="Pata Snack" loading="lazy" decoding="async"></li><li style="--w:122"><img src="assets/img/loghi/maneggio.webp" alt="Circolo Ippico M'Arena" loading="lazy" decoding="async"></li></ul>
+      <ul class="spons-track" aria-hidden="true"><li style="--w:134"><img src="assets/img/loghi/officina-grafica.webp" alt="" data-alt="Officina Grafica" loading="lazy" decoding="async"></li><li style="--w:194"><img src="assets/img/loghi/rusticana.webp" alt="" data-alt="Pizzeria Rusticana" loading="lazy" decoding="async"></li><li style="--w:173"><img src="assets/img/loghi/asso.webp" alt="" data-alt="Asso Impianti" loading="lazy" decoding="async"></li><li style="--w:194"><img src="assets/img/loghi/garad.webp" alt="" data-alt="G.A.R.A.D., Iveco" loading="lazy" decoding="async"></li><li style="--w:180"><img src="assets/img/loghi/bartucca.webp" alt="" data-alt="Bartucca" loading="lazy" decoding="async"></li><li style="--w:127"><img src="assets/img/loghi/vittoria.webp" alt="" data-alt="Vittoria Assicurazioni, Andrea Magnani" loading="lazy" decoding="async"></li><li style="--w:102"><img src="assets/img/loghi/am-team.webp" alt="" data-alt="AM Team Assicurazioni" loading="lazy" decoding="async"></li><li style="--w:149"><img src="assets/img/loghi/gp-ricambi.webp" alt="" data-alt="GP Ricambi" loading="lazy" decoding="async"></li><li style="--w:171"><img src="assets/img/loghi/pf.webp" alt="" data-alt="PF Impianti Idraulici" loading="lazy" decoding="async"></li><li style="--w:89"><img src="assets/img/loghi/zini.webp" alt="" data-alt="Sanitaria Zini" loading="lazy" decoding="async"></li><li style="--w:140"><img src="assets/img/loghi/lito.webp" alt="" data-alt="Lito Group" loading="lazy" decoding="async"></li><li style="--w:159"><img src="assets/img/loghi/de-negri.webp" alt="" data-alt="Autoscuola De Negri" loading="lazy" decoding="async"></li><li style="--w:121"><img src="assets/img/loghi/picchio-rosso.webp" alt="" data-alt="Pizzeria Picchio Rosso" loading="lazy" decoding="async"></li><li style="--w:85"><img src="assets/img/loghi/pinguino.webp" alt="" data-alt="Il Pinguino" loading="lazy" decoding="async"></li><li style="--w:145"><img src="assets/img/loghi/cemic.webp" alt="" data-alt="Cemic" loading="lazy" decoding="async"></li><li style="--w:136"><img src="assets/img/loghi/linea-infissi.webp" alt="" data-alt="Linea Infissi" loading="lazy" decoding="async"></li><li style="--w:183"><img src="assets/img/loghi/conad.webp" alt="" data-alt="Conad" loading="lazy" decoding="async"></li><li style="--w:135"><img src="assets/img/loghi/saba.webp" alt="" data-alt="Saba Automation" loading="lazy" decoding="async"></li><li style="--w:173"><img src="assets/img/loghi/edil73.webp" alt="" data-alt="Edil 73" loading="lazy" decoding="async"></li><li style="--w:205"><img src="assets/img/loghi/bottega-pasta.webp" alt="" data-alt="Bottega della Pasta" loading="lazy" decoding="async"></li><li style="--w:121"><img src="assets/img/loghi/gazzotti.webp" alt="" data-alt="Gazzotti" loading="lazy" decoding="async"></li><li style="--w:128"><img src="assets/img/loghi/aragosta.webp" alt="" data-alt="Aragosta" loading="lazy" decoding="async"></li><li style="--w:200"><img src="assets/img/loghi/kerakoll.webp" alt="" data-alt="Kerakoll" loading="lazy" decoding="async"></li><li style="--w:102"><img src="assets/img/loghi/muffler.webp" alt="" data-alt="R.S. Sport Muffler" loading="lazy" decoding="async"></li><li style="--w:102"><img src="assets/img/loghi/pianeta-camper.webp" alt="" data-alt="Pianeta Camper" loading="lazy" decoding="async"></li><li style="--w:135"><img src="assets/img/loghi/debbia.webp" alt="" data-alt="Ottica Debbia" loading="lazy" decoding="async"></li><li style="--w:180"><img src="assets/img/loghi/euromac.webp" alt="" data-alt="Euromac" loading="lazy" decoding="async"></li><li style="--w:88"><img src="assets/img/loghi/avicola.webp" alt="" data-alt="Avicola Emiliana" loading="lazy" decoding="async"></li><li style="--w:119"><img src="assets/img/loghi/annovi.webp" alt="" data-alt="Aldo Annovi" loading="lazy" decoding="async"></li><li style="--w:104"><img src="assets/img/loghi/negresco.webp" alt="" data-alt="Negresco" loading="lazy" decoding="async"></li><li style="--w:196"><img src="assets/img/loghi/cdr.webp" alt="" data-alt="CDR 2" loading="lazy" decoding="async"></li><li style="--w:105"><img src="assets/img/loghi/pata.webp" alt="" data-alt="Pata Snack" loading="lazy" decoding="async"></li><li style="--w:122"><img src="assets/img/loghi/maneggio.webp" alt="" data-alt="Circolo Ippico M'Arena" loading="lazy" decoding="async"></li></ul>
+    </div>
+  </section>
+<!-- /sponsor -->
+
+  <!-- IL RESTO DI FLAMES: un mosaico di pagine. Foto ferme in bianco e nero che tornano a colori al passaggio del mouse;
+       sul telefono schede da scorrere di lato. Contatti come fascia rossa in fondo. -->
+  <section class="porte" id="porte" aria-labelledby="porteT">
+    <h2 class="big rise" id="porteT">Il resto<br>di Flames.</h2>
+    <ul class="bento" id="bento">
+      <li class="b-card b-big" style="--i:0"><a href="https://www.flamesfestival.it/festival-2026"><img src="assets/img/foto/s16.webp" alt="" loading="lazy" decoding="async"><span class="b-txt"><b>Festival 2026</b><span>Chi ha suonato, sera per sera, e quanta gente c'era.</span></span><i aria-hidden="true"><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></i></a></li>
+      <li class="b-card " style="--i:1"><a href="https://www.flamesfestival.it/edizioni"><img src="assets/img/foto/s25.webp" alt="" loading="lazy" decoding="async"><span class="b-txt"><b>Edizioni</b><span>Dal torneo del 2022 con 12 squadre a oggi.</span></span><i aria-hidden="true"><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></i></a></li>
+      <li class="b-card b-cup" style="--i:2"><a href="https://www.flamesfestival.it/flames-cup"><img src="assets/img/archivio/flames-cup-2024/a9b056b2-96dd-4dbf-b472-34b18592f984.webp" alt="" loading="lazy" decoding="async"><span class="b-txt"><b>Flames Cup</b><span>Il torneo di calcio con cui abbiamo cominciato.</span></span><i aria-hidden="true"><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></i></a></li>
+      <li class="b-card b-partner" style="--i:3"><a href="https://www.flamesfestival.it/partner"><span class="b-loghi" aria-hidden="true"><img src="assets/img/loghi/officina-grafica.webp" alt="" loading="lazy" decoding="async"><img src="assets/img/loghi/conad.webp" alt="" loading="lazy" decoding="async"><img src="assets/img/loghi/kerakoll.webp" alt="" loading="lazy" decoding="async"><img src="assets/img/loghi/garad.webp" alt="" loading="lazy" decoding="async"><img src="assets/img/loghi/vittoria.webp" alt="" loading="lazy" decoding="async"><img src="assets/img/loghi/lito.webp" alt="" loading="lazy" decoding="async"><img src="assets/img/loghi/de-negri.webp" alt="" loading="lazy" decoding="async"><img src="assets/img/loghi/edil73.webp" alt="" loading="lazy" decoding="async"><img src="assets/img/loghi/euromac.webp" alt="" loading="lazy" decoding="async"></span><span class="b-txt"><b>Partner</b><span>Le 33 aziende del 2026.</span></span><i aria-hidden="true"><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></i></a></li>
+      <li class="b-card " style="--i:4"><a href="https://www.flamesfestival.it/chi-siamo"><img src="assets/img/foto/staff-6385.webp" alt="" loading="lazy" decoding="async"><span class="b-txt"><b>Chi siamo</b><span>Ragazzi di Sassuolo e Formigine.</span></span><i aria-hidden="true"><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></i></a></li>
+      <li class="b-cta" style="--i:5"><a href="https://www.flamesfestival.it/contatti"><b>Contatti</b><span>Mail e numeri, divisi per argomento.</span><i aria-hidden="true"><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></i></a></li>
+    </ul>
+  </section>
+</main>
+
+<!-- foot -->
+<footer class="foot" id="avvisami">
+  <div class="torch" id="torch" aria-hidden="true">
+    <canvas class="ffx" id="footFx"></canvas>
+    <canvas class="braci" id="braci"></canvas>
+    <video class="src" id="footV" muted playsinline loop preload="none" crossorigin="anonymous" data-src="media/recap-v.mp4#17-23"></video>
+  </div>
+  <div class="foot-in">
+    <h2 class="big rise">Il 2027<br>è in arrivo.</h2>
+    <ul class="acts foot-acts">
+      <li><a href="https://www.instagram.com/flamesfestival/" target="_blank" rel="noopener"><span class="w">Seguici per le date<svg viewBox="0 0 240 30" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 19 C 40 12, 78 24, 120 15 S 196 9, 238 17"/><path pathLength="1" d="M8 13 C 60 18, 110 8, 170 14 S 220 19, 232 11"/></svg></span><span class="ar">Instagram <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></span></a></li>
+      <li><a href="mailto:flamesfestival@gmail.com"><span class="w">Scrivici<svg viewBox="0 0 240 30" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 16 C 50 22, 96 9, 150 17 S 210 12, 237 18"/><path pathLength="1" d="M10 20 C 70 11, 130 21, 228 12"/></svg></span><span class="ar">flamesfestival@gmail.com</span></a></li>
+      <li><a href="https://www.flamesfestival.it/chi-siamo#team"><span class="w">Entra nel team<svg viewBox="0 0 240 30" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 17 C 44 10, 92 22, 138 14 S 206 18, 238 12"/><path pathLength="1" d="M12 12 C 80 19, 150 10, 230 18"/></svg></span><span class="ar"><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4 12 12M12 6v6H6"/></svg></span></a></li>
+    </ul>
+    <div class="foot-base">
+      <img src="assets/logo-flames.png" alt="Flames Festival" width="400" height="200">
+      <nav aria-label="Pagine"><a href="../" aria-current="page">Home</a><a href="https://www.flamesfestival.it/festival-2026">Festival 2026</a><a href="https://www.flamesfestival.it/edizioni">Edizioni</a><a href="https://www.flamesfestival.it/festival-2025">Festival 2025</a><a href="https://www.flamesfestival.it/ale-della-giusta">Ale Della Giusta</a><a href="https://www.flamesfestival.it/flames-cup">Flames Cup</a><a href="https://www.flamesfestival.it/partner">Partner</a><a href="https://www.flamesfestival.it/chi-siamo">Chi siamo</a><a href="https://www.flamesfestival.it/contatti">Contatti</a><a href="https://www.flamesfestival.it/safeguarding">Safeguarding</a><a href="https://www.instagram.com/flamesfestival/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@flames.festival" target="_blank" rel="noopener">TikTok</a></nav>
+      <p>Le scene di Dose e Dadda in questa pagina le abbiamo ricostruite con l'intelligenza artificiale, partendo da foto e video veri. Il 28 gennaio sul palco ci sono loro.</p>
+      <p>Flames A.P.S. A.S.D. · P.IVA e C.F. 04219220367 · pista di atletica, Piazza Falcone Borsellino, Sassuolo (MO) · © 2026</p>
+      <div class="foot-legal">
+        <nav aria-label="Note legali"><a href="https://www.iubenda.com/privacy-policy/60124187" target="_blank" rel="noopener">Privacy Policy</a><a href="https://www.iubenda.com/privacy-policy/60124187/cookie-policy" target="_blank" rel="noopener">Cookie Policy</a></nav>
+        <a class="firma" href="mailto:andreazannoni922@gmail.com?subject=Ciao%20Andrea%2C%20vorrei%20un%20sito%20web&body=Ciao%20Andrea%2C%0A%0Aho%20visto%20il%20sito%20di%20Flames%20Festival%20e%20vorrei%20parlarti%20di%20un%20sito%20web%20per%20la%20mia%20attivit%C3%A0.%0A%0ANome%20e%20attivit%C3%A0%3A%0ATelefono%3A%0A%0AGrazie%21">Sito realizzato da <b>Andrea Zannoni</b> <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- /foot -->
+
+<!-- menu -->
+<nav class="menu" id="menu" aria-label="Menu" aria-hidden="true">
+  <div class="menu-head"><img src="assets/logo-flames.png" alt="Flames Festival" width="400" height="200"><button class="menu-b" id="menuX">Chiudi</button></div>
+  <ul>
+    <li><a data-k="0" href="../" style="--i:0">Home</a></li>
+    <li><a data-k="1" href="https://www.flamesfestival.it/festival-2026" style="--i:1">Festival 2026</a></li>
+    <li><a data-k="2" href="https://www.flamesfestival.it/edizioni" style="--i:2">Edizioni</a></li>
+    <li><a data-k="3" href="https://www.flamesfestival.it/flames-cup" style="--i:3">Flames Cup</a></li>
+    <li><a data-k="4" href="https://www.flamesfestival.it/partner" style="--i:4">Partner</a></li>
+    <li><a data-k="5" href="https://www.flamesfestival.it/chi-siamo" style="--i:5">Chi siamo</a></li>
+    <li><a data-k="6" href="https://www.flamesfestival.it/contatti" style="--i:6">Contatti</a></li>
+  </ul>
+  <div class="win" id="win"><img id="winImg" src="" alt=""></div>
+  <p class="menu-foot"><a href="https://www.instagram.com/flamesfestival/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@flames.festival" target="_blank" rel="noopener">TikTok</a><a href="mailto:flamesfestival@gmail.com">flamesfestival@gmail.com</a><span>Sassuolo (MO)</span></p>
+</nav>
+<!-- /menu -->
+
+<script type="module" src="home10/home.js"></script>
+</body>
+</html>
