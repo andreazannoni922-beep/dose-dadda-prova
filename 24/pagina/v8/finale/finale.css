@@ -1,5 +1,7 @@
 /* finale · prefisso fi- · la striscia dell'apertura si allarga con lo scorrimento finché il manifesto non c'è più: loro due da vicino, a colori veri. Lettere, bottoni e misure di testo sono quelli di apertura-c/apertura.css */
-.fi{--su:0px;--giu:0px;--corsa:0svh;--testa:34px;--piede:calc(9.4vw + clamp(118px,10.6vw,214px));--hh:min(.545*100svh,.352*100vw,1.04*(100svh - var(--testa) - var(--piede)));--dx:max(1.2*var(--hh),100vw - 1.87*var(--hh));--oy:calc(var(--testa) + .52*var(--hh));--h:calc(2.424*var(--hh));
+.fi{--su:0px;--giu:0px;--corsa:0svh;--riga:calc(100vw - 2*var(--gut,clamp(16px,2.5vw,40px)));--tit:min(calc(var(--riga)*.1128),21svh);
+  /* --hh = altezza della testa di Dose; il ritaglio (820 righe della ripresa) è 3,106 teste */
+  --piede:calc(.74*var(--tit) + clamp(18px,3.2svh,36px) + clamp(58px,4.3vw,88px) + clamp(18px,3.3svh,36px));--hh:min(.545*100svh,.352*100vw,.96*(100svh - 30px - var(--piede)));--testa:max(30px,.35*(100svh - var(--piede) - 1.04*var(--hh)));--dx:max(1.2*var(--hh),100vw - 1.87*var(--hh));--oy:calc(var(--testa) + .52*var(--hh));--h:calc(3.106*var(--hh));
   position:relative;z-index:1;height:calc(var(--su) + 100vh + var(--giu) + var(--corsa));height:calc(var(--su) + 100lvh + var(--giu) + var(--corsa));background:#b0261e;color:#efe8e2;font-family:var(--f,"Schibsted Grotesk",sans-serif);-webkit-font-smoothing:antialiased;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 @media (scripting:enabled){.fi{--corsa:60svh}}.fi.fi-corre{--corsa:60svh}.fi.fi-ferma{--corsa:0svh}
 /* sul telefono la pagina si vede anche sotto l'orologio e sotto la barra di Safari: il palco sborda di --su sopra e di --giu sotto, le parole restano dentro 100svh */
@@ -7,14 +9,14 @@
 .fi-palco{position:sticky;top:calc(-1*var(--su));height:calc(var(--su) + 100vh + var(--giu));height:calc(var(--su) + 100lvh + var(--giu));overflow:hidden;overflow:clip;isolation:isolate}
 .fi-stampa{position:absolute;inset:0;z-index:1}
 .fi-p,.fi-tela{position:absolute;max-width:none;-webkit-user-select:none;user-select:none;pointer-events:none}
-/* nel suo ritaglio Dose ha la testa a .516 e gli occhi a .289, Dadda a .547 e .300: così gli occhi stanno sulla stessa riga */
+/* nel suo ritaglio Dose ha la testa a .347 dell'altezza e gli occhi a .226, Dadda a .368 e .234: così gli occhi stanno sulla stessa riga */
 .fi-p{height:var(--h);width:auto}
-.fi-dose{left:calc(50vw - var(--dx)/2 - .445*var(--h));top:calc(var(--su) + var(--oy) - .289*var(--h))}
-.fi-dadda{left:calc(50vw + var(--dx)/2 - .472*var(--h));top:calc(var(--su) + var(--oy) - .300*var(--h))}
+.fi-dose{left:calc(50vw - var(--dx)/2 - .347*var(--h));top:calc(var(--su) + var(--oy) - .226*var(--h))}
+.fi-dadda{left:calc(50vw + var(--dx)/2 - .368*var(--h));top:calc(var(--su) + var(--oy) - .234*var(--h))}
 .fi-tela{inset:0;width:100%;height:100%;opacity:0}.fi-viva .fi-tela{opacity:1}.fi-viva .fi-p{visibility:hidden}
 .fi-testi{position:absolute;z-index:2;box-sizing:border-box;left:var(--gut,clamp(16px,2.5vw,40px));right:var(--gut,clamp(16px,2.5vw,40px));top:var(--su);height:100vh;height:100svh;padding-bottom:clamp(18px,3.3svh,36px);display:flex;flex-direction:column;justify-content:flex-end;pointer-events:none}
 .fi-testi h2,.fi-testi p{margin:0}
-.fi-t{font-weight:900;font-size:11.05vw;line-height:.74;letter-spacing:-.045em;word-spacing:.02em;text-transform:uppercase;white-space:nowrap;margin-left:-.05em!important}
+.fi-t{font-weight:900;font-size:var(--tit);line-height:.74;text-transform:uppercase;white-space:nowrap}.fi-t span{letter-spacing:-.045em;word-spacing:.02em;margin-left:-.02em}.fi-t span+span{margin-left:0}
 .fi-riga{display:flex;justify-content:space-between;align-items:flex-end;gap:clamp(26px,4.4vw,92px);margin-top:clamp(18px,3.2svh,36px)}
 .fi-dove{font-weight:800;font-size:clamp(20px,1.78vw,36px);line-height:1.14;letter-spacing:-.022em;word-spacing:.05em}.fi-dove span{display:block}
 .fi-atti{position:relative;display:flex;gap:10px}
@@ -24,16 +26,20 @@
 .fi-b:focus-visible{outline:3px solid #fff;outline-offset:4px}
 .fi-esito{position:absolute;right:0;bottom:calc(100% + 10px);font-weight:800;font-size:17px;line-height:1.2;letter-spacing:-.012em;text-align:right;pointer-events:auto;overflow-wrap:anywhere}
 @media (max-aspect-ratio:4/5){
-  .fi{--testa:62px;--piede:calc(35vw + 176px);--hh:min(.62*100vw,1.02*(100svh - var(--testa) - var(--piede)));--dx:max(.8*var(--hh),100vw - 1.87*var(--hh))}
-  .fi-testi{left:16px;right:16px;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
-  .fi-t{font-size:16.6vw}.fi-t span{display:block}
+  /* due righe giustificate come su un manifesto: «Ci vediamo» e «il 28.» larghe uguali */
+  .fi{--tit:calc((100vw - 32px)*.1632);--tit2:calc((100vw - 32px)*.3860);--piede:calc(.74*(var(--tit) + var(--tit2)) + 12px + clamp(54px,8vw,84px) + 2.4*clamp(17px,4.75vw,36px) + 56px);--hh:min(.62*100vw,.96*(100svh - 40px - var(--piede)));--testa:max(40px,.66*(100svh - var(--piede) - 1.04*var(--hh)));--dx:max(.8*var(--hh),100vw - 1.87*var(--hh))}
+  .fi-testi{left:16px;right:16px;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+  .fi-t span{display:block}.fi-t span+span{font-size:var(--tit2);margin:12px 0 0 -.03em}
   .fi-riga{display:block;margin-top:14px}
   .fi-dove{font-size:clamp(17px,4.75vw,36px);line-height:1.16}
   .fi-atti{gap:8px;margin-top:14px}.fi-b{flex:1 1 auto;padding:0 6px;min-height:clamp(54px,8vw,84px);font-size:clamp(16px,4.3vw,30px)}
 }
+/* schermi strettissimi: i due bottoni vanno a capo invece di uscire dal margine */
+@media (max-width:350px){.fi-b{flex:1 1 0;white-space:normal;text-align:center;text-wrap:balance;line-height:1.06}}
+/* telefoni bassi: le due righe tornano dello stesso corpo, così restano grandi le facce */
+@media (max-aspect-ratio:4/5) and (max-height:600px){.fi{--tit2:var(--tit)}}
+/* telefono di traverso */
+@media (max-height:520px) and (min-aspect-ratio:4/5){.fi{--tit:min(calc(var(--riga)*.1128),19svh);--hh:min(.545*100svh,.352*100vw,.94*(100svh - 10px - var(--piede)));--testa:10px}}
 @media (prefers-reduced-motion:reduce){.fi,.fi.fi-corre{--corsa:0svh}.fi *{transition:none!important}}
 /* la grana del sito sta sopra a tutto e schiarisce i neri della stampa: qui ce n'è già una */
 body::after{transition:opacity .3s}.su-rosso body::after{opacity:0}
-
-/* misura giusta del titolo per questa copia */
-.fi-t{font-size:10.75vw}@media (max-aspect-ratio:4/5){.fi-t{font-size:14.9vw}}

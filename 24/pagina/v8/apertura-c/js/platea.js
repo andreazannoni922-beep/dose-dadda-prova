@@ -17,7 +17,7 @@ const DENTRO = `<div class="ap-s-scena"></div><p class="ap-s-qui" aria-hidden="t
 </div></div><p class="ap-s-dice sr" role="status"></p>`;
 
 /**
- * sezione = .ap · stampa, mano = i motori del manifesto · manifesto() = com'è composto adesso { W, H, celle, buio, colore, film, y, testi } · primo = la prima immagine del filmato · dati = cartella della sala
+ * sezione = .ap · stampa, mano = i motori del manifesto · manifesto() = com'è composto adesso { W, H, top, left, celle, buio, colore } · primo = la prima immagine del filmato · dati = cartella della sala
  * restituisce { apri, chiudi, prepara, passo(t, stampa) → vero se guida lei la striscia, aperta, posti, stato, distruggi }
  */
 export function creaPlatea(sezione, { stampa, mano, manifesto, primo, dati, calma, signal }) {
@@ -26,7 +26,7 @@ export function creaPlatea(sezione, { stampa, mano, manifesto, primo, dati, calm
   for (const s of ['.ap-quando', '.ap-prezzo']) $('.ap-s-info').append(sezione.querySelector(s).cloneNode(true)); $('.ap-atti').append(sezione.querySelector('.ap-atti a').cloneNode(true));
   for (const f in FILE) sF.add(new Option(f, f));
   const S = { stato: 'chiusa', scelti: [], sopra: null, sola: false, zona: false }, stretto = () => innerWidth / innerHeight <= .8, tocco = matchMedia('(hover:none) and (pointer:coarse)').matches;
-  let P = null, tela = null, carico = null, rotta = false, gesto = null, foglio = null, spinta = false, fuoco = null, luogo = null, immagine = null, tolti = [], tintaPrima = '';
+  let P = null, tela = null, carico = null, rotta = false, gesto = null, foglio = null, spinta = false, fuoco = null, immagine = null, tolti = [], tintaPrima = '';
 
   /* ── le parole ── */
   const prova = D.createElement('span'); prova.style.cssText = 'position:fixed;left:-9999px;top:0;visibility:hidden;white-space:pre'; D.body.append(prova);
@@ -35,11 +35,11 @@ export function creaPlatea(sezione, { stampa, mano, manifesto, primo, dati, calm
   function scrivi() {
     const v = ordina(S.scelti), seduto = S.stato === 'seduto', p = v[0]; el.classList.toggle('ap-s-seduto', seduto); el.classList.toggle('ap-s-zona', S.zona); h2.textContent = seduto ? dice(v) + '.' : 'Scegli il posto.'; h2.classList.toggle('sr', seduto);
     if (p) { sF.value = p[0]; numeri(p[0]); sN.value = num(p); } else { numeri('I'); sF.value = 'I'; sN.value = 18; } $('.ap-s-po').textContent = v.length > 1 ? 'posti' : 'posto'; $('.ap-s-e').textContent = v.length > 1 ? ` e ${num(v[1])}` : ''; largo(sF); largo(sN);
-    nota.textContent = seduto ? `Su Vivaticket cerca ${dice(v).toLowerCase().replace(/fila (\w)/, (_, f) => 'fila ' + f.toUpperCase())}: ${v.length > 1 ? 'se sono ancora liberi, sono tuoi' : 'se è ancora libero, è tuo'}.${P ? ' Vista ricostruita al computer.' : ''}` : rotta ? 'Scegli la fila e il numero, poi cercali su Vivaticket.' : S.zona ? 'Ora tocca la tua poltrona.' : stretto() ? 'Tocca la zona che ti piace, poi la poltrona.' : 'Clicca una poltrona e guardi il palco da lì.';
+    nota.textContent = seduto ? `Su Vivaticket cerca ${dice(v).toLowerCase().replace(/fila (\w)/, (_, f) => 'fila ' + f.toUpperCase())}: ${v.length > 1 ? 'se sono liberi, sono tuoi' : 'se è libero, è tuo'}.${P ? ' Vista ricostruita al computer.' : ''}` : rotta ? 'Scegli la fila e il numero, poi cercali su Vivaticket.' : S.zona ? 'Ora tocca la tua poltrona.' : stretto() ? 'Tocca la zona che ti piace, poi la poltrona.' : 'Clicca una poltrona e guardi il palco da lì.';
     const altro = seduto && (v.length > 1 || accanto(p)); piu.hidden = !altro; piu.textContent = v.length > 1 ? 'Ne basta uno' : 'Aggiungi il posto accanto'; torna.textContent = seduto && !rotta ? 'Cambia posto' : S.zona ? 'Tutta la platea' : 'Torna'; misura();
   }
   /** la platea si disegna dove non ci sono parole */
-  function misura() { if (!P) return; const r = tela.getBoundingClientRect(), t = $('.ap-s-riga').getBoundingClientRect(), g = parseFloat(getComputedStyle(testi).paddingLeft) || 16, su = (stretto() ? 58 : 84) - r.top; P.zone({ mappa: { x0: g, x1: r.width - g, y0: su, y1: t.top - r.top - (stretto() ? 12 : 18) }, sotto: t.top - r.top }); }
+  function misura() { if (!P) return; const r = tela.getBoundingClientRect(), t = $('.ap-s-riga').getBoundingClientRect(), g = parseFloat(getComputedStyle(testi).paddingLeft) || 16, su = (stretto() ? 18 : 22) - r.top; P.zone({ mappa: { x0: g, x1: r.width - g, y0: su, y1: t.top - r.top - (stretto() ? 12 : 18) }, sotto: t.top - r.top }); }
   function segui() { if (!P || !S.sopra || S.stato === 'apre' || S.stato === 'chiude') { qui.classList.remove('on'); return; } const p = P.dove(S.sopra); if (!p) return; if (qui.dataset.p !== S.sopra) { qui.dataset.p = S.sopra; qui.textContent = dice([S.sopra]); } const w = qui.offsetWidth / 2 + 8, W = tela.clientWidth; qui.style.transform = `translate3d(${lim(p.x, w, W - w).toFixed(1)}px,${Math.max(96, p.y - (S.sola || !tocco ? 12 : 42)).toFixed(1)}px,0) translate(-50%,-100%)`; qui.classList.add('on'); }
   const avvisa = (n, detail) => sezione.dispatchEvent(new CustomEvent(n, { bubbles: true, detail })), passa = (s) => { S.stato = s; el.dataset.stato = s; avvisa('ap-stato', { stato: s, aperta: s !== 'chiusa' }); };
 
@@ -59,35 +59,39 @@ export function creaPlatea(sezione, { stampa, mano, manifesto, primo, dati, calm
   function accendi(Q) { componi(Q); const v = stampa.video; if (v && v.readyState >= 2) Q.film(v); else if (immagine) { Q.film(immagine); v?.addEventListener('playing', () => P?.film(v), { once: true, signal }); } Q.inizio(); misura(); Q.vivi(); }
 
   /* ── lo strappo: un gesto solo. verso 1 = via il manifesto, -1 = torna su ── */
-  const corre = (v) => v * v * (1.7 - .7 * v);
+  const corre = (v) => v * v * (1.7 - .7 * v), riposo = { y: 0, ap: 120, pe: -.022 }, DURA = 860;
   function passo(t, s) {
-    if (!gesto) return S.stato !== 'chiusa'; const g = gesto, k = lim((t - (g.da ??= t)) / g.dura), v = g.verso > 0 ? k : 1 - k, z = s.striscia, H = g.H, W = g.W, presa = dolce(lim(v / .17)), a = corre(lim((v - .07) / .80)), b = corre(lim((v - .16) / .84)), ap = g.ap * (1 + .55 * presa);
-    z.y = g.y; z.apertura = ap; z.pendenza = g.pe - .034 * presa; z.avanza = 1; z.alza = presa; z.gonfia = 0; const ga = -.17 * a, gb = .12 * b, gobba = W / 2;
-    s.fogli.alto = [-W * .07 * a, -(g.y + ap / 2 + gobba * .17 + 60) * a, ga]; s.fogli.basso = [W * .05 * b, (H - g.y + ap / 2 + gobba * .12 + 60) * b, gb]; caduta.style.transform = b ? `translate3d(${s.fogli.basso[0].toFixed(2)}px,${s.fogli.basso[1].toFixed(2)}px,0) rotate(${gb.toFixed(5)}rad)` : '';
-    if (g.verso > 0 && P && !g.sala) { g.sala = true; accendi(P); s.fogli.sotto = 0; } if (g.verso > 0 && g.sala && !g.volo && k > .10) { g.volo = true; parte(P); }
+    if (!gesto) return S.stato !== 'chiusa'; const g = gesto, k = lim((t - (g.da ??= t)) / DURA), v = g.verso > 0 ? k : 1 - k, z = s.striscia, { W, H } = g, presa = dolce(lim(v / .17)), a = corre(lim((v - .07) / .80)), b = corre(lim((v - .16) / .84)), ap = riposo.ap * (1 + .55 * presa); g.v = v;
+    z.y = riposo.y; z.apertura = ap; z.pendenza = riposo.pe - .034 * presa; z.avanza = 1; z.alza = presa; z.gonfia = 0;
+    s.fogli.alto = [-W * .07 * a, -(riposo.y + ap / 2 + W * .09 + 60) * a, -.17 * a]; s.fogli.basso = [W * .05 * b, (H - riposo.y + ap / 2 + W * .065 + 60) * b, .12 * b]; caduta.style.transform = b ? `translate3d(${s.fogli.basso[0].toFixed(2)}px,${s.fogli.basso[1].toFixed(2)}px,0) rotate(${s.fogli.basso[2].toFixed(5)}rad)` : '';
+    // appena la sala c'è prende il posto dei colori veri sotto la carta (è la stessa immagine), poi la camera lascia lo schermo
+    if (g.verso > 0) { if (P && !g.sala) { g.sala = true; accendi(P); s.fogli.sotto = 0; } if (g.sala && !g.volo && k > .10) { g.volo = true; parte(P); } if (k > .70) mostra(true); }
     if (k >= 1) { gesto = null; g.fine(); } return true;
   }
+  const mostra = (si) => el.classList.toggle('ap-s-parole', si), via = () => { foglio.style.visibility = 'hidden'; stampa.spegni(); }, aperto = () => { passa(S.scelti.length ? 'seduto' : 'alto'); scrivi(); mostra(true); };
   /** la camera lascia lo schermo: sopra le file, oppure dritta alla poltrona del link */
-  function parte(Q) { if (S.scelti.length) { Q.siediti(S.scelti, 1.7); } else Q.dallAlto(calma ? .001 : 1.15); }
-  function mostra(si) { el.classList.toggle('ap-s-parole', si); }
+  const parte = (Q) => { if (S.scelti.length) Q.siediti(S.scelti, 1.7); else Q.dallAlto(1.15); };
 
   function apri(v = []) {
-    if (S.stato !== 'chiusa') return; S.scelti = v.length ? v : []; S.zona = false; fuoco = D.activeElement; prepara(); const m = manifesto(), viva = sezione.classList.contains('ap-viva') && !calma; luogo = pezzi[0].nextSibling; mano.libera(false); mano.salta(); passa('apre');
+    if (S.stato !== 'chiusa') return; S.scelti = v; S.zona = false; fuoco = D.activeElement; prepara(); mano.salta(); mano.libera(false); const m = manifesto(), viva = sezione.classList.contains('ap-viva') && !calma, z = stampa.striscia; riposo.y = z.y; riposo.ap = z.apertura; riposo.pe = z.pendenza; passa('apre');
     // il manifesto passa davanti alla sala: stesso posto, stesse misure
-    const c = getComputedStyle(sezione), r = el.getBoundingClientRect(), q = sezione.getBoundingClientRect(); foglio = D.createElement('div'); foglio.className = 'ap ap-s-foglio' + (sezione.classList.contains('ap-viva') ? ' ap-viva' : ''); foglio.style.cssText = `top:${q.top - r.top}px;height:${q.height}px;--su:${c.getPropertyValue('--su') || '0px'};--giu:${c.getPropertyValue('--giu') || '0px'}`; foglio.append(...pezzi); el.insertBefore(foglio, testi);
+    const c = getComputedStyle(sezione), r = el.getBoundingClientRect(), q = sezione.getBoundingClientRect(); foglio = D.createElement('div'); foglio.className = 'ap ap-s-foglio' + (sezione.classList.contains('ap-viva') ? ' ap-viva' : ''); foglio.inert = true; foglio.style.cssText = `top:${q.top - r.top}px;height:${q.height}px;--su:${c.getPropertyValue('--su') || '0px'};--giu:${c.getPropertyValue('--giu') || '0px'}`; foglio.append(...pezzi); el.append(foglio);
     const o = caduta.getBoundingClientRect(); caduta.style.transformOrigin = `${m.left + m.W / 2 - o.left}px ${m.top + m.H - o.top}px`; el.classList.add('ap-aperta'); el.inert = false; tolti = [...D.body.children].filter((x) => x !== el && x !== prova && !x.inert && !/^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test(x.tagName) && !x.matches('.top')); tolti.forEach((x) => { x.inert = true; });
-    if (tinta) { tintaPrima = tinta.content; tinta.content = '#0a0706'; } if (!history.state?.apSala && !S.link) { history.pushState({ ...history.state, apSala: 1 }, ''); spinta = true; } stampa.presta(true); scrivi(); h2.focus({ preventScroll: true });
-    const dopo = () => { foglio.style.visibility = 'hidden'; stampa.spegni(); passa(S.scelti.length ? 'seduto' : 'alto'); scrivi(); mostra(true); if (P) return; carico.then((Q) => { if (!Q || S.stato === 'chiusa' || S.stato === 'chiude') return; accendi(Q); parte(Q); foglio.style.visibility = 'hidden'; stampa.spegni(); }); };
-    if (viva) gesto = { verso: 1, dura: 860, W: m.W, H: m.H, y: stampa.striscia.y, ap: stampa.striscia.apertura, pe: stampa.striscia.pendenza, fine: () => { if (P) dopo(); else { mostra(true); passa(S.scelti.length ? 'seduto' : 'alto'); scrivi(); carico.then((Q) => { if (S.stato === 'chiusa' || S.stato === 'chiude') return; if (Q) { accendi(Q); requestAnimationFrame(() => { foglio.style.visibility = 'hidden'; stampa.spegni(); parte(Q); }); } }); } } };
-    else { if (P) { accendi(P); parte(P); } dopo(); }
+    if (tinta) { tintaPrima = tinta.content; tinta.content = '#0a0706'; } if (!S.link) { history.pushState({ ...history.state, apSala: 1 }, ''); spinta = true; } stampa.presta(true); scrivi(); h2.focus({ preventScroll: true });
+    // se la sala non è ancora pronta si resta sui colori veri del manifesto, poi si prosegue: niente caricamenti da guardare
+    const poi = () => carico.then((Q) => { if (S.stato === 'chiusa' || S.stato === 'chiude') return; if (!Q) return via(); accendi(Q); stampa.fogli.sotto = 0; requestAnimationFrame(() => { via(); parte(Q); }); });
+    if (viva) gesto = { verso: 1, W: m.W, H: m.H, fine: () => { if (S.stato === 'apre') aperto(); if (P && stampa.fogli.sotto === 0) via(); else poi(); } }; else { via(); aperto(); if (P) { accendi(P); parte(P); } else poi(); }
   }
   function chiudi({ subito = false, storia = true } = {}) {
-    if (S.stato === 'chiusa' || S.stato === 'chiude') return; const era = S.stato; passa('chiude'); mostra(false); S.sopra = null; qui.classList.remove('on'); if (spinta && storia) { spinta = false; history.back(); } else if (!spinta || !storia) { spinta = false; if (new URLSearchParams(location.search).has('posto')) { const u = new URL(location.href); u.searchParams.delete('posto'); history.replaceState({ ...history.state, apSala: undefined }, '', u); } } S.link = false;
-    const m = manifesto(), viva = foglio.classList.contains('ap-viva') && !calma && !subito, g = gesto; foglio.style.visibility = '';
-    const fine = () => { P?.ferma(); stampa.fogli.alto = [0, 0, 0]; stampa.fogli.basso = [0, 0, 0]; stampa.fogli.sotto = 1; caduta.style.transform = caduta.style.transformOrigin = ''; sezione.insertBefore(pezzi[0], luogo && luogo.parentNode === sezione ? luogo : sezione.firstChild); sezione.append(pezzi[1]); foglio.remove(); foglio = null; el.classList.remove('ap-aperta', 'ap-s-seduto', 'ap-s-zona'); el.inert = true; tolti.forEach((x) => { x.inert = false; }); tolti = []; if (tinta && tintaPrima) tinta.content = tintaPrima; S.scelti = []; S.zona = false; gesto = null; passa('chiusa'); scrivi(); mano.libera(true); stampa.presta(false); stampa.accendi({ salita: false }); if (fuoco?.isConnected) fuoco.focus({ preventScroll: true }); };
-    if (!viva) return fine(); const st = stampa.striscia; stampa.fogli.sotto = P ? 0 : 1; gesto = { verso: -1, dura: 900, W: m.W, H: m.H, y: g?.y ?? st.y, ap: g?.ap ?? ultimo.ap, pe: g?.pe ?? ultimo.pe, fine }; if (P) P.alLed(era === 'seduto' ? .78 : .74); stampa.accendi({ salita: false });
+    if (S.stato === 'chiusa' || S.stato === 'chiude') return; const era = S.stato, g = gesto, viva = foglio.classList.contains('ap-viva') && !calma && !subito; passa('chiude'); mostra(false); S.sopra = null; qui.classList.remove('on');
+    if (spinta && storia) history.back(); else if (new URLSearchParams(location.search).has('posto')) senzaPosto(); spinta = S.link = false; foglio.style.visibility = '';
+    const fine = () => {
+      P?.ferma(); stampa.fogli.alto = [0, 0, 0]; stampa.fogli.basso = [0, 0, 0]; stampa.fogli.sotto = 1; caduta.style.transform = caduta.style.transformOrigin = ''; sezione.prepend(pezzi[0]); pezzi[0].after(pezzi[1]); foglio.remove(); foglio = null; gesto = null;
+      el.classList.remove('ap-aperta', 'ap-s-seduto', 'ap-s-zona'); el.inert = true; tolti.forEach((x) => { x.inert = false; }); tolti = []; if (tinta && tintaPrima) tinta.content = tintaPrima; S.scelti = []; S.zona = false; passa('chiusa'); scrivi(); mano.libera(true); stampa.presta(false); stampa.accendi({ salita: false }); if (fuoco?.isConnected) fuoco.focus({ preventScroll: true });
+    };
+    if (!viva) return fine(); const m = manifesto(); stampa.fogli.sotto = P ? 0 : 1; gesto = { verso: -1, W: m.W, H: m.H, da: g ? performance.now() - (1 - (g.v || 0)) * DURA : undefined, fine }; if (P) P.alLed(era === 'seduto' ? .8 : .76); stampa.accendi({ salita: false });
   }
-  const ultimo = { get ap() { return riposo.ap; }, get pe() { return riposo.pe; } }, riposo = { ap: 120, pe: -.022 };
+  const senzaPosto = () => { const u = new URL(location.href); u.searchParams.delete('posto'); history.replaceState({ ...history.state, apSala: undefined }, '', u); };
 
   /* ── i comandi ── */
   function scelto(v) { S.scelti = v; S.zona = false; passa('seduto'); scrivi(); voce.textContent = dice(v); const u = new URL(location.href); u.searchParams.set('posto', ordina(v).join(',')); u.search = u.search.replace(/%2C/gi, ','); history.replaceState(history.state, '', u); avvisa('ap-posto', { posti: ordina(v) }); }
@@ -102,9 +106,9 @@ export function creaPlatea(sezione, { stampa, mano, manifesto, primo, dati, calm
   A(window, 'keydown', (e) => { if (S.stato === 'chiusa') return; if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); return chiudi(); } const t = e.target; if (!t.closest?.('select,button,a') && [' ', 'PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown'].includes(e.key)) e.preventDefault(); }, { capture: true });
   A(window, 'popstate', () => { if (S.stato !== 'chiusa' && S.stato !== 'chiude') chiudi({ storia: false }); }); A(D, 'click', (e) => { const a = e.target.closest?.('a[href^="#"]'); if (a && S.stato !== 'chiusa' && !el.contains(a)) chiudi({ subito: true, storia: false }); }, { capture: true });
   A(window, 'resize', () => { if (S.stato !== 'chiusa') scrivi(); }); D.fonts?.ready.then(() => { if (!signal.aborted) scrivi(); });
-  A(signal, 'abort', () => { P?.distruggi(); el.remove(); prova.remove(); }); scrivi();
+  signal.addEventListener('abort', () => { P?.distruggi(); el.remove(); prova.remove(); }, { once: true }); if (history.state?.apSala && !dalLink().length) senzaPosto(); scrivi();
 
   // si prepara da sola quando la pagina è ferma; con poca rete solo se la mano va sul bottone
   const rete = navigator.connection, poca = !!rete?.saveData || /2g|3g/.test(rete?.effectiveType || '');
-  return { el, apri, chiudi, prepara, passo, scalda() { if (!poca && !carico) (window.requestIdleCallback || ((f) => setTimeout(f, 300)))(() => { if (!signal.aborted) prepara(); }, { timeout: 2500 }); }, riposo, link: () => { const v = dalLink(); if (!v.length) return false; S.link = true; prepara().then(() => apri(v)); return true; }, get aperta() { return S.stato !== 'chiusa'; }, get sala() { return P; }, posti: () => ordina(S.scelti), stato: () => ({ ...S, pronta: !!P, rotta, ...(P ? P.info() : {}) }) };
+  return { el, apri, chiudi, prepara, passo, scalda() { if (!poca && !carico) (window.requestIdleCallback || ((f) => setTimeout(f, 300)))(() => { if (!signal.aborted) prepara(); }, { timeout: 2500 }); }, link: () => { const v = dalLink(); if (!v.length) return false; S.link = true; prepara().then(() => apri(v)); return true; }, get aperta() { return S.stato !== 'chiusa'; }, get sala() { return P; }, posti: () => ordina(S.scelti), stato: () => ({ ...S, pronta: !!P, rotta, ...(P ? P.info() : {}) }) };
 }

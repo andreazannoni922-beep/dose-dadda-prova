@@ -14,11 +14,11 @@ export function creaSerata({ fermo = matchMedia('(prefers-reduced-motion:reduce)
 
   // testata, barra e colore dell'orologio seguono il manifesto che si vede
   let y0 = scrollY, tick = 0, ora = '', chi = 'm-oc';
-  const colora = (f) => { if (f === ora) return; ora = f; if (cima) cima.content = TINTE[f] || TINTE.rosso; root.classList.toggle('su-carta', f === 'carta'); root.classList.toggle('su-rosso', f === 'rosso'); };
+  const colora = (f) => { if (f === ora) return; ora = f; const t = TINTE[f] || TINTE.rosso; root.style.backgroundColor = t; if (cima) cima.content = t; root.classList.toggle('su-carta', f === 'carta'); root.classList.toggle('su-rosso', f === 'rosso'); };
   const copre = (e, k) => { if (!e) return false; const r = e.getBoundingClientRect(), y = innerHeight * k; return r.top <= y && r.bottom > y; };
   function contorno() {
     tick = 0; const y = scrollY, d = y - y0, fuori = !chi, inFine = fuori && copre($('#fine'), .5), inCoda = fuori && copre($('#coda'), .75);
-    if (fuori) { const s = [...dopo.children, $('#coda')].filter(Boolean).findLast((e) => { const r = e.getBoundingClientRect(); return r.top <= 44 && r.bottom > 44; }); colora(s?.dataset.fondo || (s?.id === 'coda' ? 'nero' : s?.hasAttribute('data-carta') ? 'carta' : 'rosso')); }
+    if (fuori) { const s = ['#domande', '#fine', '#coda'].map($).filter(Boolean).findLast((e) => { const r = e.getBoundingClientRect(); return r.top <= 44 && r.bottom > 44; }); colora(s?.dataset.fondo || (s?.id === 'coda' ? 'nero' : s?.hasAttribute('data-carta') ? 'carta' : 'rosso')); }
     const oltre = chi !== 'm-oc'; root.classList.toggle('oltre', oltre); root.classList.toggle('in-fine', inFine); const su = oltre && !inFine && !inCoda && chi !== 'informazioni'; if (barra && barra.classList.contains('on') !== su) { barra.classList.toggle('on', su); barra.inert = !su; }
     if (Math.abs(d) >= 4) { y0 = y; root.classList.toggle('via-testata', fuori && dopo.getBoundingClientRect().top < -8 && d > 0); }          // nel muro la testata resta: è il logo in cima al manifesto
   }
@@ -27,6 +27,6 @@ export function creaSerata({ fermo = matchMedia('(prefers-reduced-motion:reduce)
   P.muro = creaMuro(muro, fermo ? { fermo } : {}); if (fermo) { const o = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { chi = e.target.id; colora(e.target.dataset.fondo); chiama(); } }), { rootMargin: '-6% 0px -90% 0px' }); muro.querySelectorAll('.mf').forEach((m) => o.observe(m)); }
   chiama();
 
-  P.vai = (id) => { if (P.muro.vai(id)) return true; const e = document.getElementById(id); if (!e) return false; scrollTo({ top: scrollY + e.getBoundingClientRect().top, behavior: 'instant' }); return true; };
+  P.vai = (id) => { if (P.muro.vai(id)) return true; const e = document.getElementById(id); if (!e) return false; const y = e.parentElement === dopo ? dopo.getBoundingClientRect().top + dopo.offsetHeight - e.offsetHeight : e.getBoundingClientRect().top; scrollTo({ top: scrollY + y, behavior: 'instant' }); return true;          /* le domande stanno ferme sotto l'ultimo manifesto finche' non e' strappato tutto: si arriva quando si vedono intere */ };
   return P;
 }

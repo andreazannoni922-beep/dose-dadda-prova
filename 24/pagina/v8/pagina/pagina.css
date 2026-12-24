@@ -1,7 +1,7 @@
 /* guscio della prova: caratteri, colori, testata, barra del biglietto, data provvisoria */
 @font-face{font-family:"Schibsted Grotesk";font-weight:400 900;src:url(../manifesti/schibsted-grotesk-latin.woff2) format("woff2");font-display:block}
 :root{--carbone:#0e0b0a;--carta:#efe8e2;--fuoco:#b0261e;--fuoco-vivo:#e0442c;--f:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;--gut:clamp(16px,2.5vw,40px);--ease:cubic-bezier(.22,1,.36,1);color-scheme:dark}
-*{box-sizing:border-box}html{background:#b0261e;-webkit-text-size-adjust:100%}body{margin:0;background:var(--carbone);color:var(--carta);font-family:var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip}a{color:inherit}
+*{box-sizing:border-box}html{background:#b0261e;-webkit-text-size-adjust:100%}body{margin:0;background:none;color:var(--carta);font-family:var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip}a{color:inherit}
 .top{position:fixed;z-index:20;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px var(--gut) 0;pointer-events:none;color:var(--carta);transition:transform .5s var(--ease)}.top>*{pointer-events:auto}.brand img{height:46px;width:auto;display:block}.su-carta .brand img{filter:invert(1)}
 .top-bigl{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;background:var(--fuoco);color:#fff;font-weight:800;font-size:17px;letter-spacing:-.01em;text-decoration:none;opacity:0;pointer-events:none!important;transition:opacity .25s,background .2s}.oltre .top-bigl{opacity:1;pointer-events:auto!important}.su-rosso .top-bigl{background:var(--carta);color:var(--carbone)}
 .via-testata .top:not(:focus-within){transform:translateY(-110%)}
