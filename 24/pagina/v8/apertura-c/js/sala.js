@@ -18,19 +18,21 @@ const curva = (x1, y1, x2, y2) => (x) => { let t = x; for (let i = 0; i < 7; i++
 
 /**
  * canvas = la tela · dati = cartella con poltrone e sala · tre = indirizzo di three.module.js · lettere = { w, h, tracciati: [[dx, dy, d], …] } i tracciati ufficiali su due righe · calma = riduci movimento
+ * respiro(nome) = tra un pezzetto e l'altro della preparazione: chi la usa decide quando si va avanti (solo a riposo, o subito se si è già premuto)
  * suSopra(nome, daSola) = quale poltrona sta sotto la luce · suScelto([nomi]) = ci si siede · suArrivo([nomi]) = si è seduti · suZona(si) = telefono, si è avvicinata una zona · suPasso(dt) = a ogni fotogramma, prima di muovere
  */
-export async function creaSala(canvas, { dati = './', tre = new URL('../vendor/three/build/three.module.js', import.meta.url).href, piccolo = false, calma = false, lettere = null, suSopra = () => {}, suArrivo = () => {}, suScelto = () => {}, suZona = () => {}, suPasso = () => {} } = {}) {
+export async function creaSala(canvas, { dati = './', tre = new URL('../vendor/three/build/three.module.js', import.meta.url).href, piccolo = false, calma = false, lettere = null, respiro = () => new Promise((ok) => requestAnimationFrame(() => setTimeout(ok, 0))), suSopra = () => {}, suArrivo = () => {}, suScelto = () => {}, suZona = () => {}, suPasso = () => {} } = {}) {
   const leggi = (f, t) => fetch(dati + f).then((r) => { if (!r.ok) throw new Error(f); return r[t](); });
   const tex = (f) => leggi(f, 'blob').then((b) => createImageBitmap(b, { imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' })).then(async (b) => { await libreria; const t = new THREE.Texture(b); t.flipY = false; t.needsUpdate = true; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; });
   const LOD = ['alta', 'media', 'bassa'];
   const libreria = import(tre).then((m) => { THREE = m; ({ lerp, clamp, smoothstep: liscia } = m.MathUtils); });
-  const [info, pose, sedie, capo, corpo, salaT, fotoSala, ...pol] = await Promise.all([leggi('poltrona.json', 'json'), leggi('pose.json', 'json'), leggi('sedia.json', 'json'), leggi('sala.json', 'json'), leggi('sala.bin', 'arrayBuffer'), tex('sala.webp'), tex('sala-foto.webp'), ...LOD.map((l) => leggi(`poltrona-${l}.bin`, 'arrayBuffer'))]); await libreria;
+  const [info, pose, sedie, capo, corpo, salaT, fotoSala, ...pol] = await Promise.all([leggi('poltrona.json', 'json'), leggi('pose.json', 'json'), leggi('sedia.json', 'json'), leggi('sala.json', 'json'), leggi('sala.bin', 'arrayBuffer'), tex('sala.webp'), tex('sala-foto.webp'), ...LOD.map((l) => leggi(`poltrona-${l}.bin`, 'arrayBuffer'))]); await libreria; await respiro('tela');
 
   const r = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' }); r.toneMapping = THREE.NoToneMapping; r.outputColorSpace = THREE.LinearSRGBColorSpace; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.shadowMap.autoUpdate = false; r.info.autoReset = false;
   const scena = new THREE.Scene(), cam = new THREE.PerspectiveCamera(50, 1, .05, 80); cam.up.set(0, 0, 1); scena.background = new THREE.Color(0, 0, 0);
   const U = { uT: { value: 0 }, uSala: { value: 0 }, uSu: { value: 0 }, uTetto: { value: 0 }, uVia: { value: 0 }, uMira: { value: V(0, -6.5, .6) }, uPool: { value: new THREE.Vector2(1.7, 0) } };
 
+  await respiro('luci');
   // ───────── luci: il palco in controluce (disegna i bordi delle poltrone), un taglio dall'alto, e il fascio che segue la mano
   const spot = (c, e, p, t, a, pen, ombra) => { const l = new THREE.SpotLight(c, e, 0, a, pen, 1.4); l.position.copy(p); l.target.position.copy(t); if (ombra) { l.castShadow = true; l.shadow.mapSize.set(ombra, ombra); l.shadow.camera.near = 1; l.shadow.camera.far = 34; l.shadow.bias = -.0006; l.shadow.normalBias = .02; } scena.add(l, l.target); return l; };
   const contro = spot('#ffe6d2', 0, V(.4, 2.2, 8.6), V(0, -9.5, .2), .95, .7, piccolo ? 1024 : 2048), alto = spot('#ffe2c4', 0, V(-3, -15.5, 11.5), V(0, -6, .5), .95, .9, 0), mano = spot('#ffdcb8', 0, V(0, -11, 9.5), V(0, -6.5, .6), .24, .85, piccolo ? 0 : 1024);
@@ -58,7 +60,7 @@ export async function creaSala(canvas, { dati = './', tre = new URL('../vendor/t
   };
   const posti = []; for (const n of Object.keys(sedie.posti)) { const [x, y, a] = sedie.posti[n]; posti.push({ n, f: V(x, y, 0), a }); } for (const g of ['g1', 'g2']) sedie[g].forEach(([x, y, z, a], i) => posti.push({ n: `${g}-${i}`, f: V(x, y, z), a, g }));
   const N = posti.length, rnd = casuale(29); posti.forEach((p) => { p.s = rnd(); p.t = rnd(); p.q = new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), p.a); p.pos = V(); p.alza = 0; p.luce = 0; });
-  const mazzi = pol.map((b, k) => { const m = new THREE.InstancedMesh(geo(b, LOD[k]), vel, N); m.geometry.setAttribute('aSeme', new THREE.InstancedBufferAttribute(new Float32Array(N * 3), 3)); m.frustumCulled = false; m.receiveShadow = true; m.count = 0; scena.add(m); return m; });
+  const mazzi = []; for (const [k, b] of pol.entries()) { await respiro('poltrone ' + k); const m = new THREE.InstancedMesh(geo(b, LOD[k]), vel, N); m.geometry.setAttribute('aSeme', new THREE.InstancedBufferAttribute(new Float32Array(N * 3), 3)); m.frustumCulled = false; m.receiveShadow = true; m.count = 0; scena.add(m); mazzi.push(m); }
   const ombre = new THREE.InstancedMesh(mazzi[2].geometry, new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }), N); const ombreM = new THREE.InstancedMesh(mazzi[2].geometry, ombre.material, 90); for (const o of [ombre, ombreM]) { o.frustumCulled = false; o.castShadow = true; o.onBeforeRender = () => { o.count = 0; }; scena.add(o); }
   let vicine = 0; ombre.onBeforeShadow = (a, b, c, sc) => { ombre.count = sc === mano.shadow.camera ? 0 : N; }; ombreM.onBeforeShadow = (a, b, c, sc) => { ombreM.count = sc === mano.shadow.camera ? vicine : 0; }; contro.shadow.autoUpdate = false; const vetro = new THREE.Frustum(), sfera = new THREE.Sphere(V(), .95), pv = new THREE.Matrix4();
   const M4 = new THREE.Matrix4(), uno = V(1, 1, 1), tA = V(), tB = V(), d = V(), trova = (n) => posti.findIndex((p) => p.n === n);
@@ -93,14 +95,16 @@ export async function creaSala(canvas, { dati = './', tre = new URL('../vendor/t
         float giu = (1. - uTetto*uSu*smoothstep(3.4, 6.4, vW.z)*step(vW.y, 1.3))*mix(.45, 1., smoothstep(-15., 0., vW.y))*mix(1., .55, smoothstep(6., 12., vW.z))*mix(1., .20 + .80*exp(-max(abs(vW.x) - 5.6, 0.)*.85), smoothstep(-3.2, -.6, vW.y)*smoothstep(1.2, 1.6, vW.z)), f = (1. - smoothstep(.5, 1.2, length(vW - uMira)/max(uPool.x, .001)))*uPool.y;
         gl_FragColor = vec4(mix(sala*(uSala*giu + f*1.1), pal, palco), 1.); }` });
   const lin = new Float32Array(256).map((_, i) => { const v = i / 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }), sala = new THREE.Group(); scena.add(sala);
-  for (const [k, e] of Object.entries(capo.gruppi)) { const t = k.endsWith('_t'), g = new THREE.BufferGeometry(); let o = e.o; const p = new Uint16Array(corpo.slice(o, o + e.v * 8)); o += e.v * 8; const pos = new Float32Array(e.v * 3); for (let i = 0; i < e.v; i++) for (let c = 0; c < 3; c++) pos[i * 3 + c] = e.lo[c] + p[i * 4 + c] / 65535 * (e.hi[c] - e.lo[c]);
+  for (const [k, e] of Object.entries(capo.gruppi)) { await respiro('muri ' + k); const t = k.endsWith('_t'), g = new THREE.BufferGeometry(); let o = e.o; const p = new Uint16Array(corpo.slice(o, o + e.v * 8)); o += e.v * 8; const pos = new Float32Array(e.v * 3); for (let i = 0; i < e.v; i++) for (let c = 0; c < 3; c++) pos[i * 3 + c] = e.lo[c] + p[i * 4 + c] / 65535 * (e.hi[c] - e.lo[c]);
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); if (t) g.setAttribute('uv', new THREE.BufferAttribute(new Uint16Array(corpo.slice(o, o + e.v * 4)), 2, true)); else { const b = new Uint8Array(corpo, o, e.v * 4), c = new Float32Array(e.v * 3); for (let i = 0; i < e.v; i++) for (let j = 0; j < 3; j++) c[i * 3 + j] = lin[b[i * 4 + j]]; g.setAttribute('color', new THREE.BufferAttribute(c, 3)); }
     o += e.v * 4; let ix = new Uint32Array(corpo.slice(o, o + e.i * 4));
     // via dal palco: il sipario chiuso, le quinte, le tre poltroncine e il ledwall di prova. Al loro posto ci sono loro due
-    if (k.startsWith('palco')) { const dentro = (i, x, y0, y1, z0, z1) => Math.abs(pos[i * 3]) < x && pos[i * 3 + 1] > y0 && pos[i * 3 + 1] < y1 && pos[i * 3 + 2] > z0 && pos[i * 3 + 2] < z1, via = (i) => dentro(i, 5.8, 1.5, 2.03, 1.16, 9.45) || dentro(i, 20, 2.04, 12, 1.165, 14), dietro = (i) => pos[i * 3 + 1] > 2.02, f = []; for (let i = 0; i < ix.length; i += 3) { const [a, b, c] = [ix[i], ix[i + 1], ix[i + 2]], zz = [a, b, c].map((q) => pos[q * 3 + 2]), piede = Math.max(...zz) - Math.min(...zz) > .06; if (!(via(a) && via(b) && via(c)) && !(piede && dietro(a) && dietro(b) && dietro(c))) f.push(a, b, c); } ix = new Uint32Array(f); }
+    if (k.startsWith('palco')) { await respiro('palco'); const via = new Uint8Array(e.v), dietro = new Uint8Array(e.v); let n = 0; for (let i = 0; i < e.v; i++) { const x = Math.abs(pos[i * 3]), y = pos[i * 3 + 1], z = pos[i * 3 + 2]; via[i] = (x < 5.8 && y > 1.5 && y < 2.03 && z > 1.16 && z < 9.45) || (x < 20 && y > 2.04 && y < 12 && z > 1.165 && z < 14) ? 1 : 0; dietro[i] = y > 2.02 ? 1 : 0; }
+      for (let i = 0; i < ix.length; i += 3) { const a = ix[i], b = ix[i + 1], c = ix[i + 2]; if (via[a] && via[b] && via[c]) continue; if (dietro[a] && dietro[b] && dietro[c]) { const za = pos[a * 3 + 2], zb = pos[b * 3 + 2], zc = pos[c * 3 + 2]; if (Math.max(za, zb, zc) - Math.min(za, zb, zc) > .06) continue; } ix[n++] = a; ix[n++] = b; ix[n++] = c; } ix = ix.slice(0, n); }
     g.setIndex(new THREE.BufferAttribute(ix, 1)); const me = new THREE.Mesh(g, matSala(t ? 'TEX' : 'VER')); me.frustumCulled = false; me.name = k; sala.add(me); }
   // il sipario, raccolto ai lati
 
+  await respiro('schermo');
   // ───────── lo schermo gigante: riempie il boccascena da tenda a tenda. Lo stesso filmato del manifesto (colore nella metà sopra, sagoma sotto) sul rosso del ledwall, con le lettere ufficiali davanti ai corpi
   const nero = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); nero.needsUpdate = true; const v4 = () => new THREE.Vector4();
   // P = dove cadono le due celle (x sinistra, z in cima, larga, alta) · Fi = i loro ritagli nel filmato · Bu = da che quota a che quota i corpi si scuriscono dietro le lettere · Le = lettere (x sinistra, z base, larga, alta) · Ln = quanto è largo lo schermo e quanto è alto · Gw = mezza larghezza del chiarore
@@ -121,7 +125,7 @@ export async function creaSala(canvas, { dati = './', tre = new URL('../vendor/t
       return c; }
     vec3 schermo(vec2 p, float fine){ if (abs(p.x) > Ln.x || p.y > Ln.y) return vec3(0.); vec2 e = fine > .5 ? vec2(length(vec2(dFdx(p.x), dFdy(p.x))), length(vec2(dFdx(p.y), dFdy(p.y)))) : vec2(.03); return li(quadro(p, e, fine))*mix(1., mix(.84, 1.24, 1. - smoothstep(faro.z*.35, faro.z*1.35, length(p - faro.xy))), faro.w)*lume; }`;
   const VM = 'varying vec3 vW; void main(){ vW = (modelMatrix*vec4(position, 1.)).xyz; gl_Position = projectionMatrix*viewMatrix*vec4(vW, 1.); }';
-  const parete = new THREE.Mesh(new THREE.PlaneGeometry(26, 13), new THREE.ShaderMaterial({ uniforms: S, vertexShader: VM, fragmentShader: `varying vec3 vW; ${SCHERMO} void main(){ gl_FragColor = vec4(schermo(vW.xz, 1.), 2.); }` }));
+  const parete = new THREE.Mesh(new THREE.PlaneGeometry(26, 13), new THREE.ShaderMaterial({ uniforms: S, vertexShader: VM, fragmentShader: `varying vec3 vW; ${SCHERMO} void main(){ gl_FragColor = vec4(schermo(vW.xz, 1.), abs(vW.x) > Ln.x || vW.z > Ln.y ? 0. : 2.); }` }));
   parete.rotation.x = PI / 2; parete.position.set(0, LED, PAV + 6.5); parete.frustumCulled = false; scena.add(parete);
   // il pavimento del palco: nero lucido, riflette lo schermo e lo perde in un metro e mezzo
   const lucido = new THREE.Mesh(new THREE.PlaneGeometry(11.6, 3.14), new THREE.ShaderMaterial({ uniforms: S, vertexShader: VM, fragmentShader: `varying vec3 vW; ${SCHERMO}
@@ -136,10 +140,11 @@ export async function creaSala(canvas, { dati = './', tre = new URL('../vendor/t
     fragmentShader: `varying vec3 vW; varying float vO; uniform float uSala, lume; void main(){ float l = exp(-max(abs(vW.x) - ${TENDA.toFixed(2)}, 0.)*3.4)*lume, o = clamp(vO, 0., 1.); vec3 c = vec3(.050, .030, .028)*uSala*o + vec3(.60, .32, .28)*l*(.08 + .92*o*o); gl_FragColor = vec4(c*mix(1., .5, smoothstep(4., 9., vW.z)), 0.); }` })); m.frustumCulled = false; scena.add(m); return m; });
 
   // le lettere di fila, dipinte sul pavimento ai lati del corridoio: ci sono solo dall'alto
-  await document.fonts?.load('900 118px "Schibsted Grotesk"').catch(() => {});
+  await document.fonts?.load('900 118px "Schibsted Grotesk"').catch(() => {}); await respiro('segni');
   const segni = (() => { const c = document.createElement('canvas'), h = 14.6, x = c.getContext('2d'), righe = {}; c.width = 256; c.height = 3072; for (const n of Object.keys(sedie.posti)) righe[n[0]] = sedie.posti[n][1];
     x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '900 92px "Schibsted Grotesk", sans-serif'; for (const f in righe) { x.save(); x.translate(128, (-2.2 - righe[f]) / h * 3072); x.scale(1, 1.5); x.fillText(f, 0, 0); x.restore(); }
     const t = new THREE.CanvasTexture(c); t.anisotropy = 8; t.colorSpace = THREE.NoColorSpace; const m = new THREE.Mesh(new THREE.PlaneGeometry(1.2, h), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { t: { value: t }, o: { value: 0 } }, blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor, vertexShader: 'varying vec2 u; void main(){ u = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position, 1.); }', fragmentShader: 'varying vec2 u; uniform sampler2D t; uniform float o; void main(){ gl_FragColor = vec4(vec3(.17, .155, .145), texture2D(t, u).a*o); }' })); m.position.set(0, -2.2 - h / 2, .06); m.frustumCulled = false; m.renderOrder = 4; m.visible = false; scena.add(m); return m; })();
+  await respiro('lettere');
   // DOSE & DADDA per lo schermo, dai tracciati ufficiali. Attorno c'è un margine vuoto (ORLO), così ai bordi non resta un filo
   const ORLO = .012, alteL = lettere ? lettere.h / lettere.w : 1; if (lettere) { const c = document.createElement('canvas'), w = piccolo ? 1536 : 2048, m = w * ORLO, k = (w - 2 * m) / lettere.w, x = c.getContext('2d'); c.width = w; c.height = Math.ceil(lettere.h * k + 2 * m); x.setTransform(k, 0, 0, k, m, (c.height - lettere.h * k) / 2); x.fillStyle = '#fff'; for (const [dx, dy, p] of lettere.tracciati) { x.save(); x.translate(dx, dy); x.fill(new Path2D(p), 'evenodd'); x.restore(); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.NoColorSpace; t.anisotropy = 8; S.scritta.value = t; S.alta = c.height / c.width; }
 
@@ -152,6 +157,7 @@ export async function creaSala(canvas, { dati = './', tre = new URL('../vendor/t
   }
   const componi = (c) => { const a = comp[c < 1 ? 0 : 1], b = comp[c < 1 ? 1 : 2], q = c < 1 ? c : c - 1; for (let i = 0; i < 2; i++) S.P.value[i].lerpVectors(a.P[i], b.P[i], q); S.Bu.value.lerpVectors(a.Bu, b.Bu, q); S.Gw.value = lerp(a.Gw, b.Gw, q); S.Le.value.lerpVectors(a.Le, b.Le, q); S.Ln.value.set(lerp(13, 6.3, liscia(c, 0, .6)), lerp(14, 9.77, liscia(c, 0, .6))); };
 
+  await respiro('passaggi');
   // ───────── dopo il disegno: 1) i contorni e la luce della mano, 2) il filtro, 3) il bagliore, 4) la grana
   const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)), qS = new THREE.Scene().add(quad), qC = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); quad.frustumCulled = false;
   const pass = (f, u) => new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: u, vertexShader: 'varying vec2 u; void main(){ u = uv; gl_Position = vec4(position.xy, 0., 1.); }', fragmentShader: 'varying vec2 u; ' + f }), HF = { type: THREE.HalfFloatType, depthBuffer: false }, v2 = () => new THREE.Vector2(), tele = (o) => new THREE.WebGLRenderTarget(4, 4, o);
@@ -209,7 +215,7 @@ export async function creaSala(canvas, { dati = './', tre = new URL('../vendor/t
   const dis = (m, rt) => { quad.material = m; r.setRenderTarget(rt); r.render(qS, qC); };
 
   // ───────── camere
-  const punt = { x: 0, y: 0, sx: 0, sy: 0, on: 0, t: -99 }, posa = () => ({ pos: V(), q: new THREE.Quaternion(), fov: 50, sh: 0, sx: 0 }), staz = { ...posa(), sh0: 0, sx0: 0 }, da = { ...posa(), modo: 'led' }, aM = new THREE.Matrix4(), raggio = new THREE.Raycaster();
+  const punt = { x: 0, y: 0, sx: 0, sy: 0, on: 0, t: -99 }, posa = () => ({ pos: V(), q: new THREE.Quaternion(), fov: 50, sh: 0, sx: 0 }), staz = { ...posa(), sh0: 0, sx0: 0 }, da = { ...posa(), modo: 'led', occhi: 0 }, aM = new THREE.Matrix4(), aQ = new THREE.Quaternion(), raggio = new THREE.Raycaster();
   let dpr = 1, resa = 1, W = 0, H = 0, tempo = 0, ultimo = 0, ema = 16, conta = 0, preparato = false, fermoTempo = false;
   // dove la pagina lascia libera la tela, in punti: mappa = il rettangolo della platea vista dall'alto, sotto = dove cominciano le parole quando si è seduti
   const zone = { mappa: null, sotto: 0 };
@@ -217,13 +223,13 @@ export async function creaSala(canvas, { dati = './', tre = new URL('../vendor/t
   const guarda = (o, x, y, z) => { aM.lookAt(o.pos, tA.set(x, y, z), tB.set(0, 0, 1)); o.q.setFromRotationMatrix(aM); }, gradi = (f) => 2 * Math.atan(H / 2 / f) * 180 / PI, focale = (fov) => H / 2 / Math.tan(fov * PI / 360);
   // davanti allo schermo: un punto del manifesto cade sullo stesso punto della tela
   const stLed = (o) => { o.pos.set(0, LED - VICINO, Man.z - (H / 2 - Man.su) * Man.k); guarda(o, 0, LED, o.pos.z); o.fov = gradi(VICINO / Man.k); o.sh = o.sx = 0; };
-  // dall'alto: schermo e platea interi nel rettangolo che lascia libero la pagina. Più è stretto, più si guarda in giù. La lunghezza focale si calcola, così va bene su ogni finestra
-  const VISTA = { giu: [45, 26], R: [33, 24] }, orli = []; { const e = { x: [9, -9], y: [9, -99] }; for (const p of posti) if (!p.g) { const f = p.f; orli.push(V(f.x - .3, f.y - .3, 0), V(f.x + .3, f.y - .3, 0), V(f.x - .3, f.y, 1), V(f.x + .3, f.y, 1)); } for (const x of [-TENDA, TENDA]) for (const z of [PAV, 8.4]) orli.push(V(x, LED, z)); }
+  // dall'alto: schermo e platea interi nel rettangolo che lascia libero la pagina. Si guarda in giù quanto basta per riempirlo tutto: poco sul computer, di più sul telefono
+  const VISTA = { giu: [26, 54], R: [24, 35] }, orli = []; { const e = { x: [9, -9], y: [9, -99] }; for (const p of posti) if (!p.g) { const f = p.f; orli.push(V(f.x - .3, f.y - .3, 0), V(f.x + .3, f.y - .3, 0), V(f.x - .3, f.y, 1), V(f.x + .3, f.y, 1)); } for (const x of [-TENDA, TENDA]) for (const z of [PAV, 8.4]) orli.push(V(x, LED, z)); }
   function stAlto(o) {
     const z = scelta.zona; if (z) { o.pos.set(z.x, z.y - 7.4, 10.2); guarda(o, z.x, z.y + .1, .5); o.fov = 40; o.sh = H ? (H / 2 - (zone.mappa ? (zone.mappa.y0 + zone.mappa.y1) / 2 : H * .4)) / H : 0; o.sx = 0; return; }
-    const m = zone.mappa || { x0: W * .04, x1: W * .96, y0: H * .06, y1: H * .8 }, k = [W, H, m.x0, m.x1, m.y0, m.y1].join(); if (stAlto.k !== k) { stAlto.k = k; const a = liscia((m.x1 - m.x0) / (m.y1 - m.y0), .8, 1.35), giu = lerp(VISTA.giu[0], VISTA.giu[1], a) * PI / 180, R = lerp(VISTA.R[0], VISTA.R[1], a), c = Math.cos(giu), s = Math.sin(giu), py = -5.4 - R * c, pz = 1 + R * s; let x0 = 9, x1 = -9, y0 = 9, y1 = -9;
+    const m = zone.mappa || { x0: W * .04, x1: W * .96, y0: H * .06, y1: H * .8 }, k = [W, H, m.x0, m.x1, m.y0, m.y1].join(); if (stAlto.k !== k) { stAlto.k = k; for (let i = 0; i <= 14; i++) { const a = i / 14, giu = lerp(VISTA.giu[0], VISTA.giu[1], a) * PI / 180, R = lerp(VISTA.R[0], VISTA.R[1], a), c = Math.cos(giu), s = Math.sin(giu), py = -5.4 - R * c, pz = 1 + R * s; let x0 = 9, x1 = -9, y0 = 9, y1 = -9;
       for (const p of orli) { const dy = p.y - py, dz = p.z - pz, d = dy * c - dz * s, X = p.x / d, Y = -(dz * c + dy * s) / d; x0 = Math.min(x0, X); x1 = Math.max(x1, X); y0 = Math.min(y0, Y); y1 = Math.max(y1, Y); }
-      const f = Math.min((m.x1 - m.x0) / (x1 - x0), (m.y1 - m.y0) / (y1 - y0)); Object.assign(stAlto, { py, pz, f, sx: -((m.x0 + m.x1) / 2 - W / 2 - f * (x0 + x1) / 2) / W, sh: -((m.y0 + m.y1) / 2 - H / 2 - f * (y0 + y1) / 2) / H }); }
+      const fx = (m.x1 - m.x0) / (x1 - x0), fy = (m.y1 - m.y0) / (y1 - y0), f = Math.min(fx, fy); Object.assign(stAlto, { py, pz, f, sx: -((m.x0 + m.x1) / 2 - W / 2 - f * (x0 + x1) / 2) / W, sh: -((m.y0 + m.y1) / 2 - H / 2 - f * (y0 + y1) / 2) / H }); if (fy <= fx) break; } }
     o.pos.set(0, stAlto.py, stAlto.pz); guarda(o, 0, -5.4, 1); o.fov = gradi(stAlto.f); o.sh = stAlto.sh; o.sx = stAlto.sx; }
   // seduti: gli occhi di chi sta lì. Le loro facce stanno sempre tutte dentro, e sotto lo schermo si vedono le file davanti. Con due posti si sta appena dietro ai due schienali accesi
   const vicinanza = (i) => cam.aspect < .8 ? 1 : liscia(posti[i].f.y, -9, -2.9);
@@ -233,9 +239,11 @@ export async function creaSala(canvas, { dati = './', tre = new URL('../vendor/t
     const tx = lerp(x, 0, .85) - o.pos.x; guarda(o, o.pos.x + tx, 3, o.pos.z + Math.hypot(tx, 3 - o.pos.y) * Math.tan(p)); o.fov = gradi(F); o.sh = (H / 2 - F * alto - cima - Math.max(0, giu - cima - F * q) * .4) / H; o.sx = 0;
   }
   const stazione = (o) => scelta.modo === 'led' ? stLed(o) : scelta.modo === 'alto' ? stAlto(o) : stSeduto(o, scelta.posto);
+  // dove cadono i loro occhi sulla tela (0 = in cima, 1 = in fondo) per una camera qualsiasi
+  const occhiZ = (P) => (P[0].y - .219 * P[0].w + P[1].y - .266 * P[1].w) / 2, occhi = (pos, q, fov, sh, z) => { tB.set(0, LED, z).sub(pos).applyQuaternion(aQ.copy(q).invert()); return .5 - tB.y / -tB.z / Math.tan(fov * PI / 360) / 2 - sh; };
   const sposta = (s, x) => { if (Math.abs(s) + Math.abs(x) > .0005) cam.setViewOffset(W, H, x * W, s * H, W, H); else if (cam.view) cam.clearViewOffset(); };
   const volo = curva(.22, .30, .10, 1), strattone = curva(.34, 0, .14, 1);
-  const vola = (modo, dur) => { if (calma) dur = .001; da.modo = scelta.modo; da.pos.copy(cam.position); da.q.copy(cam.quaternion); da.fov = cam.fov; da.sh = staz.sh0; da.sx = staz.sx0; scelta.modo = modo; scelta.da0 = scelta.su; scelta.comp0 = scelta.comp; scelta.t = 0; scelta.dur = dur; if (scelta.sopra >= 0) suSopra(null, true); scelta.sopra = -1; conta = -60; };
+  const vola = (modo, dur) => { if (calma) dur = .001; da.modo = scelta.modo; da.pos.copy(cam.position); da.q.copy(cam.quaternion); da.fov = cam.fov; da.sh = staz.sh0; da.sx = staz.sx0; da.occhi = occhi(da.pos, da.q, da.fov, da.sh, occhiZ(S.P.value)); scelta.modo = modo; scelta.da0 = scelta.su; scelta.comp0 = scelta.comp; scelta.t = 0; scelta.dur = dur; if (scelta.sopra >= 0) suSopra(null, true); scelta.sopra = -1; conta = -60; };
   const tutta = () => { scelta.zona = null; punt.on = 0; suZona(false); vola('alto', .8); }, dallAlto = (dur = 1.25) => { scelta.zona = null; if (cam.aspect < 1) punt.on = 0; suZona(false); vola('alto', dur); };
   /** ci si siede: n = un posto o due vicini */
   const siediti = (n, dur) => { const v = (Array.isArray(n) ? n : [n]).map((k) => typeof k === 'number' ? k : trova(k)).filter((i) => i >= 0); if (!v.length) return; const vicini = scelta.modo === 'seduto'; scelta.posto = v[0]; scelta.scelti = v.slice(0, 2); punt.on = 0; scelta.avvisa = true; vola('seduto', dur || (vicini ? 1 : 1.5)); suScelto(scelta.scelti.map((i) => posti[i].n)); };
@@ -261,6 +269,7 @@ export async function creaSala(canvas, { dati = './', tre = new URL('../vendor/t
     scelta.su = alt ? Math.max(scelta.da0, liscia(e, 0, .45)) : led ? Math.max(scelta.da0, liscia(e, .5, .9)) : Math.min(scelta.da0, 1 - liscia(e, .45, .96)); scelta.comp = lerp(scelta.comp0, led ? 0 : alt ? 1 : 2 - vicinanza(scelta.posto), led ? liscia(e, .25, 1) : liscia(e, 0, .85)); S.on.value = 1 - Math.pow(1 - liscia(scelta.comp, .30, 1), 2); componi(scelta.comp);
     stazione(staz); if (dal) { const D0 = LED - da.pos.y, D1 = LED - staz.pos.y, D = lerp(D0, D1, e), s = Math.exp(lerp(Math.log(focale(da.fov) / D0), Math.log(focale(staz.fov) / D1), e)); cam.position.set(lerp(da.pos.x, staz.pos.x, e), LED - D, lerp(da.pos.z, staz.pos.z, e)); cam.fov = gradi(s * D); } else { cam.position.lerpVectors(da.pos, staz.pos, e); if (scelta.modo === 'seduto' && da.modo === 'alto') cam.position.z += Math.sin(e * PI) * .5; cam.fov = lerp(da.fov, staz.fov, e); }
     cam.quaternion.slerpQuaternions(da.q, staz.q, e); staz.sh0 = lerp(da.sh, staz.sh, e); staz.sx0 = lerp(da.sx, staz.sx, e);
+    if (dal && e < 1) staz.sh0 += occhi(cam.position, cam.quaternion, cam.fov, staz.sh0, occhiZ(S.P.value)) - lerp(da.occhi, occhi(staz.pos, staz.q, staz.fov, staz.sh, occhiZ(comp[led ? 0 : alt ? 1 : 2].P)), e);
     // la mano sposta la testa, e la camera respira sempre
     punt.sx += ((punt.on ? punt.x : 0) - punt.sx) * (1 - Math.exp(-dt * 3)); punt.sy += ((punt.on ? punt.y : 0) - punt.sy) * (1 - Math.exp(-dt * 3)); const vivo = led ? 0 : (dal ? liscia(e, .7, 1) : e) * .35;
     cam.position.x += (punt.sx * .26 + Math.sin(tempo * .31) * .07) * vivo; cam.position.z += (-punt.sy * .10 + Math.sin(tempo * .43 + 1) * .025) * vivo; cam.position.y += Math.sin(tempo * .24) * .10 * vivo; if (vivo) { cam.rotateY(-punt.sx * (alt ? .022 : .10) * vivo / .35); cam.rotateX(-punt.sy * (alt ? .015 : .05) * vivo / .35); }

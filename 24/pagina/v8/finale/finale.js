@@ -29,13 +29,17 @@ export function creaFinale(el, opz = {}) {
 
   const mano = segueMano(palco, { signal, calma, minimo: 90, apertura: largo, campo: () => [su + largo() * .5 + 20, Math.max(occhi(), cima - largo() * .42), cima - 8], giro: () => { const o = occhi(), t = testaH(); return [[o, 3.4], [o + t * .34, 2.6], [o + t * .05, 3], [o + t * .2, 2.2]]; } });
   const stile = {
-    clip: CLIP, base, tel: piccolo || !!navigator.connection?.saveData, fondo: 'rosso', posa, sotto: 'ledwall', primo: calma ? null : { pc: base + 'primo.webp', tel: base + 'primo-tel.webp' }, fotogramma: 2, luce: opz.luce || [1.22, 1.60], colore: [...VERO], fermo: calma,
+    clip: CLIP, base, tel: piccolo || !!navigator.connection?.saveData, fondo: 'rosso', posa, sotto: 'ledwall', primo: { pc: base + 'primo.webp', tel: base + 'primo-tel.webp' }, luce: opz.luce || [1.22, 1.60], colore: [...VERO], fermo: calma,
     buio: () => [Math.min(occhi() + testaH() * .52, cima - H * .05), cima + H * .05, .22], piede: [.97, 1], voce: () => BOCCA.map(([x, y], i) => [celle[i].x + celle[i].h * x, celle[i].y + celle[i].h * y]),
     ogni: passo, caduta: () => { el.classList.remove('fi-viva'); if (!viva) el.classList.add('fi-ferma'); },
   };
   const stampa = creaStampa(tela, stile);
 
+  /** con riduci movimento: una fotografia, con la striscia ferma e larga da sopra i capelli fino al titolo. Se il bordo di sopra finirebbe sotto la testata, resta fuori */
+  const fotografia = () => { stampa.disegna(); const o = occhi(), h = testaH(), su1 = o - h * .60, a = su1 < su + 84 ? -60 - W * .03 : su1, b = Math.min(o + h * .66, soglia()); Object.assign(stampa.striscia, { y: (a + b) / 2, apertura: b - a, pendenza: -.03, avanza: 1, alza: .3 }); stampa.disegna(); };
+
   function passo(t, ms, s) {
+    if (calma) return;
     const dt = Math.min(.05, ms / 1000), q = passata(), prima = p; mano.passo(t, ms, s); if (p < 0) { p = q; staccato = q > STACCA; giuPezzo = +staccato; } p += (q - p) * (1 - Math.exp(-dt * 15)); if (Math.abs(q - p) < .0004) p = q; vp += ((p - Math.max(prima, 0)) / Math.max(dt, .004) - vp) * (1 - Math.exp(-dt * 10));
     const S = s.striscia, k = lim(p / (STACCA - .04)), segue = dolce(lim(k / .3)), e = k * (.55 + .45 * k), l = largo() / 2, o = occhi(), fiato = Math.sin(t * .0011) * 6 * dolce(lim(k * 3));
     if (k > 0) {
@@ -58,9 +62,9 @@ export function creaFinale(el, opz = {}) {
   $('.fi-manda')?.addEventListener('click', async (e) => { e.preventDefault(); if (!navigator.share) return copia(); try { await navigator.share({ text: MSG, url: link() }); } catch (x) { if (x.name !== 'AbortError') copia(); } }, { signal });
 
   const pronta = (async () => {
-    el.classList.add('fi-corre'); stampa.accendi({ salita: false }); if (!await stampa.pronta || signal.aborted) return false;
-    if (calma) { posa(tela.clientWidth, tela.clientHeight); Object.assign(stampa.striscia, { y: occhi() + testaH() * .02, apertura: testaH() * 1.3, pendenza: -.03 }); stampa.disegna(); }
+    el.classList.add(calma ? 'fi-ferma' : 'fi-corre'); stampa.accendi({ salita: false }); if (!await stampa.pronta || signal.aborted) return false;
+    if (calma) { stampa.spegni(); fotografia(); addEventListener('resize', () => requestAnimationFrame(fotografia), { signal, passive: true }); }
     requestAnimationFrame(() => requestAnimationFrame(() => { viva = true; el.classList.add('fi-viva'); })); return true;
   })();
-  return { pronta, stampa, mano, parti: () => { if (!morto) stampa.accendi({ salita: false }); }, ferma: () => stampa.spegni(), stato: () => ({ ...stampa.stato(), p: +p.toFixed(4), cade: +giuPezzo.toFixed(3), staccato, colore: stile.colore.map((v) => +v.toFixed(2)), striscia: { ...stampa.striscia }, misure: { W, H, su, corsa, cima, soglia: celle.length ? soglia() : 0, occhi: celle.length ? occhi() : 0, testa: celle.length ? testaH() : 0 } }), distruggi() { morto = true; stop.abort(); stampa.distruggi(); el.classList.remove('fi-viva', 'fi-vera'); } };
+  return { pronta, stampa, mano, parti: () => { if (!morto && !calma) stampa.accendi({ salita: false }); }, ferma: () => stampa.spegni(), stato: () => ({ ...stampa.stato(), p: +p.toFixed(4), cade: +giuPezzo.toFixed(3), staccato, colore: stile.colore.map((v) => +v.toFixed(2)), striscia: { ...stampa.striscia }, misure: { W, H, su, corsa, cima, soglia: celle.length ? soglia() : 0, occhi: celle.length ? occhi() : 0, testa: celle.length ? testaH() : 0 } }), distruggi() { morto = true; stop.abort(); stampa.distruggi(); el.classList.remove('fi-viva', 'fi-vera'); } };
 }

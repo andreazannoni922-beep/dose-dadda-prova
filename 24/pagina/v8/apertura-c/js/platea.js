@@ -24,7 +24,7 @@ const DENTRO = `<div class="ap-s-scena"></div><p class="ap-s-qui" aria-hidden="t
 export function creaPlatea(sezione, { stampa, mano, manifesto, primo, dati, tre, calma, signal }) {
   const D = document, el = D.createElement('div'); el.className = 'ap-sala'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'ap-s-h'); el.innerHTML = DENTRO; el.tabIndex = -1; el.inert = true; const orlo = D.createElement('div'); orlo.className = 'ap-s-orlo'; D.body.append(orlo, el);
   const $ = (s) => el.querySelector(s), scena = $('.ap-s-scena'), qui = $('.ap-s-qui'), testi = $('.ap-s-testi'), h2 = $('.ap-s-h'), nome = $('.ap-s-nome'), nota = $('.ap-s-nota'), piu = $('.ap-s-piu'), torna = $('.ap-s-torna'), sF = $('.ap-s-f'), sN = $('.ap-s-n'), voce = $('.ap-s-dice'), bottone = sezione.querySelector('.ap-scegli'), pezzi = [sezione.querySelector('.ap-stampa'), sezione.querySelector('.ap-testi')], caduta = pezzi[1], tinta = D.querySelector('meta[name=theme-color]');
-  for (const s of ['.ap-quando', '.ap-prezzo']) $('.ap-s-info').append(sezione.querySelector(s).cloneNode(true)); $('.ap-atti').append(sezione.querySelector('.ap-atti a').cloneNode(true));
+  for (const s of ['.ap-quando', '.ap-prezzo']) $('.ap-s-info').append(sezione.querySelector(s).cloneNode(true)); $('.ap-atti').append(sezione.querySelector('.ap-atti a:not(.ap-scegli)').cloneNode(true));
   for (const f in FILE) sF.add(new Option(f, f));
   const S = { stato: 'chiusa', scelti: [], sopra: null, sola: false, zona: false }, stretto = () => innerWidth / innerHeight <= .8, tocco = matchMedia('(hover:none) and (pointer:coarse)').matches;
   let P = null, tela = null, carico = null, rotta = false, gesto = null, foglio = null, spinta = false, fuoco = null, immagine = null, tolti = [], tintaPrima = '', lontano = false, eraAccesa = false, taglio = null, fretta = false, gesto0 = performance.now();
@@ -78,7 +78,7 @@ export function creaPlatea(sezione, { stampa, mano, manifesto, primo, dati, tre,
   const parte = (Q) => { if (S.scelti.length) Q.siediti(S.scelti, 1.7); else Q.dallAlto(1.15); };
 
   /* da un altro punto della pagina: si strappa la pagina, dal basso, con il suo filo di carta */
-  const davanti = () => { const b = bottone.getBoundingClientRect(), e = D.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); return !!e && bottone.contains(e); };
+  const davanti = (x = bottone) => { const b = x.getBoundingClientRect(), e = D.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); return !!e && x.contains(e); };
   function strappaPagina(verso, fine) {
     const w = innerWidth, h = el.offsetHeight, n = Math.round(lim(w / 15, 26, 110)), sale = w * .045, d = [], f = []; let z = 0; for (let i = 0; i <= n; i++) { z = z * .74 + (Math.random() - .5) * 26; d.push(z + (Math.random() - .5) * 8); f.push(5 + Math.random() * 10); }
     const bordo = (y, carta) => `polygon(${d.map((q, i) => `${(w * i / n).toFixed(1)}px ${(y + q - (i / n - .5) * 2 * sale - (carta ? f[i] : 0)).toFixed(1)}px`).join(',')},${w}px ${h + 140}px,0px ${h + 140}px)`, giu = h + sale + 50, su = -sale - 50, o = { duration: verso > 0 ? 620 : 480, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'both' };
@@ -93,14 +93,14 @@ export function creaPlatea(sezione, { stampa, mano, manifesto, primo, dati, tre,
     if (tinta) { tintaPrima = tinta.content; tinta.content = '#0a0706'; } if (!S.link) { history.pushState({ ...history.state, apSala: 1 }, ''); spinta = true; } stampa.presta(true); scrivi(); el.focus({ preventScroll: true });
     // se la sala non è ancora pronta si resta sui colori veri del manifesto, poi si prosegue: niente caricamenti da guardare
     const poi = () => { el.classList.add('ap-s-attesa'); carico.then((Q) => { if (S.stato === 'chiusa' || S.stato === 'chiude') return; el.classList.remove('ap-s-attesa'); if (!Q) return via(); accendi(Q); stampa.fogli.sotto = 0; requestAnimationFrame(() => { via(); parte(Q); }); }); };
-    if (viva) gesto = { verso: 1, W: m.W, H: m.H, fine: () => { if (S.stato === 'apre') aperto(); if (P && stampa.fogli.sotto === 0) via(); else poi(); } }; else { via(); aperto(); if (P) { accendi(P); parte(P); } else poi(); if (lontano && !calma) strappaPagina(1); }
+    if (viva) gesto = { verso: 1, W: m.W, H: m.H, fine: () => { if (S.stato === 'apre') aperto(); if (P && stampa.fogli.sotto === 0) via(); else poi(); } }; else { via(); aperto(); if (P) { accendi(P); parte(P); } else poi(); if (lontano && !calma) { mostra(false); setTimeout(() => { if (S.stato === 'alto' || S.stato === 'seduto') mostra(true); }, 430); strappaPagina(1); } }
   }
   function chiudi({ subito = false, storia = true } = {}) {
     if (S.stato === 'chiusa' || S.stato === 'chiude') return; const era = S.stato, g = gesto, viva = !!foglio?.classList.contains('ap-viva') && !calma && !subito; passa('chiude'); mostra(false); el.classList.remove('ap-s-attesa'); S.sopra = null; qui.classList.remove('on');
     if (spinta && storia) history.back(); else if (new URLSearchParams(location.search).has('posto')) senzaPosto(); spinta = S.link = false; if (foglio) foglio.style.visibility = '';
     const fine = () => {
       P?.ferma(); stampa.fogli.alto = [0, 0, 0]; stampa.fogli.basso = [0, 0, 0]; stampa.fogli.sotto = 1; caduta.style.transform = caduta.style.transformOrigin = ''; if (foglio) { sezione.prepend(pezzi[0]); pezzi[0].after(pezzi[1]); foglio.remove(); foglio = null; } gesto = null; D.documentElement.classList.remove('in-sala');
-      el.classList.remove('ap-aperta', 'ap-s-seduto', 'ap-s-zona'); el.inert = true; tolti.forEach((x) => { x.inert = false; }); tolti = []; if (tinta && tintaPrima) tinta.content = tintaPrima; S.scelti = []; S.zona = false; passa('chiusa'); scrivi(); mano.libera(true); stampa.presta(false); if (eraAccesa) stampa.accendi({ salita: false }); if (fuoco?.isConnected) fuoco.focus({ preventScroll: true });
+      el.classList.remove('ap-aperta', 'ap-s-seduto', 'ap-s-zona'); el.inert = true; tolti.forEach((x) => { x.inert = false; }); tolti = []; if (tinta && tintaPrima) tinta.content = tintaPrima; S.scelti = []; S.zona = false; passa('chiusa'); scrivi(); mano.libera(true); stampa.presta(false); if (eraAccesa) stampa.accendi({ salita: false }); if (fuoco?.isConnected && fuoco !== D.body && davanti(fuoco)) fuoco.focus({ preventScroll: true });          // mai su un manifesto coperto: il muro ci andrebbe
     };
     if (lontano && !calma && !subito) return strappaPagina(-1, fine); if (!viva) return fine(); const m = manifesto(); stampa.fogli.sotto = P ? 0 : 1; gesto = { verso: -1, W: m.W, H: m.H, da: g ? performance.now() - (1 - (g.v || 0)) * DURA : undefined, fine }; if (P) P.alLed(era === 'seduto' ? .8 : .76); stampa.accendi({ salita: false });
   }

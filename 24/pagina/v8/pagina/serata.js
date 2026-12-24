@@ -2,11 +2,15 @@
 import { creaStoria } from '../storia/storia.js'; import { creaAperturaManifesto } from '../apertura-c/js/apertura.js'; import { creaMuro } from '../muro/muro.js';
 const $ = (s) => document.querySelector(s), root = document.documentElement, TINTE = { rosso: '#b0261e', carta: '#efe8e2', nero: '#0e0b0a' };
 
-export function creaSerata({ fermo = matchMedia('(prefers-reduced-motion:reduce)').matches } = {}) {
+/** sala = { dati, tre } dove stanno i file del teatro (di suo accanto all'apertura) */
+export function creaSerata({ fermo = matchMedia('(prefers-reduced-motion:reduce)').matches, sala = {} } = {}) {
   const muro = $('#muro'), casaOc = $('#m-oc'), barra = $('#barra'), dopo = $('.mu-dopo'), cima = $('meta[name=theme-color]'), P = {}, avvisa = (n) => (e) => { console.warn(n, e); root.classList.add('senza-' + n); };
   P.storia = creaStoria(muro, { muro: true });
   for (const v of P.storia.vive) { v.sez.addEventListener('mf-strappo', () => v.s?.pausa()); v.sez.addEventListener('mf-intero', () => v.s?.accendi()); }          // mentre il manifesto si rompe la figura sta ferma: è carta
-  casaOc.addEventListener('mf-vista', () => { try { P.apertura ? P.apertura.parti() : P.apertura = creaAperturaManifesto($('#oc'), { subito: scrollY > 40 || !!location.hash }); } catch (e) { avvisa('apertura')(e); } }); casaOc.addEventListener('mf-via', () => P.apertura?.ferma());
+  casaOc.addEventListener('mf-vista', () => { try { P.apertura ? P.apertura.parti() : P.apertura = creaAperturaManifesto($('#oc'), { ...sala, subito: scrollY > 40 || !!location.hash }); } catch (e) { avvisa('apertura')(e); } }); casaOc.addEventListener('mf-via', () => P.apertura?.ferma());
+
+  /** «Scegli il posto» da qualsiasi punto: il manifesto si strappa e c'è il teatro; «Torna» riporta esattamente qui */
+  P.posti = (v) => { try { P.apertura ||= creaAperturaManifesto($('#oc'), { ...sala, spenta: true, subito: true }); return P.apertura.apriSala(v); } catch (e) { avvisa('apertura')(e); } };
 
   // la data: le lettere strappate e «Salva la data». Leggera: si carica appena il browser ha finito con l'apertura
   const sd = $('#informazioni'); if (sd) (window.requestIdleCallback || ((f) => setTimeout(f, 300)))(() => import('../data/data.js').then((m) => { P.data = m.creaData(sd, { fermo, tendina: true }); }).catch(avvisa('data')), { timeout: 1200 });

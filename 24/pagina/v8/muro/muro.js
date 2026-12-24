@@ -38,7 +38,7 @@ export function creaMuro(cont, { fermo = matchMedia('(prefers-reduced-motion: re
   // la mano (o la bocca) muove un attimo il manifesto e la sua carta, insieme: una spinta da dietro, uno strattone
   let spinto = -1; function spingi(i, T) {
     const z = T?.spinta ? T.spinta(T.p) : ''; if (spinto >= 0 && (spinto !== i || !z)) { M[spinto].style.transform = tela.style.transform = ''; spinto = -1; } if (!z) return;
-    if (spinto !== i) { M[i].style.transformOrigin = tela.style.transformOrigin = `${T.cx.toFixed(1)}px ${T.cy.toFixed(1)}px`; spinto = i; } M[i].style.transform = tela.style.transform = z;
+    if (spinto !== i) { M[i].style.transformOrigin = tela.style.transformOrigin = (T.perno || [T.cx, T.cy]).map((v) => v.toFixed(1) + 'px').join(' '); spinto = i; } M[i].style.transform = tela.style.transform = z;
   }
   // tutto si prepara a riposo, un pezzo alla volta: la tela e i suoi programmi, il taglio del primo manifesto, un disegno a vuoto. Quando si scorre non c'è più niente da caricare
   const riposo = (f, entro = 900) => window.requestIdleCallback ? requestIdleCallback(f, { timeout: entro }) : setTimeout(f, 90);

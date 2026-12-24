@@ -184,8 +184,8 @@ function morsi(T, r) {
       const z = A.poi; if (z && z !== A) { const a = A.P[A.P.length - 1], b = z.P[0], f0 = Math.atan2(-a[3], -a[2]); let df = Math.atan2(-b[3], -b[2]) - f0; df = Math.atan2(Math.sin(df), Math.cos(df)); const n = Math.max(1, Math.ceil(Math.abs(df) / .5)); for (let i = 0; i < n; i++) { const t1 = f0 + df * i / n, t2 = f0 + df * (i + 1) / n, q = (t, D) => v(a[0] + Math.cos(t) * D, a[1] + Math.sin(t) * D, D, a[4], s, Math.cos(t) * LUCE[0] + Math.sin(t) * LUCE[1], 6 * u); q(t1, 0); q(t1, fuo); q(t2, fuo); } }
     }
   };
-  // la bocca tira: il foglio la segue un attimo e torna a posto
-  T.spinta = (p) => { let x = 0, y = 0, g = 0; B.forEach((b, i) => { const k = (p - b.t) / .15; if (k <= 0 || k >= 1) return; const f = Math.sin(Math.PI * Math.pow(k, .6)) * (1 - k * .3), dx = b.x0 - b.x, dy = b.y0 - b.y, d = Math.hypot(dx, dy) || 1; x += dx / d * f * 15 * u; y += dy / d * f * 15 * u; g += (i % 2 ? -1 : 1) * f * .35; }); return Math.abs(x) + Math.abs(y) > .05 ? `translate(${x.toFixed(2)}px,${y.toFixed(2)}px) rotate(${g.toFixed(3)}deg)` : ''; };
+  // la bocca tira: il foglio, fermo a sinistra, le va dietro un attimo e torna a posto
+  T.perno = [0, T.su + T.vh * .5]; T.spinta = (p) => { let f = 0; for (const b of B) { const k = (p - b.t) / .15; if (k > 0 && k < 1) f += Math.sin(Math.PI * Math.pow(k, .6)) * (1 - k * .3); } return f > .01 ? `scale(${(1 + f * (alto ? .018 : .012)).toFixed(4)})` : ''; };
   T.chiude = 620; T.alza = 1;
   // a ogni morso si stacca un boccone, che se ne va dalla parte della bocca, e qualche briciola
   const cade = []; B.forEach((b, i) => { const giu = r() < .5 ? 1 : -1; for (let j = 0; j < (tel ? 1 : 2); j++) cade.push({ p: b.t + .03 + j * .012, b, a: (j ? -giu : giu) * mix(.2, .9, r()), v: mix(.75, 1.25, r()), l: j ? mix(.4, .6, r()) : mix(.9, 1.25, r()), q: j ? .75 : .5 }); });
