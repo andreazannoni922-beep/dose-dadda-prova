@@ -30,6 +30,7 @@ export function creaStoria(radice, { muro = false, qui = new URL('./', import.me
   function muore(v) { if (!v.s) return; v.casa.classList.remove('viva'); v.s.distruggi(); v.tela.remove(); v.s = v.tela = null; }
   const di = (sez) => vive.filter((v) => v.sez === sez), sgombra = (sez) => { const i = S.indexOf(sez); vive.forEach((v) => { if (Math.abs(S.indexOf(v.sez) - i) > 1) muore(v); }); };
   const dai = (sez, su) => { if (su) sgombra(sez); di(sez).forEach((v) => { su ? nasce(v).accendi() : v.s?.spegni(); }); };
+  if (fermo) return { vive, distruggi() { fine.abort(); misura.disconnect(); } };          // riduci movimento: restano le stampe ferme, gia' nel momento giusto
   if (muro) for (const sez of S) { sez.addEventListener('mf-vista', () => dai(sez, true), { signal }); sez.addEventListener('mf-via', () => dai(sez, false), { signal }); sez.addEventListener('mf-pronto', () => di(sez).forEach((v) => nasce(v).carica()), { signal }); }
   else { const o = new IntersectionObserver((L) => L.forEach((e) => dai(e.target, e.isIntersecting)), { threshold: .12 }); S.forEach((s) => o.observe(s)); signal.addEventListener('abort', () => o.disconnect()); }
   return { vive, distruggi() { fine.abort(); misura.disconnect(); vive.forEach(muore); } };

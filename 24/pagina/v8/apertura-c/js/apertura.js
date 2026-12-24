@@ -8,9 +8,10 @@ const lim = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
 /**
  * sezione = .ap · clip = cartella con loro.mp4, loro-tel.mp4 e clip.json · primi = cartella con i primi fotogrammi · dati = cartella della sala · subito = niente ingresso
- * restituisce { parti, ferma, stato, distruggi, pronta, stampa, platea }. Eventi sulla sezione: «ap-stato» { stato, aperta }, «ap-posto» { posti: ['I18', 'I19'] }
+ * tre = indirizzo di three.module.js · spenta = si crea senza accenderla (quando «Scegli il posto» si tocca più in basso e il manifesto non si è ancora visto)
+ * restituisce { parti, ferma, apriSala(posti), stato, distruggi, pronta, stampa, platea }. Eventi sulla sezione: «ap-stato» { stato, aperta }, «ap-posto» { posti: ['I18', 'I19'] }
  */
-export function creaAperturaManifesto(sezione, { clip = new URL('../../manifesti/clip/', import.meta.url).href, primi = new URL('../../stampa/primi/', import.meta.url).href, dati = new URL('../dati/', import.meta.url).href, subito = false } = {}) {
+export function creaAperturaManifesto(sezione, { clip = new URL('../../manifesti/clip/', import.meta.url).href, primi = new URL('../../stampa/primi/', import.meta.url).href, dati = new URL('../dati/', import.meta.url).href, tre, subito = false, spenta = false } = {}) {
   const $ = (s) => sezione.querySelector(s), tela = $('.ap-tela'), figure = [$('.ap-dose'), $('.ap-dadda')], testi = $('.ap-testi'), calma = matchMedia('(prefers-reduced-motion: reduce)').matches, stop = new AbortController(), { signal } = stop;
   const alto = () => innerWidth / innerHeight <= .8, basso = () => !alto() && innerHeight <= 520; let W = 0, H = 0, cima = 0, lett = 0, testa = 86, celle = [];
   /** le misure sono quelle del CSS: le due <img> dicono dove stanno le persone, così la tela combacia e senza WebGL non cambia niente */
@@ -24,12 +25,12 @@ export function creaAperturaManifesto(sezione, { clip = new URL('../../manifesti
     ogni: (t, dt, s) => { if (!platea?.passo(t, s)) mano.passo(t, dt, s); }, caduta: () => sezione.classList.remove('ap-viva'),
   });
   const manifesto = () => { const r = tela.getBoundingClientRect(); return { W: r.width, H: r.height, top: r.top, left: r.left, celle: stampa.celle, buio: buio(r.width, r.height), colore: [1.28, 1.34] }; };
-  const platea = creaPlatea(sezione, { stampa, mano, manifesto, dati, calma, signal, primo: () => primi + (stampa.stato().tel ? 'loro-tel.webp' : 'loro.webp') });
+  const platea = creaPlatea(sezione, { stampa, mano, manifesto, dati, tre, calma, signal, primo: () => primi + (stampa.stato().tel ? 'loro-tel.webp' : 'loro.webp') });
   const pronta = (async () => {
-    if (!subito && !calma) mano.strappa({ attesa: 500, durata: 640 }); stampa.accendi({ salita: false }); if (!await stampa.pronta || signal.aborted) return false;
+    if (!subito && !calma && !spenta) mano.strappa({ attesa: 500, durata: 640 }); if (spenta) stampa.carica(); else stampa.accendi({ salita: false }); if (!await stampa.pronta || signal.aborted) return false;
     if (calma) { mano.passo(performance.now(), 16, stampa); stampa.disegna(); } requestAnimationFrame(() => requestAnimationFrame(() => sezione.classList.add('ap-viva'))); return true;
   })();
   pronta.then((si) => { if (si && !platea.link()) setTimeout(() => platea.scalda(), subito ? 600 : 1500); });
   for (const e of ['pointerdown', 'keydown']) addEventListener(e, () => mano.salta(), { signal, passive: true });
-  return { stampa, mano, pronta, platea, parti() { if (!platea.aperta) stampa.accendi({ salita: false }); }, ferma() { if (!platea.aperta) stampa.spegni(); }, stato: () => ({ ...stampa.stato(), striscia: { ...stampa.striscia }, sala: platea.stato() }), distruggi() { stop.abort(); stampa.distruggi(); } };
+  return { stampa, mano, pronta, platea, parti() { if (!platea.aperta) stampa.accendi({ salita: false }); }, ferma() { if (!platea.aperta) stampa.spegni(); }, apriSala: (posti) => pronta.then(() => platea.apri(posti)), stato: () => ({ ...stampa.stato(), striscia: { ...stampa.striscia }, sala: platea.stato() }), distruggi() { stop.abort(); stampa.distruggi(); } };
 }

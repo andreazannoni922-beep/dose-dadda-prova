@@ -29,15 +29,16 @@ void main(){vec2 q=vM/uU;
 const OMBRA_V = `precision highp float;attribute vec2 aP;attribute vec4 aE;varying vec4 vE;uniform vec2 uR;void main(){vE=aE;gl_Position=vec4(aP.x/uR.x*2.-1.,1.-aP.y/uR.y*2.,0.,1.);}`;
 const OMBRA_F = `precision highp float;varying vec4 vE;uniform float uK;void main(){float b=vE.w,a=uK*smoothstep(-b,b,vE.x)*smoothstep(-b,b,vE.y)*vE.z;gl_FragColor=vec4(0.,0.,0.,a);}`;
 const BORDO_V = `precision highp float;attribute vec2 aP;attribute vec4 aE;attribute float aH;varying vec4 vE;varying float vH;uniform vec2 uR;void main(){vE=aE;vH=aH;gl_Position=vec4(aP.x/uR.x*2.-1.,1.-aP.y/uR.y*2.,0.,1.);}`;
-const BORDO_F = RUM + `varying vec4 vE;varying float vH;uniform float uU;
-void main(){float q=vE.y/uU,D=vE.x/uU,s=vE.z,H=vH/uU,sot=smoothstep(0.,16.,H);
+const BORDO_F = RUM + `varying vec4 vE;varying float vH;uniform float uU,uA;
+void main(){float q=vE.y/uU,D=vE.x/uU,s=vE.z,H=vH/uU,sot=max(smoothstep(0.,16.,H),step(.5,uA));
  float gro=n(vec2(q*.017,s)),med=n(vec2(q*.08,s+3.)),fin=n(vec2(q*.45,s+6.));
  float den=-(1.4+44.*gro*gro*gro*med+7.*med*fin),fuo=.5+2.6*fin*med+1.8*n(vec2(q*1.6,s+9.))+6.*smoothstep(.74,.97,n(vec2(q*.6+D*.25,s+12.)));
  den=max(den,-H*.55-.2);fuo*=.25+.75*sot;
  float bi=smoothstep(den-.4,den+.8,D)*(1.-smoothstep(fuo-.5,fuo+.6,D));
  vec3 c=vec3(.972,.955,.932)*(.8+.16*n(vec2(q*.34,D*.9+s))+.1*n(vec2(q*1.3,D*1.7)));c*=mix(.8,1.,smoothstep(den,den+3.5,D));
  float o=max(0.,D-1.),om=mix(.34*exp(-o/4.5)+.1*exp(-o/15.),.62*exp(-o/9.)+.2*exp(-o/26.),smoothstep(-.35,.7,vE.w));om*=step(0.,D)*(1.-smoothstep(30.,45.,D))*sot;
- gl_FragColor=vec4(c*bi,bi+(1.-bi)*om);}`;
+ float al=uA*step(D,0.)*exp(D/13.)*smoothstep(-34.,-16.,D)*(.72+.56*n(vec2(q*.05,s+15.))),lu=max(0.,vE.w)*al*.17;om+=(.12+.5*max(0.,-vE.w))*al;                    // vicino allo strappo la carta è rialzata: prende luce da una parte e ombra dall'altra
+ gl_FragColor=vec4(c*bi+(1.-bi)*lu,bi+(1.-bi)*min(1.,om+lu));}`;
 
 const GONFIO_V = `precision highp float;attribute vec2 aP,aQ;varying vec2 vQ;uniform vec2 uR;void main(){vQ=aQ;gl_Position=vec4(aP.x/uR.x*2.-1.,1.-aP.y/uR.y*2.,0.,1.);}`;
 const GONFIO_F = RUM + `varying vec2 vQ;uniform float uK,uS;
@@ -46,17 +47,21 @@ void main(){float h0=alt(vQ),e=.012;vec2 g=vec2(alt(vQ+vec2(e,0.))-h0,alt(vQ+vec
 
 export function creaCarta(tela, { dprMax = 2 } = {}) {
   const gl = tela.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: true, depth: true, stencil: false }); if (!gl) return null;
-  const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error(gl.getShaderInfoLog(x)); return x; };
-  const prog = (v, f, at) => { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, v)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, f)); at.forEach((a, i) => gl.bindAttribLocation(p, i, a[0])); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error(gl.getProgramInfoLog(p)); const u = {}; for (let i = 0, N = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < N; i++) { const k = gl.getActiveUniform(p, i).name; u[k] = gl.getUniformLocation(p, k); } return { p, u, at, passo: at.reduce((a, b) => a + b[1], 0) * 4, buf: gl.createBuffer() }; };
-  let L, O, B, G, idx, W = 0, H = 0, d = 1, viva = true;
+  // i programmi partono tutti insieme e si raccolgono dopo, a compilazione finita: chi scorre non aspetta mai la scheda video
+  const insieme = gl.getExtension('KHR_parallel_shader_compile'), sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); return x; };
+  const prog = (v, f, at) => { const p = gl.createProgram(), V = sh(gl.VERTEX_SHADER, v), F = sh(gl.FRAGMENT_SHADER, f); gl.attachShader(p, V); gl.attachShader(p, F); at.forEach((a, i) => gl.bindAttribLocation(p, i, a[0])); gl.linkProgram(p); return { p, V, F, u: {}, at, passo: at.reduce((a, b) => a + b[1], 0) * 4, buf: gl.createBuffer() }; };
+  const raccogli = (P) => { if (!gl.getProgramParameter(P.p, gl.LINK_STATUS)) { if (gl.isContextLost()) return; throw new Error(gl.getShaderInfoLog(P.V) || gl.getShaderInfoLog(P.F) || 'programma'); } for (let i = 0, N = gl.getProgramParameter(P.p, gl.ACTIVE_UNIFORMS); i < N; i++) { const k = gl.getActiveUniform(P.p, i).name; P.u[k] = gl.getUniformLocation(P.p, k); } };
+  let L, O, B, G, idx, W = 0, H = 0, d = 1, viva = true, letti = false;
   const C = 64, R = 10, FL = 12, vert = new Float32Array((C + 1) * (R + 1) * FL), OC = 12, OR = 5, ombra = new Float32Array((OC + 1) * (OR + 1) * 6), bordi = new Float32Array(3600 * 6 * 7);
   const griglia = (c, r) => { const I = []; for (let i = 0; i < c; i++) for (let j = 0; j < r; j++) { const a = i * (r + 1) + j, b = a + r + 1; I.push(a, b, a + 1, a + 1, b, b + 1); } return new Uint16Array(I); };
-  const IL = griglia(C, R), IO = griglia(OC, OR);
+  const N4 = 7, IL = griglia(C, R), IO = griglia(OC, OR), IB = griglia(N4, 1);
   function prepara() {
+    letti = false;
     L = prog(LEMBO_V, LEMBO_F, [['aP', 3], ['aN', 3], ['aM', 2], ['aE', 4]]); O = prog(OMBRA_V, OMBRA_F, [['aP', 2], ['aE', 4]]); B = prog(BORDO_V, BORDO_F, [['aP', 2], ['aE', 4], ['aH', 1]]); G = prog(GONFIO_V, GONFIO_F, [['aP', 2], ['aQ', 2]]);
-    idx = { l: gl.createBuffer(), o: gl.createBuffer() }; gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idx.l); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, IL, gl.STATIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idx.o); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, IO, gl.STATIC_DRAW);
+    idx = { l: gl.createBuffer(), o: gl.createBuffer(), b: gl.createBuffer() }; gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idx.b); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, IB, gl.STATIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idx.l); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, IL, gl.STATIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idx.o); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, IO, gl.STATIC_DRAW);
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(0, 0, 0, 0); gl.disable(gl.CULL_FACE); gl.depthFunc(gl.LEQUAL);
   }
+  const pronta = () => { if (letti) return true; if (insieme && [L, O, B, G].some((P) => !gl.getProgramParameter(P.p, insieme.COMPLETION_STATUS_KHR))) return false; try { [L, O, B, G].forEach(raccogli); return letti = true; } catch (e) { viva = false; console.warn('muro: carta spenta', e); return false; } };
   prepara(); tela.addEventListener('webglcontextlost', (e) => { e.preventDefault(); viva = false; }); tela.addEventListener('webglcontextrestored', () => { prepara(); viva = true; });
   const usa = (P, dati, n) => { gl.useProgram(P.p); gl.bindBuffer(gl.ARRAY_BUFFER, P.buf); gl.bufferData(gl.ARRAY_BUFFER, dati.subarray(0, n), gl.DYNAMIC_DRAW); let o = 0; P.at.forEach((a, i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, a[1], gl.FLOAT, false, P.passo, o); o += a[1] * 4; }); for (let i = P.at.length; i < 4; i++) gl.disableVertexAttribArray(i); if (P.u.uR) gl.uniform2f(P.u.uR, W, H); };
 
@@ -94,33 +99,35 @@ export function creaCarta(tela, { dprMax = 2 } = {}) {
   }
   // la fibra bianca lungo i bordi strappati: il taglio dà i triangoli, qui si colorano (D distanza dal bordo: meno verso la carta, più verso il vuoto)
   let nB = 0; const metti = (x, y, D, q, s, lato, h) => { if (nB > bordi.length - 7) return; bordi[nB++] = x; bordi[nB++] = y; bordi[nB++] = D; bordi[nB++] = q; bordi[nB++] = s; bordi[nB++] = lato; bordi[nB++] = h; };
-  function orli(T) { nB = 0; T.bordi(metti); if (!nB) return; usa(B, bordi, nB); gl.uniform1f(B.u.uU, Math.max(T.u, .62)); gl.drawArrays(gl.TRIANGLES, 0, Math.floor(nB / 21) * 3); }
+  function orli(T) { nB = 0; T.bordi(metti); if (!nB) return; usa(B, bordi, nB); gl.uniform1f(B.u.uU, Math.max(T.u, .62)); gl.uniform1f(B.u.uA, T.alza || 0); gl.drawArrays(gl.TRIANGLES, 0, Math.floor(nB / 21) * 3); }
   // la carta spinta da dietro: luce e ombra di un rigonfiamento, solo dove il manifesto è ancora attaccato
   const anello = new Float32Array(24 * 6 * 4); let nG = 0; const tondo = (x, y, a, b) => { if (nG < anello.length - 3) { anello[nG++] = x; anello[nG++] = y; anello[nG++] = a; anello[nG++] = b; } };
   function gonfio(g) { nG = 0; g.anello(tondo); usa(G, anello, nG); gl.uniform1f(G.u.uK, g.k); gl.uniform1f(G.u.uS, 3.7); gl.drawArrays(gl.TRIANGLES, 0, nG / 4); }
   // pezzi staccati: pochi, grandi, a forma di strappo, con il loro tempo; cadono girando o volano verso chi guarda. Davanti la stampa, dietro la carta
-  const pezzi = [], N4 = 7, brano = new Float32Array((N4 + 1) * 2 * FL), IB = griglia(N4, 1); let bIdx = null, tB = 0;
+  const pezzi = [], brano = new Float32Array((N4 + 1) * 2 * FL); let tB = 0;
   function cadono(tempo, u) {
-    const dt = Math.min(.04, Math.max(0, tempo - tB)); tB = tempo; if (!pezzi.length) return; if (!bIdx || !gl.isBuffer(bIdx)) { bIdx = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bIdx); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, IB, gl.STATIC_DRAW); }
+    const dt = Math.min(.04, Math.max(0, tempo - tB)); tB = tempo; if (!pezzi.length) return;
     for (let k = pezzi.length - 1; k >= 0; k--) {
       const b = pezzi[k]; b.vy += 2700 * u * dt; b.vx *= 1 - 1.4 * dt; b.vy *= 1 - .9 * dt; b.vz *= 1 - .8 * dt; b.x += (b.vx + Math.sin(b.ax * 1.3) * 70 * u) * dt; b.y += b.vy * dt; b.z += b.vz * dt; b.ax += b.wx * dt; b.az += b.wz * dt; if (b.y > H + b.l || b.z > 1240 * u) { pezzi.splice(k, 1); continue; }
       const ca = Math.cos(b.az), sa = Math.sin(b.az), cx = Math.cos(b.ax), sx = Math.sin(b.ax); let o = 0;
       for (let i = 0; i <= N4; i++) { const w = i / N4 - .5, cur = b.cu * w * 2, px = b.l * (Math.sin(cur) / (b.cu * 2)), pz = b.l * ((1 - Math.cos(cur)) / (b.cu * 2)), al = b.h * b.f[i][0]; for (let j = 0; j < 2; j++) { const py = (j - .5) * al + b.h * b.f[i][1], nz = Math.cos(cur), n1 = -Math.sin(cur), Y = py * cx - pz * sx, Z = py * sx + pz * cx, NY = -nz * sx, NZ = nz * cx; brano[o++] = b.x + px * ca - Y * sa; brano[o++] = b.y + px * sa + Y * ca; brano[o++] = Z + b.z; brano[o++] = n1 * ca - NY * sa; brano[o++] = n1 * sa + NY * ca; brano[o++] = NZ; brano[o++] = b.s * 90 + w * b.l; brano[o++] = b.s * 40 + py; brano[o++] = j ? al : 0; brano[o++] = j ? 0 : al; brano[o++] = (w + .5) * b.l; brano[o++] = (.5 - w) * b.l; } }
-      usa(L, brano, o); gl.uniform1f(L.u.uD, 1500 * u); gl.uniform3fv(L.u.uC, b.col); gl.uniform3f(L.u.uT, 1, 1, 1); gl.uniform2f(L.u.uL, .44, 1.16); gl.uniform1f(L.u.uS, b.s); gl.uniform1f(L.u.uU, Math.max(.5, u * .8)); gl.uniform1f(L.u.uP, 6); gl.disable(gl.DEPTH_TEST); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bIdx); gl.drawElements(gl.TRIANGLES, IB.length, gl.UNSIGNED_SHORT, 0);
+      usa(L, brano, o); gl.uniform1f(L.u.uD, 1500 * u); gl.uniform3fv(L.u.uC, b.col); gl.uniform3f(L.u.uT, 1, 1, 1); gl.uniform2f(L.u.uL, .44, 1.16); gl.uniform1f(L.u.uS, b.s); gl.uniform1f(L.u.uU, Math.max(.5, u * .8)); gl.uniform1f(L.u.uP, 6); gl.disable(gl.DEPTH_TEST); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idx.b); gl.drawElements(gl.TRIANGLES, IB.length, gl.UNSIGNED_SHORT, 0);
     }
   }
   return {
-    get viva() { return viva; }, get cadono() { return pezzi.length > 0; }, get persa() { return gl.isContextLost(); }, svuota() { pezzi.length = 0; },
+    get viva() { return viva; }, get pronta() { return viva && pronta(); }, get cadono() { return viva && letti && pezzi.length > 0; }, get persa() { return gl.isContextLost(); }, svuota() { pezzi.length = 0; },
     stacca(b, u, col) {
-      if (pezzi.length > 5) return; const r = Math.random, f = [...Array(N4 + 1).keys()].map((i) => [Math.max(.06, Math.pow(Math.sin(Math.PI * (i + .35) / (N4 + .7)), .62) * (.62 + .5 * r())), (r() - .5) * .3]), g = b.l || 1;
-      pezzi.push({ x: b.x, y: b.y, z: 60 * u, f, vx: b.vx ?? (b.dir || 1) * (140 + 340 * r()) * u, vy: b.vy ?? -(120 + 300 * r()) * u, vz: b.vz || 0, ax: r() * 6, az: r() * 6, wx: (3 + 4 * r()) * (r() < .5 ? -1 : 1), wz: (r() - .5) * 5, l: (120 + 130 * r()) * u * g, h: (58 + 52 * r()) * u * g, cu: .3 + .7 * r(), s: r() * 50, col });
+      if (pezzi.length > 8) return; const r = Math.random, f = [...Array(N4 + 1).keys()].map((i) => [Math.max(.06, Math.pow(Math.sin(Math.PI * (i + .35) / (N4 + .7)), .62) * (.62 + .5 * r())), (r() - .5) * .3]), g = b.l || 1;
+      pezzi.push({ x: b.x, y: b.y, z: 60 * u, f, vx: b.vx ?? (b.dir || 1) * (140 + 340 * r()) * u, vy: b.vy ?? -(120 + 300 * r()) * u, vz: b.vz || 0, ax: r() * 6, az: r() * 6, wx: (3 + 4 * r()) * (r() < .5 ? -1 : 1), wz: (r() - .5) * 5, l: (120 + 130 * r()) * u * g, h: (58 + 52 * r()) * u * g * (b.tozzo ? 1.7 : 1), cu: .3 + .7 * r(), s: r() * 50, col });
     },
     misura(w, h) { W = w; H = h; d = Math.min(devicePixelRatio || 1, dprMax, Math.sqrt(3.4e6 / (w * h))); tela.width = Math.round(w * d); tela.height = Math.round(h * d); },
     pulisci() { if (viva) { gl.viewport(0, 0, tela.width, tela.height); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); } },
     disegna(T, tempo) {
-      if (!viva) return; gl.viewport(0, 0, tela.width, tela.height); gl.disable(gl.DEPTH_TEST); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      if (!viva || !pronta()) return; gl.viewport(0, 0, tela.width, tela.height); gl.disable(gl.DEPTH_TEST); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       if (T) { if (T.gonfio) gonfio(T.gonfio); orli(T); T.lembi.forEach((l) => lembo(l, T.u, tempo, T.col)); } cadono(tempo, T ? T.u : Math.min(W, H) / 900);
     },
+    // un giro a vuoto con tutti i programmi, poi si pulisce: il primo strappo trova tutto già pronto
+    scalda(T) { if (!viva || !pronta()) return false; pezzi.length = 0; this.stacca({ x: W * .5, y: H * .5 }, T.u, T.col); this.disegna(T, 0); gonfio({ k: .01, anello: (v) => [[0, 0], [9, 0], [0, 9]].forEach((q) => v(q[0], q[1], q[0] / 9, q[1] / 9)) }); pezzi.length = 0; this.pulisci(); gl.flush(); return true; },
     distruggi() { gl.getExtension('WEBGL_lose_context')?.loseContext(); }
   };
 }

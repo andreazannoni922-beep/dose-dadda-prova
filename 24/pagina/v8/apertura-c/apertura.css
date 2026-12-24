@@ -46,8 +46,13 @@
 /* ── la sala dietro il manifesto ── sta in fondo al body, sopra la pagina e sotto la testata */
 .ap-sala{position:fixed;z-index:18;left:0;right:0;top:calc(-1*var(--mu-su,0px));height:100vh;height:calc(100lvh + var(--mu-su,0px) + var(--mu-giu,0px));overflow:hidden;overflow:clip;visibility:hidden;pointer-events:none;background:#080505;color:#efe8e2;font-family:var(--f,"Schibsted Grotesk",sans-serif);-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:contain;touch-action:none;outline:0}
 .ap-aperta{visibility:visible;pointer-events:auto}
+/* aperta da un altro punto della pagina: il filo di carta dello strappo. Con la sala aperta (html.in-sala) la barra del biglietto e il bottone in testata si tolgono, ci sono già i suoi */
+.ap-s-orlo{position:fixed;z-index:18;left:0;right:0;top:calc(-1*var(--mu-su,0px));height:100vh;height:calc(100lvh + var(--mu-su,0px) + var(--mu-giu,0px));background:#efe8e2;visibility:hidden;pointer-events:none}
+.in-sala .barra.barra{transform:translateY(101%);visibility:hidden}.in-sala .top-bigl.top-bigl{opacity:0;pointer-events:none!important}
 .ap-s-scena,.ap-s-tela{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .ap-s-foglio.ap{position:absolute;z-index:5;left:0;right:0;overflow:visible;background:none;pointer-events:none}.ap-s-foglio *{pointer-events:none!important}
+/* la sala non è ancora arrivata: restano loro due a colori veri, con sopra le parole e il biglietto */
+.ap-s-attesa .ap-s-foglio{z-index:1}.ap-s-attesa .ap-s-nota{visibility:hidden}
 .ap-s-testi{position:absolute;z-index:3;left:0;right:0;top:var(--mu-su,0px);height:100vh;height:100svh;display:flex;align-items:flex-end;padding:0 var(--gut,clamp(16px,2.5vw,40px)) clamp(18px,3.3svh,36px);pointer-events:none}
 .ap-s-riga.ap-riga{width:100%;margin:0;clip-path:inset(-12px -40px -12px)}.ap-s-tit{min-width:0}
 /* le parole salgono quando la carta se n'è andata */

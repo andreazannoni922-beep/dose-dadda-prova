@@ -132,10 +132,64 @@ function sfonda(T, r) {
     for (const lato of [-1, 1]) { const nx = c.s * lato, ny = -c.c * lato, lu = nx * LUCE[0] + ny * LUCE[1]; let prima = null; for (let i = 0; i <= N; i++) { const k = i / N, R = c.R - 3 + (l + 3) * k, g = w * (1 - k) * .5, q = punto(c, R, lato * g), h = 7 * (1 - k) * (1 - k) + 1.2, ora = [q[0], q[1], R, h]; if (prima) { const s = (a, D) => v(a[0] + nx * D, a[1] + ny * D, D, a[2], c.sm % 97, lu, a[3]); s(prima, -den); s(ora, -den); s(prima, fuo); s(prima, fuo); s(ora, -den); s(ora, fuo); } prima = ora; } }
   });
   // prima di cedere il manifesto viene spinto verso chi guarda, poi torna giù
-  T.spinta = (p) => 1 + (tel ? .045 : .075) * li(p / .085) * (1 - li((p - .1) / .3));
+  T.spinta = (p) => { const z = (tel ? .045 : .075) * li(p / .085) * (1 - li((p - .1) / .3)); return z > .0002 ? `scale(${(1 + z).toFixed(4)})` : ''; };
   // i pezzi del centro volano via verso chi guarda
   const quanti = tel ? 2 : 4, volo = [...Array(quanti)].map((_, i) => ({ p: mix(.1, .19, i / quanti), th: via + (i + r() * .7) * PI2 / quanti, v: mix(.8, 1.35, r()), z: mix(900, 2300, r()), l: mix(.6, 1.2, r()) }));
   T.brandelli = (p0, p1, stacca) => volo.forEach((b) => { const c = Math.cos(b.th), s = Math.sin(b.th), R = Math.min(W, H) * .17; if (p0 < b.p && p1 >= b.p) stacca({ x: cx + c * R, y: cy + s * R, vx: c * 1150 * b.v * u, vy: s * 1150 * b.v * u - 320 * u, vz: b.z * u, l: b.l }); });
 }
 
-const TIPI = { strisce, sfonda };
+/* ── MORSI: il manifesto viene mangiato, un morso alla volta, da in alto a destra a in basso a sinistra. Ogni morso è un arco di denti ── */
+function morsi(T, r) {
+  const { W, H, tel, u } = T, alto = H > W * 1.05;
+  // dove finisce ogni morso (in frazioni dello schermo) e da dove arriva la bocca: da fuori, o dal morso di prima. Il primo sta tutto sul bordo destro, più piccolo: è quello che spiega gli altri
+  const B = (alto ? [[1, .26, 1.6, .2], [.72, .11, 1, .22], [.23, .16, .72, .11], [.76, .48, 1.6, .46], [.23, .5, .76, .48], [.77, .84, 1.6, .8], [.24, .85, .77, .84]] : [[1, .41, 1.32, .34], [.83, .16, 1, .36], [.84, .78, 1.32, .8], [.52, .28, .83, .16], [.47, .79, .84, .78], [.17, .17, .52, .28], [.14, .7, .47, .79]])
+    .map((b, i) => ({ x: (b[0] + (i ? (r() - .5) * .02 : 0)) * W, y: T.su + (b[1] + (r() - .5) * .02) * T.vh, x0: b[2] * W, y0: T.su + b[3] * T.vh, g: [.84, .95, 1, 1, 1, 1.02, 1.05][i], t: [.005, .17, .325, .48, .625, .765, .9][i], k: 0, D: [], sm: r() * 900 }));
+  // larghi quanto basta perché alla fine non resti niente
+  let R0 = 0; for (let i = 0; i <= 24; i++) for (let j = 0; j <= 24; j++) { let m = 1e9; for (const b of B) m = Math.min(m, Math.hypot(b.x - W * i / 24, b.y - H * j / 24) / b.g); R0 = Math.max(R0, m); }
+  B.forEach((b) => { b.R = R0 * b.g * 1.01; const giro = r() * PI2, n = Math.round(PI2 * b.R / (cl(b.R * .215, 20, 92) * 1.7)); let a = 0; const pesi = [...Array(n)].map(() => mix(.8, 1.22, r())), tot = pesi.reduce((x, y) => x + y); pesi.forEach((w) => { const l = w / tot * PI2; b.D.push([giro + a + l / 2, l * b.R / 1.7 * mix(.97, 1.05, r()), mix(-.02, .03, r())]); a += l; }); });
+  let archi = [], fatto = -1;
+  // il contorno di tutti i morsi insieme: di ogni cerchio restano solo gli archi che nessun altro copre, messi in fila
+  function contorno() {
+    const C = []; B.forEach((b) => { if (b.k <= 0) return; const s = mix(.3, 1, b.k), x = mix(b.x0, b.x, b.k), y = mix(b.y0, b.y, b.k), R = b.R * s; C.push([x, y, R, b.sm]); b.D.forEach((d, j) => { const q = R * (1 + d[2]); C.push([x + Math.cos(d[0]) * q, y + Math.sin(d[0]) * q, d[1] * s, b.sm + j * 7.7]); }); });
+    archi = []; const perInizio = new Map();
+    C.forEach((c, i) => {
+      const V = []; for (let j = 0; j < C.length; j++) { if (j === i) continue; const e = C[j], dx = e[0] - c[0], dy = e[1] - c[1], d = Math.hypot(dx, dy); if (d >= c[2] + e[2]) continue; if (d + c[2] <= e[2]) return; if (d + e[2] <= c[2]) continue; const f = Math.atan2(dy, dx), h = Math.acos(cl((c[2] * c[2] + d * d - e[2] * e[2]) / (2 * c[2] * d), -1, 1)); let a = f - h; a = ((a % PI2) + PI2) % PI2; V.push([a, a + 2 * h, j]); }
+      if (!V.length) { archi.push({ c, i, a: 0, b: PI2, da: -1, a_: -1 }); return; } V.sort((p, q) => p[0] - q[0]);
+      // si uniscono i tratti coperti, anche a cavallo dello zero
+      const U = []; for (const v of V) { const l = U[U.length - 1]; if (l && v[0] <= l[1]) { if (v[1] > l[1]) { l[1] = v[1]; l[3] = v[2]; } } else U.push([v[0], v[1], v[2], v[2]]); }
+      while (U.length > 1 && U[U.length - 1][1] - PI2 >= U[0][0]) { const l = U[U.length - 1], f = U.shift(); if (f[1] + PI2 > l[1]) { l[1] = f[1] + PI2; l[3] = f[3]; } } if (U.length === 1 && U[0][1] - U[0][0] >= PI2) return;
+      U.forEach((v, k) => { const w = U[(k + 1) % U.length], b = w[0] + (k + 1 === U.length ? PI2 : 0); if (b - v[1] > .0005) { const A = { c, i, a: v[1], b, da: v[3], a_: w[2] }; archi.push(A); perInizio.set(i * 1000 + v[3], A); } });
+    });
+    for (const A of archi) { A.poi = A.a_ < 0 ? A : perInizio.get(A.a_ * 1000 + A.i) || null; A.visto = false; A.P = campiona(A); }
+  }
+  const dentro = (x, y, m) => x > -m && x < W + m && y > -m && y < H + m;
+  function campiona(A) {
+    const [x, y, R, s] = A.c, len = (A.b - A.a) * R, xm = x + Math.cos((A.a + A.b) / 2) * R, ym = y + Math.sin((A.a + A.b) / 2) * R; A.vede = dentro(xm, ym, len * .6 + 60); const N = Math.max(2, Math.ceil(len / (A.vede ? 7 * u + 3 : 60))), P = [];
+    for (let i = 0; i <= N; i++) { const a = mix(A.a, A.b, i / N), q = a * R, w = Math.min(1, Math.min(i, N - i) / N * len / (12 * u)), k = R + w * (spez(q / (23 * u), s) * 4.4 * u + spez(q / (6 * u), s + 3) * 2.2 * u), co = Math.cos(a), si = Math.sin(a); P.push([x + co * k, y + si * k, co, si, q, Math.min(i, N - i) / N * len]); }
+    return P;
+  }
+  T.posa = (p) => { T.p = p; T.lembi.length = 0; B.forEach((b) => { const v = cl((p - b.t) / .09); b.k = v <= 0 ? 0 : 1 - Math.pow(1 - v, 2.4); }); const f = B.map((b) => b.k.toFixed(4)).join(); if (f !== fatto) { fatto = f; contorno(); } };
+  T.poligono = () => {
+    const e = 3000, P = [px(-e, -e), px(W + e, -e), px(W + e, H + e), px(-e, H + e), px(-e, -e)]; archi.forEach((A) => { A.visto = false; });
+    for (const A0 of archi) { if (A0.visto) continue; const Q = []; let A = A0; while (A && !A.visto) { A.visto = true; for (let i = 0; i < A.P.length - (A.poi === A ? 0 : 1); i++) Q.push(px(A.P[i][0], A.P[i][1])); A = A.poi; } if (Q.length > 2) P.push(...Q, Q[0], px(-e, -e)); }
+    return 'polygon(evenodd,' + P.join(',') + ')';
+  };
+  // la fibra: il vuoto sta dentro i cerchi, la carta fuori
+  T.bordi = (v) => {
+    const den = 34 * Math.max(u, .62), fuo = 46 * u + 6;
+    for (const A of archi) {
+      if (!A.vede) continue; const s = A.c[3] % 97, S = (a, D) => v(a[0] - a[2] * D, a[1] - a[3] * D, D, a[4], s, -(a[2] * LUCE[0] + a[3] * LUCE[1]), 6 * u + a[5] * .9);
+      for (let i = 1; i < A.P.length; i++) { const a = A.P[i - 1], b = A.P[i]; S(a, -den); S(b, -den); S(a, fuo); S(a, fuo); S(b, -den); S(b, fuo); }
+      // sulla punta fra due denti l'ombra gira
+      const z = A.poi; if (z && z !== A) { const a = A.P[A.P.length - 1], b = z.P[0], f0 = Math.atan2(-a[3], -a[2]); let df = Math.atan2(-b[3], -b[2]) - f0; df = Math.atan2(Math.sin(df), Math.cos(df)); const n = Math.max(1, Math.ceil(Math.abs(df) / .5)); for (let i = 0; i < n; i++) { const t1 = f0 + df * i / n, t2 = f0 + df * (i + 1) / n, q = (t, D) => v(a[0] + Math.cos(t) * D, a[1] + Math.sin(t) * D, D, a[4], s, Math.cos(t) * LUCE[0] + Math.sin(t) * LUCE[1], 6 * u); q(t1, 0); q(t1, fuo); q(t2, fuo); } }
+    }
+  };
+  // la bocca tira: il foglio la segue un attimo e torna a posto
+  T.spinta = (p) => { let x = 0, y = 0, g = 0; B.forEach((b, i) => { const k = (p - b.t) / .15; if (k <= 0 || k >= 1) return; const f = Math.sin(Math.PI * Math.pow(k, .6)) * (1 - k * .3), dx = b.x0 - b.x, dy = b.y0 - b.y, d = Math.hypot(dx, dy) || 1; x += dx / d * f * 15 * u; y += dy / d * f * 15 * u; g += (i % 2 ? -1 : 1) * f * .35; }); return Math.abs(x) + Math.abs(y) > .05 ? `translate(${x.toFixed(2)}px,${y.toFixed(2)}px) rotate(${g.toFixed(3)}deg)` : ''; };
+  T.chiude = 620; T.alza = 1;
+  // a ogni morso si stacca un boccone, che se ne va dalla parte della bocca, e qualche briciola
+  const cade = []; B.forEach((b, i) => { const giu = r() < .5 ? 1 : -1; for (let j = 0; j < (tel ? 1 : 2); j++) cade.push({ p: b.t + .03 + j * .012, b, a: (j ? -giu : giu) * mix(.2, .9, r()), v: mix(.75, 1.25, r()), l: j ? mix(.4, .6, r()) : mix(.9, 1.25, r()), q: j ? .75 : .5 }); });
+  T.brandelli = (p0, p1, stacca) => cade.forEach((c) => { if (p0 >= c.p || p1 < c.p) return; const { b } = c, f = Math.atan2(b.y0 - b.y, b.x0 - b.x) + c.a, x = b.x - Math.cos(f) * b.R * c.q * .5, y = b.y - Math.sin(f) * b.R * c.q * .5; if (dentro(x, y, 60)) stacca({ x, y, vx: Math.cos(f) * 760 * c.v * u, vy: (Math.sin(f) * 420 * c.v - 420) * u, l: c.l, tozzo: 1 }); });
+}
+
+const TIPI = { strisce, sfonda, morsi };

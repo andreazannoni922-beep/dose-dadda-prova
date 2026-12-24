@@ -2,9 +2,7 @@
 // Sala vera (geometria e foto), 328 posti veri. La sala resta nel filtro Flames; a colori ci sono solo lo schermo gigante e le poltrone sotto la mano.
 // Lo schermo gigante mostra lo stesso filmato del manifesto, all'inizio nella stessa posizione: quando la carta si strappa loro due sono già lì, poi la camera arretra e sale sopra le file.
 // Safari: mai pow() di negativi, mai smoothstep con i bordi al contrario.
-import * as THREE from '../vendor/three/build/three.module.js';
-
-const { lerp, clamp, smoothstep: liscia } = THREE.MathUtils, V = (x, y, z) => new THREE.Vector3(x, y, z), PI = Math.PI;
+let THREE, lerp, clamp, liscia; const V = (x, y, z) => new THREE.Vector3(x, y, z), PI = Math.PI;
 const casuale = (s) => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const OCCHIO = 1.22, AVANTI = .26, LATO = (y) => lerp(4.6, 7.2, liscia(-y, 4, 12));
 // metri del Carani: x = destra, y = verso il palco, z = su. Lo schermo sta a y 3.2, il bordo del palco a y 0, la fila A a y -2.95; il pavimento del palco è a 1.15 e le tende si aprono a 5 m dal centro
@@ -19,14 +17,15 @@ float luma(vec3 c){ return dot(c, vec3(.2126, .7152, .0722)); }`;
 const curva = (x1, y1, x2, y2) => (x) => { let t = x; for (let i = 0; i < 7; i++) { const a = 1 - t, f = 3 * a * a * t * x1 + 3 * a * t * t * x2 + t * t * t - x, g = 3 * a * a * x1 + 6 * a * t * (x2 - x1) + 3 * t * t * (1 - x2); t = clamp(t - f / Math.max(1e-3, g), 0, 1); } const a = 1 - t; return 3 * a * a * t * y1 + 3 * a * t * t * y2 + t * t * t; };
 
 /**
- * canvas = la tela · dati = cartella con poltrone e sala · lettere = { w, h, tracciati: [[dx, dy, d], …] } i tracciati ufficiali su due righe · calma = riduci movimento
+ * canvas = la tela · dati = cartella con poltrone e sala · tre = indirizzo di three.module.js · lettere = { w, h, tracciati: [[dx, dy, d], …] } i tracciati ufficiali su due righe · calma = riduci movimento
  * suSopra(nome, daSola) = quale poltrona sta sotto la luce · suScelto([nomi]) = ci si siede · suArrivo([nomi]) = si è seduti · suZona(si) = telefono, si è avvicinata una zona · suPasso(dt) = a ogni fotogramma, prima di muovere
  */
-export async function creaSala(canvas, { dati = './', piccolo = false, calma = false, lettere = null, suSopra = () => {}, suArrivo = () => {}, suScelto = () => {}, suZona = () => {}, suPasso = () => {} } = {}) {
+export async function creaSala(canvas, { dati = './', tre = new URL('../vendor/three/build/three.module.js', import.meta.url).href, piccolo = false, calma = false, lettere = null, suSopra = () => {}, suArrivo = () => {}, suScelto = () => {}, suZona = () => {}, suPasso = () => {} } = {}) {
   const leggi = (f, t) => fetch(dati + f).then((r) => { if (!r.ok) throw new Error(f); return r[t](); });
-  const tex = (f) => leggi(f, 'blob').then((b) => createImageBitmap(b, { imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' })).then((b) => { const t = new THREE.Texture(b); t.flipY = false; t.needsUpdate = true; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; });
+  const tex = (f) => leggi(f, 'blob').then((b) => createImageBitmap(b, { imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' })).then(async (b) => { await libreria; const t = new THREE.Texture(b); t.flipY = false; t.needsUpdate = true; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; });
   const LOD = ['alta', 'media', 'bassa'];
-  const [info, pose, sedie, capo, corpo, salaT, fotoSala, ...pol] = await Promise.all([leggi('poltrona.json', 'json'), leggi('pose.json', 'json'), leggi('sedia.json', 'json'), leggi('sala.json', 'json'), leggi('sala.bin', 'arrayBuffer'), tex('sala.webp'), tex('sala-foto.webp'), ...LOD.map((l) => leggi(`poltrona-${l}.bin`, 'arrayBuffer'))]);
+  const libreria = import(tre).then((m) => { THREE = m; ({ lerp, clamp, smoothstep: liscia } = m.MathUtils); });
+  const [info, pose, sedie, capo, corpo, salaT, fotoSala, ...pol] = await Promise.all([leggi('poltrona.json', 'json'), leggi('pose.json', 'json'), leggi('sedia.json', 'json'), leggi('sala.json', 'json'), leggi('sala.bin', 'arrayBuffer'), tex('sala.webp'), tex('sala-foto.webp'), ...LOD.map((l) => leggi(`poltrona-${l}.bin`, 'arrayBuffer'))]); await libreria;
 
   const r = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' }); r.toneMapping = THREE.NoToneMapping; r.outputColorSpace = THREE.LinearSRGBColorSpace; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.shadowMap.autoUpdate = false; r.info.autoReset = false;
   const scena = new THREE.Scene(), cam = new THREE.PerspectiveCamera(50, 1, .05, 80); cam.up.set(0, 0, 1); scena.background = new THREE.Color(0, 0, 0);
@@ -199,7 +198,7 @@ export async function creaSala(canvas, { dati = './', piccolo = false, calma = f
         float lontano = mix(1., mix(1., .36, smoothstep(5., 15., z0)*(1. - .6*uSu)), sed), ros = mix(max(exp(-max(abs(w.x) - ${TENDA.toFixed(1)}, 0.)/.55)*step(.9, w.y), .85*smoothstep(-2.2, -.6, w.y)*step(w.z, 1.35)*step(w.y, 1.)), .75*smoothstep(-4.4, -2.6, w.y), sed);
         vec3 f = vec3(1., .955, .92)*pow(bw, 2.2)*grigi*(1. - .75*smoothstep(0., .9, l.a))*lontano; f *= mix(vec3(1.), vec3(1.9, .20, .13), clamp(ros, 0., 1.));
         if (stampa > 0.) { float g = pow(clamp(dot(s, vec3(.50, .42, .08))*luceS*mix(1., lontano, .6)*(1. - .7*arso)*(1. - .965*ombra), .0004, 1.), .46); g = clamp(g + (gr(floor(gl_FragCoord.xy/scala/1.3) + floor(uT*10.)*17.) - .5)*.16*(1. - abs(g - .5)), 0., 1.); f = mix(f, lin(rampa(g)), stampa); }
-        vec3 rosso = mix(vec3(.50, .0215, .0140), vec3(1.55, .235, .045), l.g*l.g); f = max(f, rosso*e*forza); gl_FragColor = vec4(mix(f, s, max(vero, led)) + vec3(1.9, .34, .06)*l.a*(1. - led), 1.); }`, { t: { value: RT.m.texture }, li: { value: RT.l.texture }, ...PIANO, grigi: { value: .8 }, forza: { value: 1 }, stampa: { value: 1 }, luceS: { value: 4 }, scala: { value: 1 }, piede: { value: 0 }, cima: { value: .4 } }),
+        vec3 rosso = mix(vec3(.50, .0215, .0140), vec3(1.55, .235, .045), l.g*l.g); f = max(f, rosso*e*forza); gl_FragColor = vec4(mix(f, s*(1. - .66*ombra*sed), max(vero, led)) + vec3(1.9, .34, .06)*l.a*(1. - led), 1.); }`, { t: { value: RT.m.texture }, li: { value: RT.l.texture }, ...PIANO, grigi: { value: .8 }, forza: { value: 1 }, stampa: { value: 1 }, luceS: { value: 4 }, scala: { value: 1 }, piede: { value: 0 }, cima: { value: .4 } }),
     lum: pass('uniform sampler2D t; void main(){ vec3 c = min(texture2D(t, u).rgb, vec3(6.)); float l = max(c.r, max(c.g, c.b)); gl_FragColor = vec4(c*smoothstep(.30, 1.5, l), 1.); }', { t: { value: RT.c.texture } }),
     sfo: pass(sfoca, { t: { value: null }, d: { value: v2() } }),
     // eff = 0 davanti allo schermo (identico al manifesto), 1 nella sala: bagliore, bordi e grana arrivano con la camera

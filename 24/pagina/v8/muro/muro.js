@@ -12,9 +12,9 @@ export function creaMuro(cont, { fermo = matchMedia('(prefers-reduced-motion: re
   if (fermo) { M.forEach((m) => { m.toggleAttribute('data-carta', fondo(m) === 'carta'); m.toggleAttribute('data-rosso', fondo(m) === 'rosso'); }); const o = new IntersectionObserver((es) => es.forEach((e) => e.target.dispatchEvent(new CustomEvent(e.isIntersecting ? 'mf-vista' : 'mf-via')))); M.forEach((m) => o.observe(m)); return { vai: (id) => { const i = noto(id); if (i >= 0) M[i].scrollIntoView({ behavior: 'auto' }); return i >= 0; }, stato: () => ({ ...stato }), distruggi: () => o.disconnect() }; }
 
   cont.classList.add('mu-vivo'); cont.style.setProperty('--mu-n', N); cont.style.setProperty('--mu-passo', passo); document.documentElement.style.setProperty('--mu-strappo', (passo * (1 - sosta)).toFixed(4));
-  const tela = Object.assign(document.createElement('canvas'), { className: 'mu-tela' }); tela.setAttribute('aria-hidden', 'true'); palco.append(tela); let carta = null; try { carta = creaCarta(tela); } catch (e) { console.warn('muro: senza tela', e); } stato.tela = !!carta;
-  const rgb = (m) => (getComputedStyle(m).backgroundColor.match(/[\d.]+/g) || [176, 38, 30]).slice(0, 3).map((v) => v / 255);
-  let W = 0, H = 0, SU = 0, tagli = {}, pPrima = 0, aPrima = -1, q = 0, y0 = -1, verso = 1, mosso = -1e9, chiusura = null, presa = null, salto = null, raf = 0, t0 = 0, visti = new Set(), vivo = true, pulita = true, rotto = -1;
+  const tela = Object.assign(document.createElement('canvas'), { className: 'mu-tela' }); tela.setAttribute('aria-hidden', 'true'); palco.append(tela); let carta = null;
+  const colori = new Map(), colore = (m) => colori.get(m) || colori.set(m, getComputedStyle(m).backgroundColor).get(m), rgb = (m) => (colore(m).match(/[\d.]+/g) || [176, 38, 30]).slice(0, 3).map((v) => v / 255);
+  let W = 0, H = 0, SU = 0, tagli = {}, pPrima = 0, aPrima = -1, q = 0, y0 = -1, verso = 1, mosso = -1e9, chiusura = null, presa = null, salto = null, raf = 0, t0 = 0, visti = new Set(), vivo = true, pulita = true, rotto = -1, sopra = -1, sotto = -1;
   // il punto dove si rompe: data-centro="x y" in percento della figura del manifesto (.st-chi, o quella detta da data-figura); se la figura non c'è, dello schermo
   const CENTRO = { sfonda: '50 45', meta: '50 45' };
   function centro(m) { const c = (W < 760 && m.dataset.centroTel || m.dataset.centro || CENTRO[m.dataset.strappo] || '50 45').split(/[\s,]+/).map(Number), f = m.querySelector(m.dataset.figura || '.st-chi'), P = palco.getBoundingClientRect(), R = f ? f.getBoundingClientRect() : null; return R && R.width > 9 ? [R.left - P.left + R.width * c[0] / 100, R.top - P.top + R.height * c[1] / 100] : [W * c[0] / 100, SU + (m.querySelector('.mf-testo')?.offsetHeight || H) * c[1] / 100]; }
@@ -25,23 +25,24 @@ export function creaMuro(cont, { fermo = matchMedia('(prefers-reduced-motion: re
 
   function mostra(a, b, p) {                                        // a sta sopra e si strappa di p, b sta sotto (b = N: la sezione dopo il muro)
     if (p <= .0004) p = 0; if (p >= .9996) { a = b; b = Math.min(N, a + 1); p = 0; } const chi = new Set(); if (a < N) chi.add(a); if (p > 0 && b < N) chi.add(b);
-    M.forEach((m, i) => { const c = i === a ? 'sopra' : i === b ? 'sotto' : ''; if (m.dataset.mu !== c) m.dataset.mu = c; if (i !== a && m.style.clipPath) m.style.clipPath = ''; });
+    if (sopra !== a || sotto !== b) { sopra = a; sotto = b; M.forEach((m, i) => { const c = i === a ? 'sopra' : i === b ? 'sotto' : ''; if (m.dataset.mu !== c) m.dataset.mu = c; if (i !== a && m.style.clipPath) m.style.clipPath = ''; }); }
     chi.forEach((i) => { if (!visti.has(i)) M[i].dispatchEvent(new CustomEvent('mf-vista')); }); visti.forEach((i) => { if (!chi.has(i)) M[i].dispatchEvent(new CustomEvent('mf-via')); }); visti = chi;
     if (rotto !== (p > 0 ? a : -1)) { if (rotto >= 0 && rotto < N && rotto === a) M[rotto].dispatchEvent(new CustomEvent('mf-intero')); rotto = p > 0 ? a : -1; if (rotto >= 0 && rotto < N) M[rotto].dispatchEvent(new CustomEvent('mf-strappo')); }   // mentre si strappa la sua figura sta ferma: è carta
     if (a < N && p > 0) { const T = taglio(a); T.posa(p); M[a].style.clipPath = T.poligono(); spingi(a, T); if (carta) { if (a === aPrima && p > pPrima) T.brandelli(pPrima, p, (b) => carta.stacca(b, T.u, T.col)); carta.disegna(T, performance.now() / 1000); pulita = false; } } else { if (a < N && M[a].style.clipPath) M[a].style.clipPath = ''; spingi(-1); if (carta?.cadono) carta.disegna(null, performance.now() / 1000); else if (!pulita) { carta?.pulisci(); pulita = true; } } pPrima = p; aPrima = a;
-    const cima = p > .5 ? b : a, f = cima < N ? fondo(M[cima]) : ''; if (palco.dataset.cima !== f) { palco.dataset.cima = f; palco.toggleAttribute('data-carta', f === 'carta'); palco.toggleAttribute('data-rosso', f === 'rosso'); const R = document.documentElement; R.style.backgroundColor = getComputedStyle(cima < N ? M[cima] : cont.nextElementSibling?.firstElementChild || R).backgroundColor; }
+    const cima = p > .5 ? b : a, f = cima < N ? fondo(M[cima]) : ''; if (palco.dataset.cima !== f) { palco.dataset.cima = f; palco.toggleAttribute('data-carta', f === 'carta'); palco.toggleAttribute('data-rosso', f === 'rosso'); const R = document.documentElement; R.style.backgroundColor = colore(cima < N ? M[cima] : cont.nextElementSibling?.firstElementChild || R); }
     const nome = cima < N ? M[cima].id : ''; if (stato.cima !== nome) { stato.cima = nome; document.documentElement.dataset.mf = nome; dispatchEvent(new CustomEvent('mf-cambia', { detail: { id: nome || null, fondo: f } })); }
     if (p === 0 && a < N && b < N && M[b].dataset.pronto !== '1') { M[b].dataset.pronto = '1'; M[b].dispatchEvent(new CustomEvent('mf-pronto')); }
-    if (p === 0 && a < N && !tagli[a]) setTimeout(() => { if (vivo && W && !tagli[a]) scalda(a); }, 120);
+    if (p === 0 && a < N && !tagli[a]) riposo(() => { if (vivo && W && !tagli[a] && stato.p === 0) taglio(a); });
     stato.attivo = Math.min(a, N); stato.sotto = b; stato.p = p; cont.classList.toggle('mu-finito', a >= N);
   }
-  // chi spinge da dietro ingrandisce un attimo il manifesto e la sua carta, insieme, attorno al punto dove si rompe
+  // la mano (o la bocca) muove un attimo il manifesto e la sua carta, insieme: una spinta da dietro, uno strattone
   let spinto = -1; function spingi(i, T) {
-    const z = T?.spinta ? T.spinta(T.p) : 1; if (spinto >= 0 && (spinto !== i || z === 1)) { M[spinto].style.transform = tela.style.transform = ''; spinto = -1; } if (z === 1) return;
-    if (spinto !== i) { M[i].style.transformOrigin = tela.style.transformOrigin = `${T.cx.toFixed(1)}px ${T.cy.toFixed(1)}px`; spinto = i; } M[i].style.transform = tela.style.transform = `scale(${z.toFixed(4)})`;
+    const z = T?.spinta ? T.spinta(T.p) : ''; if (spinto >= 0 && (spinto !== i || !z)) { M[spinto].style.transform = tela.style.transform = ''; spinto = -1; } if (!z) return;
+    if (spinto !== i) { M[i].style.transformOrigin = tela.style.transformOrigin = `${T.cx.toFixed(1)}px ${T.cy.toFixed(1)}px`; spinto = i; } M[i].style.transform = tela.style.transform = z;
   }
-  // il taglio del prossimo strappo si prepara a pagina ferma; la prima volta si fa anche un disegno a vuoto, così la scheda video è già pronta
-  const caldi = new Set(); function scalda(a) { const T = taglio(a), tipo = M[a].dataset.strappo || ''; if (caldi.has(tipo) || !carta || !pulita) return; caldi.add(tipo); T.posa(.1); T.poligono(); carta.stacca({ x: -900, y: 0 }, T.u, T.col); carta.disegna(T, 0); T.posa(.5); T.poligono(); carta.disegna(T, 0); carta.svuota(); carta.pulisci(); }
+  // tutto si prepara a riposo, un pezzo alla volta: la tela e i suoi programmi, il taglio del primo manifesto, un disegno a vuoto. Quando si scorre non c'è più niente da caricare
+  const riposo = (f, entro = 900) => window.requestIdleCallback ? requestIdleCallback(f, { timeout: entro }) : setTimeout(f, 90);
+  function accende() { if (!vivo) return; try { carta = creaCarta(tela); } catch (e) { carta = null; } stato.tela = !!carta; if (!carta) return console.warn('muro: senza tela'); carta.misura(W, H); let volte = 0; const prova = () => { if (!vivo || !carta.viva) return; if (stato.p > 0 || !carta.pronta) { if (volte++ < 90) setTimeout(() => riposo(prova), 60); return; } const T = taglio(Math.min(stato.attivo, N - 1)); T.posa(.5); T.poligono(); stato.calda = carta.scalda(T); }; riposo(prova); }
   const est = (t) => 1 - Math.pow(1 - t, 3);
   function giro(t) {
     raf = 0; if (!vivo) return; const dt = Math.min(50, t - t0 || 16); t0 = t; const y = leggi(), g = daY(y);
@@ -53,7 +54,7 @@ export function creaMuro(cont, { fermo = matchMedia('(prefers-reduced-motion: re
       const f = g - Math.floor(g), mezzo = f > .001 && f < .999; let meta = g;
       if (t - mosso < 130) { chiusura = null; if (presa) { if (verso === presa.v && (presa.v > 0 ? g < presa.a : g > presa.a)) meta = presa.a; else presa = null; } }
       else if (mezzo) { if (!presa) { const k = Math.floor(g), a = verso > 0 ? (f > .16 ? k + 1 : k) : (f < .84 ? k : k + 1); presa = { a, v: a > g ? 1 : -1 }; chiusura = { da: q, a, t }; } meta = presa.a; } else presa = null;
-      if (chiusura) { const s = cl((t - chiusura.t) / CHIUDE); q = mix(chiusura.da, chiusura.a, est(s)); if (s >= 1) { q = chiusura.a; chiusura = null; } } else { q += (meta - q) * (1 - Math.exp(-dt / 70)); if (Math.abs(meta - q) < .0008) q = meta; }
+      if (chiusura) { const s = cl((t - chiusura.t) / (tagli[Math.floor(chiusura.da)]?.chiude || CHIUDE)); q = mix(chiusura.da, chiusura.a, est(s)); if (s >= 1) { q = chiusura.a; chiusura = null; } } else { q += (meta - q) * (1 - Math.exp(-dt / 70)); if (Math.abs(meta - q) < .0008) q = meta; }
       const k = Math.min(N, Math.floor(q)); mostra(k, k + 1, q - k); stato.q = q; ancora = !!chiusura || Math.abs(meta - q) > 0 || t - mosso < 200 || (mezzo && !presa) || !!carta?.cadono;
     }
     if (ancora) sveglia();
@@ -62,6 +63,6 @@ export function creaMuro(cont, { fermo = matchMedia('(prefers-reduced-motion: re
   function vai(id) { const i = noto(id); if (i < 0) return false; const y = scrollY + cont.getBoundingClientRect().top + altezza() * (i + (i ? .04 : 0)); if (Math.round(q) !== i) salto = { da: Math.round(q), a: i, t: performance.now() }; (scorri || ((v) => scrollTo({ top: v, behavior: 'instant' })))(y); sveglia(); return true; }
   const alFuoco = (e) => { const m = e.target.closest('.mf'); if (m && m.dataset.mu !== 'sopra') { palco.scrollTop = 0; vai(m.id); } };      // il tasto Tab entra in un manifesto coperto: il muro ci va
   const alClic = (e) => { const a = e.target.closest('a[href^="#"]'), id = a && a.getAttribute('href').slice(1); if (id && noto(id) >= 0 && !e.defaultPrevented) { e.preventDefault(); vai(id); } };
-  const oss = new ResizeObserver(misura); oss.observe(palco); addEventListener('scroll', sveglia, { passive: true }); palco.addEventListener('focusin', alFuoco); addEventListener('click', alClic); misura(); y0 = leggi(); q = Math.round(daY(y0)); mostra(q, q + 1, 0); sveglia();
+  const oss = new ResizeObserver(misura); oss.observe(palco); addEventListener('scroll', sveglia, { passive: true }); palco.addEventListener('focusin', alFuoco); addEventListener('click', alClic); misura(); y0 = leggi(); q = Math.round(daY(y0)); mostra(q, q + 1, 0); sveglia(); riposo(accende, 1500);
   return { vai, stato: () => ({ ...stato, id: M[stato.attivo]?.id || null }), distruggi() { vivo = false; oss.disconnect(); removeEventListener('scroll', sveglia); removeEventListener('click', alClic); palco.removeEventListener('focusin', alFuoco); carta?.distruggi(); tela.remove(); cont.classList.remove('mu-vivo', 'mu-finito'); document.documentElement.style.backgroundColor = ''; delete document.documentElement.dataset.mf; M.forEach((m) => { m.style.clipPath = m.style.transform = ''; delete m.dataset.mu; }); } };
 }
