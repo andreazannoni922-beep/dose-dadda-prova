@@ -1,5 +1,5 @@
 // strappo.js · lo strappo dell'ultimo manifesto: uno solo, enorme, da bordo a bordo. La carta è quella del muro (../muro/carta.js: piega vera, fibra, ombre); qui c'è solo la forma di questo strappo e chi copre che cosa.
-// Quando parte, il manifesto com'è in quel momento diventa una fotografia («foglio»): da lì in poi è carta, e sotto la tela viva è già tutta a colori veri. Una piega attraversa lo schermo da sinistra a destra:
+// Quando parte, il manifesto com'è in quel momento diventa una fotografia («foglio»): da lì in poi è carta, e sotto la tela viva è già tutta a colori veri. Una piega attraversa lo schermo da destra a sinistra (prima esce Dadda, poi Dose):
 // davanti alla piega c'è ancora la fotografia, dietro ci sono loro. Il lembo chiaro con le parole è un foglio incollato sopra, già strappato da quando entra: qui non si tocca, il manifesto si strappa lungo il suo bordo.
 // Senza WebGL per il ricciolo resta il taglio: si vede lo stesso il manifesto che se ne va.
 const lim = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, k) => a + (b - a) * k, li = (t) => { t = lim(t); return t * t * (3 - 2 * t); };

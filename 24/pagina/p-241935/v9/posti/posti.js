@@ -19,8 +19,8 @@ export function creaPosti(sezione, { dati, tre, calma = matchMedia('(prefers-red
   const D = document, stop = new AbortController(), { signal } = stop, $ = (s) => sezione.querySelector(s), A = (x, e, f, o = {}) => x?.addEventListener(e, f, { signal, ...o });
   const testo = $('.mf-testo') || sezione, scena = $('.ps-scena'), sala = $('.ps-sala'), colori = $('.ps-attesa'), qui = $('.ps-qui'), riga = $('.ps-testi'), h2 = $('.ps-h'), nota = $('.ps-nota'), piu = $('.ps-piu'), cambia = $('.ps-cambia'), sF = $('.ps-f'), sN = $('.ps-n'), voce = $('.ps-dice');
   const copre = sezione.previousElementSibling?.matches('.mf') ? sezione.previousElementSibling : null;          // il manifesto che si apre e la scopre
-  const S = { scelti: [], sopra: null, sola: false, zona: false }, stretto = () => innerWidth / innerHeight <= .8, tocco = matchMedia('(hover:none) and (pointer:coarse)').matches;
-  let P = null, tela = null, carico = null, rotta = calma, vista = false, carta = false, attesa = false, fretta = false, primo = null, immagine = null, gesto0 = performance.now(), risolvi; const pronta = new Promise((ok) => { risolvi = ok; });
+  const S = { scelti: [], sopra: null, sola: false, zona: false }, stretto = () => innerWidth / innerHeight <= .8, girato = () => !stretto() && innerHeight <= 520, tocco = matchMedia('(hover:none) and (pointer:coarse)').matches;
+  let P = null, tela = null, carico = null, rotta = calma, vista = false, carta = false, attesa = false, primo = null, immagine = null, gesto0 = performance.now(), risolvi; const pronta = new Promise((ok) => { risolvi = ok; });
 
   /* ── le parole ── */
   const prova = D.createElement('span'); prova.style.cssText = 'position:fixed;left:-9999px;top:0;visibility:hidden;white-space:pre'; D.body.append(prova);
@@ -30,26 +30,28 @@ export function creaPosti(sezione, { dati, tre, calma = matchMedia('(prefers-red
   function scrivi() {
     const v = ordina(S.scelti), p = v[0], seduto = !!p; sezione.classList.toggle('ps-seduto', seduto); sezione.classList.toggle('ps-due', v.length > 1); sezione.classList.toggle('ps-zona', S.zona); sezione.classList.toggle('ps-senza', rotta); h2.textContent = seduto ? dice(v) + '.' : 'Scegli il posto.';
     numeri(p ? p[0] : 'I'); sF.value = p ? p[0] : 'I'; sN.value = p ? num(p) : 18; $('.ps-po').textContent = v.length > 1 ? 'posti' : 'posto'; $('.ps-e').textContent = v.length > 1 ? ` e ${num(v[1])}` : ''; largo(sF); largo(sN);
-    nota.textContent = seduto ? `Su Vivaticket cerca f${dice(v).slice(1)}: ${v.length > 1 ? 'se sono liberi, sono tuoi' : 'se è libero, è tuo'}.${P ? ' Vista ricostruita al computer.' : ''}` : rotta ? 'Scegli la fila e il numero, poi cercali su Vivaticket.' : attesa ? 'La sala si apre tra un attimo.' : S.zona ? 'Ora tocca la tua poltrona.' : stretto() ? 'Tocca la zona che ti piace, poi la poltrona.' : 'Clicca una poltrona e guardi il palco da lì.';
+    nota.textContent = seduto ? `Su Vivaticket cerca f${dice(v).slice(1)}: ${v.length > 1 ? 'se sono liberi, sono tuoi' : 'se è libero, è tuo'}.${P ? ' Vista ricostruita al computer.' : ''}` : rotta ? 'Scegli la fila e il numero, poi cercali su Vivaticket.' : attesa ? 'La sala si apre tra un attimo.' : S.zona ? 'Ora tocca la tua poltrona.' : stretto() || girato() ? 'Tocca la zona che ti piace, poi la poltrona.' : 'Clicca una poltrona e guardi il palco da lì.';
     const altro = seduto && (v.length > 1 || accanto(p)); piu.hidden = !altro; piu.textContent = v.length > 1 ? 'Ne basta uno' : 'Aggiungi il posto accanto'; cambia.hidden = rotta || !(seduto || S.zona); cambia.textContent = seduto ? 'Cambia posto' : 'Tutta la platea'; misura();
   }
   /** la platea si disegna dove non ci sono né la testata né le parole */
-  function misura() { if (!P || !tela) return; const r = tela.getBoundingClientRect(), s = testo.getBoundingClientRect().top - r.top, t = riga.getBoundingClientRect().top - r.top, g = riga.getBoundingClientRect().left - r.left, su = parseFloat(getComputedStyle(sezione).getPropertyValue('--ps-su')) || 84; P.zone({ mappa: { x0: g, x1: r.width - g, y0: s + su, y1: t - (stretto() ? 12 : 18) }, sotto: t }); }
-  function segui() { if (!P || !S.sopra || carta) return void qui.classList.remove('on'); const p = P.dove(S.sopra); if (!p) return; if (qui.dataset.p !== S.sopra) { qui.dataset.p = S.sopra; qui.textContent = dice([S.sopra]); } const w = qui.offsetWidth / 2 + 8, W = tela.clientWidth; qui.style.transform = `translate3d(${lim(p.x, w, W - w).toFixed(1)}px,${Math.max(110, p.y - (S.sola || !tocco ? 12 : 42)).toFixed(1)}px,0) translate(-50%,-100%)`; qui.classList.add('on'); }
+  function misura() { if (!P || !tela) return; const r = tela.getBoundingClientRect(), m = testo.getBoundingClientRect(), s = m.top - r.top, t = riga.getBoundingClientRect().top - r.top, g = riga.getBoundingClientRect().left - r.left, su = parseFloat(getComputedStyle(sezione).getPropertyValue('--ps-su')) || 84; P.zone(girato() ? { mappa: { x0: r.right - riga.getBoundingClientRect().right, x1: g - 22, y0: s + 24, y1: s + m.height - 10 }, sotto: s + m.height, girato: { su: s, h: m.height } } : { mappa: { x0: g, x1: r.width - g, y0: s + su, y1: t - (stretto() ? 12 : 18) }, sotto: t, girato: null }); }
+  function segui() { if (!P || !S.sopra || carta || (girato() && S.sola && !S.zona)) return void qui.classList.remove('on'); const p = P.dove(S.sopra); if (!p) return; if (qui.dataset.p !== S.sopra) { qui.dataset.p = S.sopra; qui.textContent = dice([S.sopra]); } const w = qui.offsetWidth / 2 + 8, W = tela.clientWidth; qui.style.transform = `translate3d(${lim(p.x, w, W - w).toFixed(1)}px,${Math.max(girato() ? 46 : 110, p.y - (S.sola || !tocco ? 12 : 42)).toFixed(1)}px,0) translate(-50%,-100%)`; qui.classList.add('on'); }
   const avvisa = () => sezione.dispatchEvent(new CustomEvent('ps-posto', { bubbles: true, detail: { posti: ordina(S.scelti) } }));
 
-  /* ── la sala si prepara una volta sola, a pezzetti: solo a riposo finché sopra c'è l'apertura, di corsa se qualcuno la sta già aspettando ── */
+  /* ── la sala si prepara una volta sola, a pezzetti di pochi millesimi. Chi passa davanti: 0 = non la aspetta nessuno, si va solo a riposo · 1 = ci si arriva scorrendo: un pezzetto per fotogramma, e finché la mano si muove niente · 2 = bottone premuto o posto chiesto: subito ── */
   const quiete = (f) => window.requestIdleCallback ? requestIdleCallback(f, { timeout: 400 }) : requestAnimationFrame(() => setTimeout(() => f({ timeRemaining: () => 9 }), 0));
-  let finoA = 0; const respiro = () => performance.now() < finoA ? null : new Promise((si) => {
-    const ok = () => { finoA = performance.now() + (fretta ? 8 : 3); si(); }; let n = 0;
-    const f = (d) => { if (signal.aborted || fretta) return void requestAnimationFrame(() => setTimeout(ok, 0)); if (performance.now() - gesto0 < 1000 || D.hidden || (copre?.dataset.mu && copre.dataset.mu !== 'sopra')) return void setTimeout(f, 120); if (!d || (d.timeRemaining() < 8 && ++n < 4)) return void quiete(f); ok(); }; f(); });
-  function prepara(subito = false) {
-    fretta ||= subito; return carico ||= (async () => {
+  let grado = 0, finoA = 0, desta = null; const respiro = () => performance.now() < finoA ? null : new Promise((si) => {
+    let n = 0, fatto = false; const ok = () => { if (fatto) return; fatto = true; desta = null; finoA = performance.now() + (grado > 1 || attesa ? 6 : 3); si(); }, dopo = () => requestAnimationFrame(() => setTimeout(ok, 0));
+    const f = (d) => { if (fatto) return; if (signal.aborted || grado > 1) return void dopo(); if (performance.now() - gesto0 < (grado ? 140 : 1000) || D.hidden || (!grado && copre?.dataset.mu && copre.dataset.mu !== 'sopra')) return void setTimeout(f, grado ? 40 : 120); if (grado) return void dopo(); if (!d || (d.timeRemaining() < 8 && ++n < 4)) return void quiete(f); ok(); }; desta = f; f(); });
+  /** il primo fotogramma si apre fuori dal filo della pagina: passato come immagine normale la fermerebbe per il tempo di decodificarlo */
+  const foglio = (u) => fetch(u).then((r) => r.blob()).then((b) => createImageBitmap(b, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' })).catch(() => { const i = new Image(); i.crossOrigin = 'anonymous'; i.src = u; return i.decode().then(() => i); });
+  function prepara(g = 0) {
+    if (g > grado) { grado = g; if (g > 1) desta?.(); } return carico ||= (async () => {
       if (calma) return null; await respiro(); const a = apertura(), piccolo = Math.min(innerWidth, innerHeight) < 600; tela = D.createElement('canvas'); tela.className = 'ps-tela'; tela.setAttribute('role', 'img'); tela.setAttribute('aria-label', 'La platea del Teatro Carani con le poltrone e lo schermo sul palco'); sala.replaceChildren(tela);
       const { creaSala } = await import('../apertura-c/js/sala.js'); await respiro(); if (signal.aborted) return null;
-      const Q = await creaSala(tela, { ...(dati && { dati }), ...(tre && { tre }), premura: fretta, piccolo, respiro, calma, scorre: true, lettere: a?.lettere() || null, suSopra: (n, sola) => { S.sopra = n; S.sola = sola; tela.style.cursor = n && !sola ? 'pointer' : ''; if (!n) qui.classList.remove('on'); }, suScelto: (v) => scelto(v), suZona: (si) => { if (S.zona !== si) { S.zona = si; scrivi(); } }, suPasso: segui });
+      const Q = await creaSala(tela, { ...(dati && { dati }), ...(tre && { tre }), premura: grado > 0, piccolo, respiro, calma, scorre: true, lettere: a?.lettere() || null, suSopra: (n, sola) => { S.sopra = n; S.sola = sola; tela.style.cursor = n && !sola ? 'pointer' : ''; if (!n) qui.classList.remove('on'); }, suScelto: (v) => scelto(v), suZona: (si) => { if (S.zona !== si) { S.zona = si; scrivi(); } }, suPasso: segui });
       A(tela, 'webglcontextlost', (e) => { e.preventDefault(); persa(); }, { once: true });
-      if (a) { const i = new Image(); i.crossOrigin = 'anonymous'; i.src = a.primo(); await i.decode().then(() => { immagine = i; Q.film(i); }).catch(() => {}); } componi(Q); Q.inizio(); await Q.scalda(); if (signal.aborted) { Q.distruggi(); return null; } P = Q; Q.apre(0); if (S.scelti.length) Q.segna(S.scelti); misura(); return Q;
+      if (a) await foglio(a.primo()).then((i) => { immagine = i; Q.film(i); }).catch(() => {}); componi(Q); Q.inizio(); await Q.scalda(); if (signal.aborted) { Q.distruggi(); return null; } P = Q; Q.apre(0); if (S.scelti.length) Q.segna(S.scelti); misura(); return Q;
     })().catch((e) => { console.warn('posti', e); rotta = true; foto(); return null; }).then((Q) => { scrivi(); risolvi(!!Q); return Q; });
   }
   /** la posa di loro due sul manifesto: la camera parte da lì, così quando la carta si apre non cambia niente */
@@ -61,12 +63,12 @@ export function creaPosti(sezione, { dati, tre, calma = matchMedia('(prefers-red
   /* ── il passaggio: il manifesto sopra si apre in due e la camera arretra con lui; aperto del tutto finisce da sola ── */
   const coperta = () => copre?.dataset.mu === 'sopra';
   /** la sezione entra in vista: da sopra (l'apertura sta per aprirsi) la camera è davanti allo schermo; da sotto resta dov'era */
-  function parti() { if (vista) return; vista = true; carta = false; if (calma) return; if (P) { if (coperta()) { P.apre(0); componi(P); P.inizio(); if (S.scelti.length) P.segna(S.scelti); } accendi(); if (!coperta()) P.apre(1); } else { prepara(true); if (!coperta()) arriva(); } }
-  function ferma() { vista = false; P?.ferma(); apertura()?.stampa.presta(false); basta(); }
+  function parti() { if (vista) return; vista = true; carta = false; if (calma) return; if (P) { if (coperta()) { P.apre(0); componi(P); P.inizio(); if (S.scelti.length) P.segna(S.scelti); } accendi(); if (!coperta()) P.apre(1); } else { prepara(S.scelti.length || !coperta() ? 2 : 1); if (!coperta()) arriva(); } }
+  function ferma() { vista = false; if (grado < 2) grado = 0; P?.ferma(); apertura()?.stampa.presta(false); basta(); }
   /** la carta se n'è andata: se la sala c'è si va, se no restano loro due a colori veri finché arriva */
   function arriva() {
     if (calma || !vista) return; if (P) { if (sezione.dataset.sala !== 'si') accendi(); return P.apre(1); } if (rotta || attesa) return; attesa = true; sezione.classList.add('ps-aspetta'); apertura()?.cedi(colori); scrivi();
-    prepara(true).then((Q) => { if (!attesa) return; if (!Q) return basta(); componi(Q); Q.inizio(); accendi(); requestAnimationFrame(() => { basta(); if (vista) Q.apre(1); }); });
+    prepara(1).then((Q) => { if (!attesa) return; if (!Q) return basta(); componi(Q); Q.inizio(); accendi(); requestAnimationFrame(() => { basta(); if (vista) Q.apre(1); }); });
   }
   function basta(accesa = false) { if (!attesa) return; attesa = false; sezione.classList.remove('ps-aspetta'); apertura()?.riprendi(accesa); scrivi(); }
   A(copre, 'mf-passo', (e) => { const { p } = e.detail; if (p >= 1) return arriva(); basta(true); if (P && sezione.dataset.sala === 'si') P.apre(p); }); A(copre, 'mf-vista', () => basta(true)); A(copre, 'mf-via', () => { if (vista) arriva(); }); A(copre, 'mf-intero', () => P?.apre(0));
@@ -83,7 +85,7 @@ export function creaPosti(sezione, { dati, tre, calma = matchMedia('(prefers-red
   A(piu, 'click', () => { const v = ordina(S.scelti); if (v.length > 1) return siedi([v.includes(primo) ? primo : v[0]]); primo = v[0]; const b = P ? P.accanto(v[0]) : accanto(v[0]); if (b) siedi([v[0], b]); });
   A(sF, 'change', () => { const f = sF.value; siedi([f + Math.min(num(S.scelti[0] || 'I18'), FILE[f])]); }); A(sN, 'change', () => siedi([sF.value + sN.value]));
   for (const e of ['scroll', 'wheel', 'touchstart', 'touchmove', 'pointerdown', 'keydown']) A(window, e, () => { gesto0 = performance.now(); }, { passive: true, capture: true });
-  for (const b of D.querySelectorAll(`a[href="#${sezione.id}"]`)) for (const e of ['pointerenter', 'touchstart', 'focus']) A(b, e, () => prepara(true), { passive: true });
+  for (const b of D.querySelectorAll(`a[href="#${sezione.id}"]`)) { for (const e of ['pointerenter', 'touchstart', 'focus']) A(b, e, () => prepara(1), { passive: true }); A(b, 'click', () => prepara(2)); }
   A(window, 'resize', () => { scrivi(); if (P && vista) { componi(P); if (P.scelta.modo === 'led') P.inizio(); } });
 
   /** senza scheda video, o con «riduci movimento»: una fotografia della sala, le due tendine e i bottoni */

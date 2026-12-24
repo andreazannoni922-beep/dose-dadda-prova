@@ -192,7 +192,7 @@ function morsi(T, r) {
   // la bocca tira: il foglio, fermo a sinistra, le va dietro un attimo e torna a posto
   T.perno = [0, T.su + T.vh * .5]; T.spinta = (p) => { let f = 0; for (const b of B) { const k = (p - b.t) / .15; if (k > 0 && k < 1) f += Math.sin(Math.PI * Math.pow(k, .6)) * (1 - k * .3); } return f > .01 ? `scale(${(1 + f * (alto ? .018 : .012)).toFixed(4)})` : ''; };
   T.chiude = 620; T.alza = 1;
-  T.scopre = (x, y) => { for (let i = 1; i < 100; i++) if (B.some((b) => { const v = cl((i / 100 - b.t) / .09), k = 1 - Math.pow(1 - v, 2.4); return v > 0 && Math.hypot(x - mix(b.x0, b.x, k), y - mix(b.y0, b.y, k)) < b.R * mix(.3, 1, k); })) return i / 100; return 1; };
+  T.scopre = (x, y) => { for (let i = 1; i < 100; i++) if (B.some((b) => { const v = cl((i / 100 - b.t) / .09), k = 1 - Math.pow(1 - v, 2.4), s = mix(.3, 1, k), X = x - mix(b.x0, b.x, k), Y = y - mix(b.y0, b.y, k), R = b.R * s; return v > 0 && (Math.hypot(X, Y) < R || b.D.some((d) => Math.hypot(X - Math.cos(d[0]) * R * (1 + d[2]), Y - Math.sin(d[0]) * R * (1 + d[2])) < d[1] * s)); })) return i / 100; return 1; };          // dentro un morso, o dentro uno dei suoi denti
   T.cambia = tel ? .5 : T.scopre(W - 110, T.su + 42);          // sul computer il bottone in alto a destra se ne va appena lì sotto arriva la data, che ha il suo
   // a ogni morso si stacca un boccone, che se ne va dalla parte della bocca, e qualche briciola
   const cade = []; B.forEach((b, i) => { const giu = r() < .5 ? 1 : -1; for (let j = 0; j < (tel ? 1 : 2); j++) cade.push({ p: b.t + .03 + j * .012, b, a: (j ? -giu : giu) * mix(.2, .9, r()), v: mix(.75, 1.25, r()), l: j ? mix(.4, .6, r()) : mix(.9, 1.25, r()), q: j ? .75 : .5 }); });
@@ -221,7 +221,7 @@ function foglio(T, r) {
   };
   // la fibra del filo rimasto in cima, dove il foglio si è già staccato
   T.bordi = (v) => { const den = 26 * u + 5, fuo = 34 * u + 6, p = (j, D) => { const x = j * dx - m; v(x, alto(j) + D, D, x, sm % 97, LUCE[1], Math.max(0, alto(j) - su)); }; for (let j = Math.max(0, Math.floor((xt + m) / dx)); j < M; j++) { p(j, -den); p(j + 1, -den); p(j, fuo); p(j, fuo); p(j + 1, -den); p(j + 1, fuo); } };
-  T.chiude = 560; T.cambia = .815;
+  T.chiude = 560; T.cambia = H < 480 ? .785 : .815;
 }
 
 /* ── METÀ: due mani tirano dalla cima e il manifesto si apre in due. Lo strappo scende fra le due persone, si ferma sulla stretta di mano, cede: una metà se ne va a sinistra, l'altra a destra ── */

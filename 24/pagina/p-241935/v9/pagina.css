@@ -61,13 +61,13 @@ html.mu-dito{scroll-snap-type:y mandatory}html.mu-libero{scroll-snap-type:none}.
   .ap-riga .ap-prezzo{font-size:clamp(16px,4.1vw,30px);margin-top:.62em}
   .ap-riga .ap-atti{gap:8px;margin-top:14px}.ap-b{flex:1 1 0;padding:0 8px;min-height:clamp(54px,8vw,84px);font-size:clamp(17px,4.6vw,30px)}
 }
-/* telefono in orizzontale: a sinistra le parole, a destra loro due */
+/* telefono in orizzontale: a sinistra loro due, a destra le parole. La striscia si strappa sui visi e si ferma col suo rotolo prima delle scritte */
 @media (max-height:520px) and (min-aspect-ratio:4/5){
-  .ap{--testa:56px;--hh:min(.47*100svh,.235*100vw);--dx:calc(1.02*var(--hh));--oy:calc(38px + .72*var(--hh))}
-  .ap-dose{left:calc(74vw - var(--dx)/2 - .451*var(--h))}.ap-dadda{left:calc(74vw + var(--dx)/2 - .409*var(--h))}
-  .ap-testi{right:auto;width:46vw;bottom:12px}.ap-let-1{display:none}.ap-let-2{display:block;width:min(41vw,calc((100svh - 262px)*2.92))}
-  .ap-riga{grid-template-columns:1fr;gap:0;margin-top:9px}.ap-riga .ap-storia{font-size:21px;white-space:nowrap}.ap-storia span{display:inline}.ap-riga .ap-chi{font-size:16px;margin-top:.2em}
-  .ap-riga .ap-quando{font-size:16px;margin-top:.45em}.ap-riga .ap-prezzo{font-size:16px;margin-top:.15em}.ap-atti{justify-content:flex-start;margin-top:9px!important}.ap-b{min-height:46px;padding:0 16px;font-size:16px}
+  .ap{--g:var(--gut,16px);--tw:clamp(318px,42vw,400px);--t:clamp(16px,4.6svh,calc(.05*var(--tw)));--zona:calc(100vw - 2*var(--g) - var(--tw) - 58px);--cx:calc(var(--g) + var(--zona)/2);--testa:56px;--hh:min(.54*100svh,.55*var(--zona));--dx:calc(1.02*var(--hh));--oy:calc(38px + .72*var(--hh))}
+  .ap-dose{left:calc(var(--cx) - var(--dx)/2 - .451*var(--h))}.ap-dadda{left:calc(var(--cx) + var(--dx)/2 - .409*var(--h))}
+  .ap-testi{left:auto;right:var(--g);width:var(--tw);bottom:max(12px,env(safe-area-inset-bottom,0px))}.ap-let-1{display:none}.ap-let-2{display:block;width:min(100%,calc((100svh - 222px)*2.92))}
+  .ap-riga{grid-template-columns:1fr;gap:0;margin-top:9px}.ap-riga .ap-storia{font-size:clamp(21px,7.2svh,calc(.077*var(--tw)));white-space:nowrap}.ap-storia span{display:inline}.ap-riga .ap-chi{font-size:var(--t);margin-top:.2em}
+  .ap-riga .ap-quando{font-size:var(--t);margin-top:.45em}.ap-riga .ap-prezzo{font-size:var(--t);margin-top:.15em}.ap-atti{gap:8px;margin-top:clamp(9px,3svh,14px)!important}.ap-b{flex:1 1 0;min-height:clamp(46px,13svh,54px);padding:0 8px;font-size:var(--t)}
 }
 /* nel muro, scorrendo verso i posti, il manifesto si apre in due: la carta è tutta nella tela, il fondo sotto non c'è più */
 .mf[data-apre] .ap{background:none}
@@ -125,8 +125,8 @@ html.mu-dito{scroll-snap-type:y mandatory}html.mu-libero{scroll-snap-type:none}.
 .ps-nome select{--tx:max(8px,(46px - .3em)/2);--ty:max(4px,(46px - 1em)/2);-webkit-appearance:none;appearance:none;box-sizing:content-box;margin:calc(-1*var(--ty)) calc(-1*var(--tx));padding:var(--ty) var(--tx) calc(var(--ty) + .075em);border:0;border-radius:0;background:linear-gradient(#e0442c,#e0442c) no-repeat 50% calc(100% - var(--ty))/calc(100% - 2*var(--tx)) .075em;color:inherit;font:inherit;letter-spacing:inherit;line-height:.92;text-transform:uppercase;cursor:pointer}.ps-nome option{background:#0e0b0a;color:#efe8e2;font:700 18px/1.4 sans-serif}.ps-nome select:focus-visible{outline:3px solid #fff;outline-offset:-3px}
 /* le due tendine compaiono con la poltrona scelta, o se ci si arriva con la tastiera */
 .ps-seduto .ps-h,.ps-senza .ps-h,.ps-tit:has(.ps-nome:focus-within) .ps-h,.ps:not(.ps-seduto):not(.ps-senza) .ps-nome:not(:focus-within),.ps-dice{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.ps .ps-nota{font-weight:700;font-size:clamp(17px,1.28vw,25px);line-height:1.22;letter-spacing:-.012em;margin-top:.62em;max-width:33em}
-.ps .ps-info p{font-weight:800;font-size:clamp(17px,1.28vw,25px);line-height:1.26;letter-spacing:-.014em;white-space:nowrap}.ps .ps-info p+p{font-weight:700}
+.ps .ps-nota{font-weight:700;font-size:clamp(17px,1.28vw,25px);line-height:1.22;letter-spacing:-.012em;margin-top:.62em;max-width:33em;text-wrap:balance}
+.ps .ps-info p{font-weight:800;font-size:clamp(17px,1.28vw,25px);line-height:1.26;letter-spacing:-.014em;white-space:nowrap}.ps .ps-info p+p{font-weight:700;margin-top:.42em}
 .ps-piu{--tp:max(.55em,(46px - 1.2em)/2);display:block;margin:calc(.75em - var(--tp)) 0 calc(-1*var(--tp));padding:var(--tp) 0;border:0;background:none;color:inherit;font:800 clamp(17px,1.28vw,25px)/1.2 var(--f,"Schibsted Grotesk",sans-serif);letter-spacing:-.012em;text-decoration:underline;text-decoration-color:#e0442c;text-decoration-thickness:.13em;text-underline-offset:.24em;cursor:pointer;touch-action:manipulation}.ps-piu:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .ps-atti{display:flex;justify-content:flex-end;gap:10px}
 .ps-b{display:inline-flex;align-items:center;justify-content:center;min-height:clamp(58px,4.3vw,88px);padding:0 1.35em;border:0;border-radius:0;background:#efe8e2;color:#0e0b0a;font:800 clamp(18px,1.36vw,28px)/1 var(--f,"Schibsted Grotesk",sans-serif);letter-spacing:-.022em;white-space:nowrap;text-decoration:none;cursor:pointer;touch-action:manipulation}
@@ -137,13 +137,19 @@ html.mu-dito{scroll-snap-type:y mandatory}html.mu-libero{scroll-snap-type:none}.
 @media (max-aspect-ratio:4/5){
   .ps{--ps-su:66px;--ps-g:16px}.ps-testi{grid-template-columns:1fr;bottom:max(14px,env(safe-area-inset-bottom,0px))}
   .ps .ps-h,.ps .ps-nome{font-size:min(9.1vw,74px)}.ps-due .ps-nome{font-size:min(8.25vw,74px)}.ps .ps-nota{font-size:clamp(16px,4.3vw,32px);margin-top:.5em}.ps-piu{font-size:clamp(17px,4.5vw,32px);margin:calc(.55em - var(--tp)) 0 calc(.15em - var(--tp))}
-  .ps .ps-info{margin-top:clamp(12px,3.6vw,26px)}.ps .ps-info p{font-size:clamp(16px,4.2vw,32px);line-height:1.24}
+  .ps .ps-info{margin-top:clamp(12px,3.6vw,26px)}.ps .ps-info p{font-size:clamp(16px,4.2vw,32px);line-height:1.24}.ps .ps-info p+p{margin-top:.55em}
   .ps-atti{gap:8px;margin-top:14px!important}.ps-b{flex:1 1 0;padding:0 8px;min-height:clamp(54px,8vw,84px);font-size:clamp(17px,4.6vw,30px)}
 }
-/* telefono in orizzontale */
+/* telefono in orizzontale: come nell'apertura, le immagini a sinistra e le parole a destra; la sala prende tutta l'altezza */
 @media (max-height:520px) and (min-aspect-ratio:4/5){
-  .ps{--ps-su:16px}.ps-testi{grid-template-columns:auto auto 1fr;gap:0 24px;bottom:12px}.ps .ps-h,.ps .ps-nome{font-size:26px}.ps .ps-info{display:none}.ps .ps-nota{font-size:16px;margin-top:.3em}.ps-b{min-height:46px;padding:0 16px;font-size:16px}
+  .ps{--ps-su:16px}.ps-testi{left:auto;width:clamp(272px,37.4vw,318px);grid-template-columns:minmax(0,1fr);bottom:max(12px,env(safe-area-inset-bottom,0px))}
+  .ps .ps-h{font-size:clamp(25px,3.7vw,32px)}.ps .ps-nome{font-size:clamp(23px,3.1vw,27px)}.ps .ps-nota{font-size:16px;margin-top:.4em}.ps .ps-info{margin-top:10px}.ps .ps-info p{font-size:16px;line-height:1.22;white-space:normal;text-wrap:balance}.ps .ps-info p+p{margin-top:.3em}
+  .ps-piu{font-size:16px;margin:calc(.5em - var(--tp)) 0 calc(.1em - var(--tp))}.ps-atti{gap:8px;margin-top:13px!important}.ps-b{flex:1 1 auto;min-height:46px;padding:0 6px;font-size:16px}
+  /* la fotografia ferma: tutta la sala nella parte che si vede, a sinistra delle parole */
+  .ps-sala:has(.ps-foto){background:#0a0807}.ps-foto{--fh:114svh;top:var(--mu-su,0px);height:var(--fh);width:calc(1.6*var(--fh));max-width:none;left:calc((100% - clamp(272px,37.4vw,318px) - var(--gut,16px))/2 - .8*var(--fh));object-fit:fill;-webkit-mask-image:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000);mask-image:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000)}
 }
+/* con la barra di Safari restano meno di 300 punti: seduti, la data lascia il posto ai comandi */
+@media (max-height:340px) and (min-aspect-ratio:4/5){.ps-seduto .ps-info{display:none}}
 @media (prefers-reduced-motion:reduce){.ps *{transition:none!important}}
 
 /* storia/storia.css */
@@ -268,7 +274,7 @@ html[data-mf=informazioni] .top .top-bigl{visibility:hidden}
 @media(prefers-reduced-motion:reduce){.dt-a,.dt-b{transition:none}}
 
 /* domande/domande.css */
-/* domande · prefisso do- · versione approvata da Andrea il 24 dicembre (corsa/v8/regia/prova-domande): stesse misure, stessi colori, stessa stampa. Non ritoccare a occhio: prove/uguale.mjs la confronta con l'approvata */
+/* domande · prefisso do- · versione approvata da Andrea il 24 dicembre (corsa/v8/regia/prova-domande): stessi colori, stessa stampa, stessa composizione. Dopo l'approvazione sono cambiati solo il titolo (tre righe fisse a ogni misura), gli a capo delle domande e, sul telefono, il bordo strappato davanti alla vita di Fede. Non ritoccare a occhio: prove/uguale.mjs la confronta con l'approvata, prove/arrivo.mjs la misura sulla pagina vera */
 .do{--g:clamp(16px,2.5vw,40px);--s:min(calc(103svh/1230),calc(42.8vw/850));--d:0svh;position:relative;z-index:0;isolation:isolate;background:#b0261e url(domande/linee.webp) 0 0/100% 100svh no-repeat;color:#efe8e2;-webkit-font-smoothing:antialiased}
 .do.do-lega{--d:46svh;margin-top:-100svh}
 .do ::selection{background:#0e0b0a;color:#efe8e2}
@@ -276,35 +282,46 @@ html[data-mf=informazioni] .top .top-bigl{visibility:hidden}
 .do-tela{position:sticky;top:0;display:block;width:100%;height:100lvh}
 .do-fede{position:absolute;left:1.2vw;top:calc(var(--d) + 3.5svh);width:calc(840*var(--s));height:calc(2170*var(--s));max-width:none}
 .do-passa .do-fede{visibility:hidden}
-.do-testi{position:relative;z-index:2;box-sizing:border-box;width:min(52vw,900px);min-height:max(600px,100svh);margin:0 var(--g) 0 auto;padding:20px 0;top:0;display:flex;flex-direction:column;justify-content:center}
+.do-testi{position:relative;z-index:2;box-sizing:border-box;width:52vw;min-height:max(600px,100svh);margin:0 var(--g) 0 auto;padding:clamp(20px,calc(20px + (712px - 100svh)*.84),80px) 0 20px;top:0;display:flex;flex-direction:column;justify-content:center}
 .do-lega .do-testi{margin-top:var(--d)}.do.do-lega::before{content:"";display:table}
-.do-t{margin:0 0 clamp(16px,3svh,32px);font-weight:900;font-size:min(4.7vw,8.2svh);line-height:.88;letter-spacing:-.035em;text-transform:uppercase;text-wrap:balance}
+.do-t{margin:0 0 clamp(16px,3svh,32px);font-weight:900;font-size:min(4.7vw,8.2svh);line-height:.88;letter-spacing:-.035em;text-transform:uppercase}
+.do-t span{display:block;white-space:nowrap}          /* tre righe, sempre quelle. Nelle finestre basse il margine sopra cresce, così il bottone in testata non copre la prima */
 .do-attesa .do-testi{opacity:0}.do-testi{transition:opacity .4s}
 /* il filo sopra ogni domanda e' una corda: quando la domanda si apre vibra come una voce */
 .do details{position:relative}
 .do details::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:#efe8e2}
 .do-corda{position:absolute;left:0;top:-14px;width:100%;height:28px;overflow:visible;pointer-events:none;visibility:hidden}.do-corda path{fill:none;stroke:#efe8e2;stroke-width:2;vector-effect:non-scaling-stroke}
 .do .do-suona::before{visibility:hidden}.do-suona .do-corda{visibility:visible}
-.do summary{box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:clamp(46px,6.3svh,60px);padding:4px 0;list-style:none;cursor:pointer;font-weight:900;font-size:clamp(20px,1.72vw,30px);line-height:.98;letter-spacing:-.025em;text-transform:uppercase;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.do summary::-webkit-details-marker{display:none}
+.do summary{box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:clamp(46px,6.3svh,max(60px,3.5vw));padding:4px 0;list-style:none;cursor:pointer;font-weight:900;font-size:clamp(20px,min(1.72vw,2.95svh),42px);line-height:.98;letter-spacing:-.025em;text-transform:uppercase;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.do summary::-webkit-details-marker{display:none}.do summary span{text-wrap:balance}
 .do summary{position:relative}.do summary:focus-visible{outline:0}.do summary:focus-visible::after{content:"";position:absolute;inset:3px -10px 1px;border:3px solid #fff;pointer-events:none}
-.do summary i{flex:none;width:18px;height:18px;background:linear-gradient(currentColor 0 0) 50%/100% 3px no-repeat,linear-gradient(currentColor 0 0) 50%/3px 100% no-repeat;transition:rotate .4s}
+.do summary i{flex:none;width:clamp(18px,.72em,27px);aspect-ratio:1;background:linear-gradient(currentColor 0 0) 50%/100% 3px no-repeat,linear-gradient(currentColor 0 0) 50%/3px 100% no-repeat;transition:rotate .4s}
 .do :is(.do-on,details[open]:not(.do-chiude))>summary i{rotate:45deg}
 .do-r{overflow:hidden}
-.do details p{margin:0;padding:0 0 18px;max-width:36em;font-weight:700;font-size:clamp(17px,1.3vw,21px);line-height:1.32;letter-spacing:-.01em}
+.do details p{margin:0;padding:0 0 18px;max-width:36em;text-wrap:pretty;font-weight:700;font-size:clamp(17px,1.3vw,21px);line-height:1.32;letter-spacing:-.01em}
 .do p a{display:inline-block;padding:11px 0;margin:-11px 0;color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em}
 .do p a:focus-visible{outline:3px solid #fff;outline-offset:2px}
 /* la grana di tutto il sito (body::after) alza i neri della stampa di 4-5 livelli: qui la stampa ha gia' la sua, quindi mentre la sezione e' a schermo si spegne */
 body::after{transition:opacity .3s}.su-rosso body::after{opacity:0}
 /* la testata: sul rosso vince il rosso, anche mentre la sezione di carta le passa ancora sotto */
 .su-rosso.su-carta .top,.su-rosso.su-carta .top .menu-b{color:var(--carta)}.su-rosso.su-carta .top .brand img{filter:none}
-@media (max-width:760px){
-  .do{--s:calc(56svh/1130);background-image:url(domande/linee-tel.webp)}
-  .do-fede{left:calc(44vw - 400*var(--s));top:calc(var(--d) + 8.5svh);clip-path:inset(0 0 47.926% 0)}
-  .do-testi{display:block;width:auto;min-height:0;margin:0 var(--g);padding:calc(64.5svh + 14px) 0 40px}
-  .do-lega .do-testi{margin-top:0;padding-top:calc(var(--d) + 64.5svh + 14px)}
-  .do-t{font-size:12.2vw}
-  .do summary{font-size:6vw;min-height:58px}
+/* tavoletta in piedi: la foto segue l'altezza, non la larghezza, così le gambe finiscono dietro la carta strappata in basso (i pantaloni arrivano a 2064 punti, senza piedi) e il testo comincia dopo le mani (693 punti) */
+@media (max-aspect-ratio:19/20){
+  .do{--s:calc(98.5svh/2064);--col:calc(100vw - var(--g) - 24px - 693*var(--s))}
+  .do-fede{left:calc(-30*var(--s))}.do-testi{width:var(--col)}.do-t{font-size:min(4.7vw,calc(var(--col)/10.35))}
+  .do summary{min-height:clamp(60px,6.3svh,88px);font-size:clamp(20px,calc(var(--col)/19.6),30px)}.do details p{font-size:clamp(17px,calc(var(--col)/25),22px)}
+}
+@media (max-width:760px),(max-aspect-ratio:13/20){
+  /*orlo*/.do-fondo{clip-path:polygon(0 0,860px 0,860px calc(var(--bordo) + 1.5px),801px calc(var(--bordo) + 9.5px),729px calc(var(--bordo) + 5.3px),700px calc(var(--bordo) + 1.4px),640px calc(var(--bordo) + 0.5px),601px calc(var(--bordo) + -3.3px),577px calc(var(--bordo) + 3.3px),537px calc(var(--bordo) + 7.6px),524px calc(var(--bordo) + 5.2px),461px calc(var(--bordo) + 1.9px),447px calc(var(--bordo) + 4.2px),432px calc(var(--bordo) + 3.9px),416px calc(var(--bordo) + 6.3px),396px calc(var(--bordo) + 1.7px),365px calc(var(--bordo) + 5.6px),304px calc(var(--bordo) + 0.8px),220px calc(var(--bordo) + 1.5px),161px calc(var(--bordo) + 9.5px),89px calc(var(--bordo) + 5.3px),60px calc(var(--bordo) + 1.4px),0px calc(var(--bordo) + 0.5px))}.do-testi::after{clip-path:polygon(0px 24.5px,60px 25.4px,89px 29.3px,161px 33.5px,220px 25.5px,304px 24.8px,365px 29.6px,396px 25.7px,416px 30.3px,432px 27.9px,447px 28.2px,461px 25.9px,524px 29.2px,537px 31.6px,577px 27.3px,601px 20.7px,640px 24.5px,700px 25.4px,729px 29.3px,801px 33.5px,860px 25.5px,860px 100%,0 100%)}/*fine orlo*/
+  /* due pezzi di manifesto: sopra Fede, sotto (strappato, incollato davanti alla sua vita) il titolo e le domande. --tit riempie la riga da margine a margine. --orlo è l'altezza dello strappo: 62 centesimi di schermo, o meno se serve perché sopra la barra del biglietto (58 punti) si vedano il titolo intero e la prima domanda */
+  .do{--tit:calc((100vw - 2*var(--g))/10.3);--dom:min(6vw,calc((100vw - 70px)/14.45));--riga:max(58px,calc(1.96*var(--dom) + 8px));--stacco:clamp(14px,2.6svh,28px);--orlo:min(62svh,calc(100svh - 92px - var(--riga) - var(--stacco) - 2.76*var(--tit)));--bordo:calc(var(--d) + var(--orlo));--s:calc((var(--orlo) - 8.5svh)/1005);background-image:url(domande/linee-tel.webp)}
+  .do-fede{left:calc(44vw - 400*var(--s));top:calc(var(--d) + 8.5svh)}
+  .do-testi,.do-lega .do-testi{display:block;width:auto;min-height:0;margin:0 var(--g);padding:calc(var(--bordo) + 24px) 0 40px}
+  .do-testi::before,.do-testi::after{content:"";position:absolute;left:calc(-1*var(--g));right:calc(-1*var(--g));top:calc(var(--bordo) - 24px);pointer-events:none}
+  .do-testi::before{z-index:-1;height:72px;background:url(domande/orlo.webp) 0 0/640px 72px repeat-x,url(domande/orlo-ombra.webp) 0 0/640px 72px repeat-x}
+  .do-testi::after{z-index:-2;bottom:0;background:#b0261e url(domande/linee-tel.webp) 0 -14svh/100% 100svh no-repeat}.do-viva .do-testi::after{display:none}          /* con la grafica viva il foglio di sotto lo disegna lei: le linee si interrompono sullo strappo e ricominciano diverse */
+  .do-t{margin-bottom:var(--stacco);font-size:var(--tit);line-height:.92}
+  .do summary{font-size:var(--dom);min-height:58px}
 }
 @media (prefers-reduced-motion:reduce){.do *,.do ::before{transition:none!important}}
 
@@ -437,7 +454,7 @@ html body #iubenda-cs-banner#iubenda-cs-banner .iubenda-cs-opt-group{display:fle
 html body #iubenda-cs-banner#iubenda-cs-banner .iubenda-cs-opt-group button{flex:1 1 0!important;width:auto!important;min-height:44px!important;margin:0!important;padding:8px 10px!important;border-radius:0!important}html body #iubenda-cs-banner#iubenda-cs-banner .iubenda-cs-opt-group button.iubenda-cs-customize-btn{background:none!important;min-height:40px!important;text-decoration:underline!important;text-underline-offset:4px!important}
 html body #iubenda-cs-banner#iubenda-cs-banner .iubenda-cs-brand-badge-outer{align-items:flex-start!important;position:absolute!important;top:auto!important;bottom:100%!important;left:auto!important;right:0!important;margin:0!important;padding:0!important}html body #iubenda-cs-banner#iubenda-cs-banner .iubenda-cs-brand-badge{align-self:flex-start!important;position:relative!important;top:0!important;margin:0!important;transform:none!important;border-radius:0!important}
 /* finche' c'e' l'apertura il riquadro aspetta: nessun cookie parte prima della scelta. Sul telefono sta sopra la barra del biglietto */
-html:not(.oltre) body #iubenda-cs-banner#iubenda-cs-banner,html:is(.in-sala,.in-posti) body #iubenda-cs-banner#iubenda-cs-banner{visibility:hidden!important;pointer-events:none!important}
+html:not(.oltre) body #iubenda-cs-banner#iubenda-cs-banner,html:is(.in-sala,.in-posti,.in-fine,[data-mf=informazioni]) body #iubenda-cs-banner#iubenda-cs-banner,body:has(.menu.open) #iubenda-cs-banner#iubenda-cs-banner{visibility:hidden!important;pointer-events:none!important}
 @media(max-width:760px){html.oltre body #iubenda-cs-banner#iubenda-cs-banner .iubenda-cs-container{bottom:calc(70px + env(safe-area-inset-bottom,0px))!important}}
 /* il testo e' quello di iubenda, intero: si legge il primo capoverso e il resto scorre. I comandi su una riga sola, Rifiuta e Accetta uguali */
 html body #iubenda-cs-banner#iubenda-cs-banner .iubenda-cs-container{width:min(640px,100vw - 24px)!important}
