@@ -16,3 +16,5 @@
 .mu-dopo{position:relative;z-index:0}
 .mu-vivo+.mu-dopo{margin-top:calc(-100vh - var(--mu-strappo,.528)*100svh);margin-top:calc(-100lvh - var(--mu-giu) - var(--mu-strappo,.528)*100svh)}
 .mu-vivo+.mu-dopo::after{content:"";display:block;height:calc(var(--mu-strappo,.528)*100svh)}.mu-vivo+.mu-dopo>*{position:sticky;top:0}
+/* la prima sezione dopo il muro porta il suo colore anche sotto l'orologio dell'iPhone */
+.mu-vivo+.mu-dopo>:first-child{box-shadow:0 calc(-1*var(--mu-su)) 0 var(--mu-dopo,transparent)}

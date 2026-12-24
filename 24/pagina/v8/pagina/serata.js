@@ -29,7 +29,7 @@ export function creaSerata({ fermo = matchMedia('(prefers-reduced-motion:reduce)
     const y = scrollY, d = y - y0, fuori = !chi, inFine = fuori && copre($('#fine'), .5), inCoda = fuori && copre($('#coda'), .75);
     if (fuori) { const s = ['#domande', '#fine', '#coda'].map($).filter(Boolean).findLast((e) => { const r = e.getBoundingClientRect(); return r.top <= 44 && r.bottom > 44; }); colora(s?.dataset.fondo || (s?.id === 'coda' ? 'nero' : s?.hasAttribute('data-carta') ? 'carta' : 'rosso')); }
     const oltre = chi !== 'm-oc'; root.classList.toggle('oltre', oltre); root.classList.toggle('in-fine', inFine); const su = oltre && !inFine && !inCoda && chi !== 'informazioni'; if (barra && barra.classList.contains('on') !== su) { barra.classList.toggle('on', su); barra.inert = !su; }
-    if (Math.abs(d) >= 4) { y0 = y; root.classList.toggle('via-testata', fuori && dopo.getBoundingClientRect().top < -8 && d > 0); }          // nel muro la testata resta: è il logo in cima al manifesto
+    if (Math.abs(d) >= 4) { y0 = y; root.classList.toggle('via-testata', fuori && (dopo.firstElementChild || dopo).getBoundingClientRect().top < -8 && d > 0); }          // nel muro, e finché le domande stanno ferme, la testata resta: è il logo in cima al manifesto
   }
   const chiama = () => { if (!tick) tick = requestAnimationFrame(contorno); };
   addEventListener('mf-cambia', (e) => { chi = e.detail.id || ''; if (chi) { root.classList.remove('via-testata'); colora(e.detail.fondo); } chiama(); }); addEventListener('scroll', chiama, { passive: true }); addEventListener('resize', chiama);
