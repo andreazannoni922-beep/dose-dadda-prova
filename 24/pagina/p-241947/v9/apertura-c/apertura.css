@@ -34,13 +34,13 @@
   .ap-riga .ap-prezzo{font-size:clamp(16px,4.1vw,30px);margin-top:.62em}
   .ap-riga .ap-atti{gap:8px;margin-top:14px}.ap-b{flex:1 1 0;padding:0 8px;min-height:clamp(54px,8vw,84px);font-size:clamp(17px,4.6vw,30px)}
 }
-/* telefono in orizzontale: a sinistra le parole, a destra loro due */
+/* telefono in orizzontale: a sinistra loro due, a destra le parole. La striscia si strappa sui visi e si ferma col suo rotolo prima delle scritte */
 @media (max-height:520px) and (min-aspect-ratio:4/5){
-  .ap{--testa:56px;--hh:min(.47*100svh,.235*100vw);--dx:calc(1.02*var(--hh));--oy:calc(38px + .72*var(--hh))}
-  .ap-dose{left:calc(74vw - var(--dx)/2 - .451*var(--h))}.ap-dadda{left:calc(74vw + var(--dx)/2 - .409*var(--h))}
-  .ap-testi{right:auto;width:46vw;bottom:12px}.ap-let-1{display:none}.ap-let-2{display:block;width:min(41vw,calc((100svh - 262px)*2.92))}
-  .ap-riga{grid-template-columns:1fr;gap:0;margin-top:9px}.ap-riga .ap-storia{font-size:21px;white-space:nowrap}.ap-storia span{display:inline}.ap-riga .ap-chi{font-size:16px;margin-top:.2em}
-  .ap-riga .ap-quando{font-size:16px;margin-top:.45em}.ap-riga .ap-prezzo{font-size:16px;margin-top:.15em}.ap-atti{justify-content:flex-start;margin-top:9px!important}.ap-b{min-height:46px;padding:0 16px;font-size:16px}
+  .ap{--g:var(--gut,16px);--tw:clamp(318px,42vw,400px);--t:clamp(16px,4.6svh,calc(.05*var(--tw)));--zona:calc(100vw - 2*var(--g) - var(--tw) - 58px);--cx:calc(var(--g) + var(--zona)/2);--testa:56px;--hh:min(.54*100svh,.55*var(--zona));--dx:calc(1.02*var(--hh));--oy:calc(38px + .72*var(--hh))}
+  .ap-dose{left:calc(var(--cx) - var(--dx)/2 - .451*var(--h))}.ap-dadda{left:calc(var(--cx) + var(--dx)/2 - .409*var(--h))}
+  .ap-testi{left:auto;right:var(--g);width:var(--tw);bottom:max(12px,env(safe-area-inset-bottom,0px))}.ap-let-1{display:none}.ap-let-2{display:block;width:min(100%,calc((100svh - 222px)*2.92))}
+  .ap-riga{grid-template-columns:1fr;gap:0;margin-top:9px}.ap-riga .ap-storia{font-size:clamp(21px,7.2svh,calc(.077*var(--tw)));white-space:nowrap}.ap-storia span{display:inline}.ap-riga .ap-chi{font-size:var(--t);margin-top:.2em}
+  .ap-riga .ap-quando{font-size:var(--t);margin-top:.45em}.ap-riga .ap-prezzo{font-size:var(--t);margin-top:.15em}.ap-atti{gap:8px;margin-top:clamp(9px,3svh,14px)!important}.ap-b{flex:1 1 0;min-height:clamp(46px,13svh,54px);padding:0 8px;font-size:var(--t)}
 }
 /* nel muro, scorrendo verso i posti, il manifesto si apre in due: la carta è tutta nella tela, il fondo sotto non c'è più */
 .mf[data-apre] .ap{background:none}

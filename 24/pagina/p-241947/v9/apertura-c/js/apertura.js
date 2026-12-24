@@ -57,13 +57,15 @@ void main(){ivec2 q=ivec2(gl_FragCoord.xy-O.xy);vec4 c=texelFetch(t,q,0);vec2 x=
  */
 export function creaAperturaManifesto(sezione, { clip = new URL('../../manifesti/clip/', import.meta.url).href, primi = new URL('../../stampa/primi/', import.meta.url).href, dati = new URL('../teatro/', import.meta.url).href, tre, subito = false, spenta = false } = {}) {
   const $ = (s) => sezione.querySelector(s), tela = $('.ap-tela'), figure = [$('.ap-dose'), $('.ap-dadda')], testi = $('.ap-testi'), calma = matchMedia('(prefers-reduced-motion: reduce)').matches, stop = new AbortController(), { signal } = stop;
-  const alto = () => innerWidth / innerHeight <= .8, basso = () => !alto() && innerHeight <= 520; let W = 0, H = 0, cima = 0, celle = [];
+  const alto = () => innerWidth / innerHeight <= .8, basso = () => !alto() && innerHeight <= 520; let W = 0, H = 0, cima = 0, lato = 0, celle = [];
   /** le misure sono quelle del CSS: le due <img> dicono dove stanno le persone, così la tela combacia e senza WebGL non cambia niente */
-  function posa(w, h) { W = w; H = h; const r = tela.getBoundingClientRect(); celle = figure.map((f) => { const q = f.getBoundingClientRect(); return { x: q.left - r.left, y: q.top - r.top, h: q.height }; }); if (!testi.style.transform) cima = testi.getBoundingClientRect().top - r.top; return celle; }
+  function posa(w, h) { W = w; H = h; const r = tela.getBoundingClientRect(); celle = figure.map((f) => { const q = f.getBoundingClientRect(); return { x: q.left - r.left, y: q.top - r.top, h: q.height }; }); if (!testi.style.transform) { const q = testi.getBoundingClientRect(); cima = q.top - r.top; lato = q.left - r.left; } return celle; }
+  /** telefono girato: le parole stanno a destra, e lo strappo si ferma col suo rotolo prima di loro */
+  const fino = () => basso() ? lim((lato - 44 + 80) / (W + 160), .3) : 1;
   const testaH = () => celle[0].h / 3.72, largo = () => lim(testaH() * .47, 92, 250);
   /** la striscia non lascia mai i visi: [più in su, occhi, più in giù], il centro. In su si ferma all'attaccatura dei capelli, in giù a metà tra i due menti (Dose ha la testa più bassa), e resta staccata dalle scritte. Le frazioni sono lette sul filmato, su tutti i fotogrammi */
   const visi = () => { const [a, b] = celle, l = largo() / 2, y = (c, f) => c.y + c.h * f, o = (y(a, .219) + y(b, .256)) / 2, su = Math.max(y(a, .145), y(b, .185)) + l * .86, giu = Math.min((y(a, .337) + y(b, .345)) / 2 - l, y(b, .270) + l, basso() ? 1e9 : cima - 24 - l * 1.12); return giu > su ? [su, lim(o, su, giu), giu] : [(su + giu) / 2, (su + giu) / 2, (su + giu) / 2]; };
-  const mano = segueMano(sezione, { rif: tela, signal, calma, minimo: 90, apertura: largo, campo: () => { const [su, , giu] = visi(); return [su, giu, basso() ? 1e9 : cima + 8]; }, morbida: 2.4, giro: () => { const [su, o, giu] = visi(); return [[o, 3.4], [giu, 2.8], [o, 2.6], [su, 2.4]]; } });
+  const mano = segueMano(sezione, { rif: tela, signal, calma, minimo: 90, apertura: largo, campo: () => { const [su, , giu] = visi(); return [su, giu, basso() ? 1e9 : cima + 8]; }, morbida: 2.4, fino, giro: () => { const [su, o, giu] = visi(); return [[o, 3.4], [giu, 2.8], [o, 2.6], [su, 2.4]]; } });
   const buio = (w, h) => basso() ? [h * 2, h * 2 + 1, 1] : [cima - h * .10, cima + h * .10, .46];
   const grana = pellicola(tela), stampa = creaStampa(tela, {
     clip: 'loro', base: clip, fondo: 'rosso', alfa: true, posa, sotto: 'ledwall', primo: { pc: primi + 'loro.webp', tel: primi + 'loro-tel.webp' }, luce: [2.05, 2.5], colore: [1.28, 1.34], fermo: calma, tel: lenta() || undefined,
@@ -82,9 +84,10 @@ export function creaAperturaManifesto(sezione, { clip = new URL('../../manifesti
     const m = manifesto(), { W, H, top, left } = m;
     if (!nato) { mano.salta(); if (mano.y === null) mano.passo(performance.now(), 16, stampa); mano.libera(false); nato = { y: s.y, ap: s.apertura, pe: s.pendenza }; const o = testi.getBoundingClientRect(); testi.style.transformOrigin = `${left + W / 2 - o.left}px ${top + H - o.top}px`; }
     passo = p; const presa = dolce(lim(p / .17)), a = corre(lim((p - .07) / .80)), b = corre(lim((p - .16) / .84)), ap = nato.ap * (1 + .55 * presa);
-    Object.assign(s, { y: nato.y, apertura: ap, pendenza: nato.pe - .034 * presa, avanza: 1, alza: presa, gonfia: 0 }); F.sotto = scoperta() ? 0 : 1;
+    Object.assign(s, { y: nato.y, apertura: ap, pendenza: nato.pe - .034 * presa, avanza: fino() + (1 - fino()) * dolce(lim(p / .12)), alza: presa, gonfia: 0 }); F.sotto = scoperta() ? 0 : 1;
     F.alto = [-W * .07 * a, -(nato.y + ap / 2 + W * .09 + 60) * a, -.17 * a]; F.basso = [W * .05 * b, (H - nato.y + ap / 2 + W * .065 + 60) * b, .12 * b];
-    testi.style.transform = b ? `translate3d(${F.basso[0].toFixed(2)}px,${F.basso[1].toFixed(2)}px,0) rotate(${F.basso[2].toFixed(5)}rad)` : ''; return [top + nato.y - s.pendenza * W / 2, top + nato.y + s.pendenza * W / 2];
+    // telefono girato: le parole non stanno sulla metà che scende, è il rotolo che correndo a destra le spinge fuori
+    testi.style.transform = basso() ? `translate3d(${Math.max(0, -80 + (W + 160) * s.avanza + 44 - lato).toFixed(2)}px,0,0)` : b ? `translate3d(${F.basso[0].toFixed(2)}px,${F.basso[1].toFixed(2)}px,0) rotate(${F.basso[2].toFixed(5)}rad)` : ''; return [top + nato.y - s.pendenza * W / 2, top + nato.y + s.pendenza * W / 2];
   }
   casa?.addEventListener('mf-passo', (e) => { if (!sezione.classList.contains('ap-viva') || stampa.stato().morto || calma) return; e.preventDefault(); const l = apre(e.detail.p); if (l) e.detail.linea = l; }, { signal });
   /** la tela con loro due a colori veri, senza carta: finché la sala non è pronta la prende la sezione dei posti (cedi), poi torna a casa (riprendi) */

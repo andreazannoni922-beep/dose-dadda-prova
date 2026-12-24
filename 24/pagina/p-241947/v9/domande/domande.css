@@ -1,0 +1,50 @@
+/* domande · prefisso do- · versione approvata da Andrea il 24 dicembre (corsa/v8/regia/prova-domande): stessi colori, stessa stampa, stessa composizione. Dopo l'approvazione sono cambiati solo il titolo (tre righe fisse a ogni misura), gli a capo delle domande e, sul telefono, il bordo strappato davanti alla vita di Fede. Non ritoccare a occhio: prove/uguale.mjs la confronta con l'approvata, prove/arrivo.mjs la misura sulla pagina vera */
+.do{--g:clamp(16px,2.5vw,40px);--s:min(calc(103svh/1230),calc(42.8vw/850));--d:0svh;position:relative;z-index:0;isolation:isolate;background:#b0261e url(linee.webp) 0 0/100% 100svh no-repeat;color:#efe8e2;-webkit-font-smoothing:antialiased}
+.do.do-lega{--d:46svh;margin-top:-100svh}
+.do ::selection{background:#0e0b0a;color:#efe8e2}
+.do-scena,.do-fondo{position:absolute;inset:0;pointer-events:none}.do-scena{z-index:0}.do-fondo{z-index:1;overflow:hidden;overflow:clip}
+.do-tela{position:sticky;top:0;display:block;width:100%;height:100lvh}
+.do-fede{position:absolute;left:1.2vw;top:calc(var(--d) + 3.5svh);width:calc(840*var(--s));height:calc(2170*var(--s));max-width:none}
+.do-passa .do-fede{visibility:hidden}
+.do-testi{position:relative;z-index:2;box-sizing:border-box;width:52vw;min-height:max(600px,100svh);margin:0 var(--g) 0 auto;padding:clamp(20px,calc(20px + (712px - 100svh)*.84),80px) 0 20px;top:0;display:flex;flex-direction:column;justify-content:center}
+.do-lega .do-testi{margin-top:var(--d)}.do.do-lega::before{content:"";display:table}
+.do-t{margin:0 0 clamp(16px,3svh,32px);font-weight:900;font-size:min(4.7vw,8.2svh);line-height:.88;letter-spacing:-.035em;text-transform:uppercase}
+.do-t span{display:block;white-space:nowrap}          /* tre righe, sempre quelle. Nelle finestre basse il margine sopra cresce, così il bottone in testata non copre la prima */
+.do-attesa .do-testi{opacity:0}.do-testi{transition:opacity .4s}
+/* il filo sopra ogni domanda e' una corda: quando la domanda si apre vibra come una voce */
+.do details{position:relative}
+.do details::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:#efe8e2}
+.do-corda{position:absolute;left:0;top:-14px;width:100%;height:28px;overflow:visible;pointer-events:none;visibility:hidden}.do-corda path{fill:none;stroke:#efe8e2;stroke-width:2;vector-effect:non-scaling-stroke}
+.do .do-suona::before{visibility:hidden}.do-suona .do-corda{visibility:visible}
+.do summary{box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:clamp(46px,6.3svh,max(60px,3.5vw));padding:4px 0;list-style:none;cursor:pointer;font-weight:900;font-size:clamp(20px,min(1.72vw,2.95svh),42px);line-height:.98;letter-spacing:-.025em;text-transform:uppercase;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.do summary::-webkit-details-marker{display:none}.do summary span{text-wrap:balance}
+.do summary{position:relative}.do summary:focus-visible{outline:0}.do summary:focus-visible::after{content:"";position:absolute;inset:3px -10px 1px;border:3px solid #fff;pointer-events:none}
+.do summary i{flex:none;width:clamp(18px,.72em,27px);aspect-ratio:1;background:linear-gradient(currentColor 0 0) 50%/100% 3px no-repeat,linear-gradient(currentColor 0 0) 50%/3px 100% no-repeat;transition:rotate .4s}
+.do :is(.do-on,details[open]:not(.do-chiude))>summary i{rotate:45deg}
+.do-r{overflow:hidden}
+.do details p{margin:0;padding:0 0 18px;max-width:36em;text-wrap:pretty;font-weight:700;font-size:clamp(17px,1.3vw,21px);line-height:1.32;letter-spacing:-.01em}
+.do p a{display:inline-block;padding:11px 0;margin:-11px 0;color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em}
+.do p a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* la grana di tutto il sito (body::after) alza i neri della stampa di 4-5 livelli: qui la stampa ha gia' la sua, quindi mentre la sezione e' a schermo si spegne */
+body::after{transition:opacity .3s}.su-rosso body::after{opacity:0}
+/* la testata: sul rosso vince il rosso, anche mentre la sezione di carta le passa ancora sotto */
+.su-rosso.su-carta .top,.su-rosso.su-carta .top .menu-b{color:var(--carta)}.su-rosso.su-carta .top .brand img{filter:none}
+/* tavoletta in piedi: la foto segue l'altezza, non la larghezza, così le gambe finiscono dietro la carta strappata in basso (i pantaloni arrivano a 2064 punti, senza piedi) e il testo comincia dopo le mani (693 punti) */
+@media (max-aspect-ratio:19/20){
+  .do{--s:calc(98.5svh/2064);--col:calc(100vw - var(--g) - 24px - 693*var(--s))}
+  .do-fede{left:calc(-30*var(--s))}.do-testi{width:var(--col)}.do-t{font-size:min(4.7vw,calc(var(--col)/10.35))}
+  .do summary{min-height:clamp(60px,6.3svh,88px);font-size:clamp(20px,calc(var(--col)/19.6),30px)}.do details p{font-size:clamp(17px,calc(var(--col)/25),22px)}
+}
+@media (max-width:760px),(max-aspect-ratio:13/20){
+  /*orlo*/.do-fondo{clip-path:polygon(0 0,860px 0,860px calc(var(--bordo) + 1.5px),801px calc(var(--bordo) + 9.5px),729px calc(var(--bordo) + 5.3px),700px calc(var(--bordo) + 1.4px),640px calc(var(--bordo) + 0.5px),601px calc(var(--bordo) + -3.3px),577px calc(var(--bordo) + 3.3px),537px calc(var(--bordo) + 7.6px),524px calc(var(--bordo) + 5.2px),461px calc(var(--bordo) + 1.9px),447px calc(var(--bordo) + 4.2px),432px calc(var(--bordo) + 3.9px),416px calc(var(--bordo) + 6.3px),396px calc(var(--bordo) + 1.7px),365px calc(var(--bordo) + 5.6px),304px calc(var(--bordo) + 0.8px),220px calc(var(--bordo) + 1.5px),161px calc(var(--bordo) + 9.5px),89px calc(var(--bordo) + 5.3px),60px calc(var(--bordo) + 1.4px),0px calc(var(--bordo) + 0.5px))}.do-testi::after{clip-path:polygon(0px 24.5px,60px 25.4px,89px 29.3px,161px 33.5px,220px 25.5px,304px 24.8px,365px 29.6px,396px 25.7px,416px 30.3px,432px 27.9px,447px 28.2px,461px 25.9px,524px 29.2px,537px 31.6px,577px 27.3px,601px 20.7px,640px 24.5px,700px 25.4px,729px 29.3px,801px 33.5px,860px 25.5px,860px 100%,0 100%)}/*fine orlo*/
+  /* due pezzi di manifesto: sopra Fede, sotto (strappato, incollato davanti alla sua vita) il titolo e le domande. --tit riempie la riga da margine a margine. --orlo è l'altezza dello strappo: 62 centesimi di schermo, o meno se serve perché sopra la barra del biglietto (58 punti) si vedano il titolo intero e la prima domanda */
+  .do{--tit:calc((100vw - 2*var(--g))/10.3);--dom:min(6vw,calc((100vw - 70px)/14.45));--riga:max(58px,calc(1.96*var(--dom) + 8px));--stacco:clamp(14px,2.6svh,28px);--orlo:min(62svh,calc(100svh - 92px - var(--riga) - var(--stacco) - 2.76*var(--tit)));--bordo:calc(var(--d) + var(--orlo));--s:calc((var(--orlo) - 8.5svh)/1005);background-image:url(linee-tel.webp)}
+  .do-fede{left:calc(44vw - 400*var(--s));top:calc(var(--d) + 8.5svh)}
+  .do-testi,.do-lega .do-testi{display:block;width:auto;min-height:0;margin:0 var(--g);padding:calc(var(--bordo) + 24px) 0 40px}
+  .do-testi::before,.do-testi::after{content:"";position:absolute;left:calc(-1*var(--g));right:calc(-1*var(--g));top:calc(var(--bordo) - 24px);pointer-events:none}
+  .do-testi::before{z-index:-1;height:72px;background:url(orlo.webp) 0 0/640px 72px repeat-x,url(orlo-ombra.webp) 0 0/640px 72px repeat-x}
+  .do-testi::after{z-index:-2;bottom:0;background:#b0261e url(linee-tel.webp) 0 -14svh/100% 100svh no-repeat}.do-viva .do-testi::after{display:none}          /* con la grafica viva il foglio di sotto lo disegna lei: le linee si interrompono sullo strappo e ricominciano diverse */
+  .do-t{margin-bottom:var(--stacco);font-size:var(--tit);line-height:.92}
+  .do summary{font-size:var(--dom);min-height:58px}
+}
+@media (prefers-reduced-motion:reduce){.do *,.do ::before{transition:none!important}}

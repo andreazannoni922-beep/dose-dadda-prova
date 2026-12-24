@@ -7,7 +7,7 @@ import { creaStrappo } from './strappo.js';
 
 const lim = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, k) => a + (b - a) * k, dolce = (t) => t * t * (3 - 2 * t);
 const CLIP = { file: 'vicini.mp4', tel: 'vicini-tel.mp4', fps: 24, n: 96, w: 2484, h: 1845, anello: true, soggetti: [{ x: 0, y: 0, w: .5, h: 1 }, { x: .5, y: 0, w: .5, h: 1 }] };
-const TESTA = .322, OCCHI = [.226, .234], BOCCA = [[.437, .320], [.304, .328]];                                        // dove stanno testa, occhi e bocche dentro il ritaglio (parti della sua altezza)
+const TESTA = .322, OCCHI = [.266, .274], BOCCA = [[.437, .320], [.304, .328]];                                        // dove stanno testa, centro della striscia (tra occhi e bocca) e bocche dentro il ritaglio (parti della sua altezza)
 const VERO = [1.06, 1.12], PARTE = .10, TORNA = .05, DURA = 1080, RIENTRA = 640,          // a che punto della corsa parte lo strappo e a che punto, tornando su, il foglio rientra; quanto durano (millisecondi)
   SITO = 'https://www.flamesfestival.it/', MSG = 'Il 28 gennaio Dose e Dadda sono al Carani di Sassuolo. Vieni con me?';
 
@@ -48,7 +48,7 @@ export function creaFinale(el, opz = {}) {
   let W = 0, H = 0, su = 0, corsa = 1, cima = 0, rosso = 0, celle = [], p = -1, aperto = false, q = 0, lampo = -1e9, morto = false, viva = false, forzato = null;
 
   /* ── misure: le due <img> dicono dove stanno le persone, il lembo dove finisce il manifesto; la tela combacia ── */
-  const testaH = () => celle[0].h * TESTA, occhi = () => (celle[0].y + celle[0].h * OCCHI[0] + celle[1].y + celle[1].h * OCCHI[1]) / 2, largo = () => lim(testaH() * .44, 86, 290);
+  const testaH = () => celle[0].h * TESTA, occhi = () => (celle[0].y + celle[0].h * OCCHI[0] + celle[1].y + celle[1].h * OCCHI[1]) / 2, largo = () => lim(testaH() * .497, 86, 320);          // dalle sopracciglia a sotto il labbro: il bordo non taglia mai la bocca, e la bocca non è mai stampata
   function posa(w, h) {
     W = w; H = h; const r = palco.getBoundingClientRect(), s = getComputedStyle(el); celle = figure.map((f) => { const q = f.getBoundingClientRect(); return { x: q.left - r.left, y: q.top - r.top, h: q.height }; });
     su = parseFloat(getComputedStyle(palco).top) * -1 || 0; cima = lembo.offsetTop; rosso = su + misuraFascia(); corsa = Math.max(1, el.offsetHeight - palco.offsetHeight); return celle;
@@ -58,7 +58,7 @@ export function creaFinale(el, opz = {}) {
   /** quanta corsa è passata, da 0 (il palco si è appena fermato) a 1 (sta per ripartire) */
   const passata = () => corsa < 8 ? 0 : lim((-el.getBoundingClientRect().top - su) / corsa);
 
-  const mano = segueMano(palco, { signal, calma, minimo: 86, apertura: largo, campo: () => [su + largo() * .5 + 20, Math.max(occhi(), cima - largo() * .7), cima - 8], giro: () => { const o = occhi(), t = testaH(); return dito ? [[o, 3], [o + t * .03, 3]] : [[o, 3.4], [o + t * .34, 2.6], [o + t * .05, 3], [o + t * .2, 2.2]]; } });
+  const mano = segueMano(palco, { signal, calma, minimo: 86, apertura: largo, campo: () => [su + largo() * .5 + 20, Math.max(occhi(), cima - largo() * .7), cima - 8], giro: () => { const o = occhi(), t = testaH(); return dito ? [[o, 3], [o + t * .02, 3]] : [[o, 3.4], [o + t * .05, 2.6], [o - t * .02, 3], [o + t * .03, 2.2]]; } });
   if (dito) mano.libera(false);          // col dito si scorre: la striscia resta sugli occhi
   const stile = {
     clip: CLIP, base, tel: piccolo || !!navigator.connection?.saveData, fondo: 'rosso', posa, sotto: 'ledwall', primo: { pc: base + 'primo.webp', tel: base + 'primo-tel.webp' }, luce: opz.luce || [1.85, 2.20], curva: opz.curva || [1, .95],          // gli stessi toni della storia: volti bianco carta, capelli e barba neri con le luci dentro
